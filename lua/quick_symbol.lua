@@ -1,43 +1,14 @@
 -- Created by Jack Liu <https://aituyaa.com>
--- 
+--
 -- 主键区符号映射，如：;q -> @、;w -> !
 -- 使用 ; 作引导符，输入一个主键后立即上屏
 -- ---------------------------------
-
-local mapping = {
-    -- 数字组合
-    ['1'] = "📌", ['2'] = "(", ['3'] = "⭐️", ['4'] = ")", ['5'] = "🔥", 
-    ['6'] = "💰", ['7'] = "🪧", ['8'] = "💡", ['9'] = "🦄", ['0'] = "🚫", 
-    -- 符号组合
-    ['-'] = "_",  ['='] = "+",
-    ['['] = "{",  [']'] = "}", ['\\'] = "|", 
-    [';'] = ";", ['\''] = "	", 
-    [','] = ",", ['.'] = ".", ['/'] = "/", 
-    -- 主键单击
-    q = "!"  , w = "@"  , e = "#"  , r = "$"  , t = "%"  , y = "^"  , u = "["  , i = "-"  , o = "]"  , p = "~",
-      a = "&", s = ":"  , d = "/"  , f = "?"  , g = "*"  , h = "|"  , j = "+"  , k = "{"  , l = '}',
-        z = "\\", x = "'", c = "\""  , v = "="  , b = "_"  , n = "<"  , m = ">",
-
-
-    -- 常用 Emoji「 只放常用 」
-    kx = "😄", xk = "🤣", sq = "😤", fn = "😡", kq = "😭", hx = "😏", tx = "🤭", em = "😈", yl = "👻", jq = "🤖", 
-    ax = "💖", ct = "🎉",
-    ok = "👌", dz = "👍", qd = "💰",
-    ls = "📘", hs = "📕", ck = "📖", bj = "📒", wd = "📄", bw = "📋", wjj = "📁", gd = "🗂️", jp = "⌨️",
-    th = "❗", wh = "❓", xh = "❌", db = "✔" , cb = "✘" , dl = "✓" , cl = "✗" , wc = "☑️", dg = "✅", cg = "❎", 
-    jg = "⚠️" , bx = "🚫", ts = "🪧", hm = "🔥", mf = "🔮", sc = "⭐️", nl = "🔔", nz = "⏰", dp = "💡",
-    td = "📌", hq = "🚩", lg = "💡", sn = "⚡️",
-    so = "🔜", jy = "→" , jz = "←", js = "↑" , jx = "↓",jt = "➭", jl = "⇄",
-    wn = "🐌", djs = "🦄", nt = "🐮",
-    fq = "🍅", syc = "🍀",
-    tm = "™️" , ri = "☀️",
-    yf = "♪",  ig = "⏭️",
-}
-
+-- 快符映射放在了 patch.yaml 的 在 quick_symbol/mapping 下，便于同步修改
 -- 初始化符号输入的状态
 local function init(env)
     local config = env.engine.schema.config
     env.quick_symbol_pattern = config:get_string("recognizer/patterns/quick_symbol") or "^;.$"
+    env.quick_symbol_mapping = config:get_map("quick_symbol/mapping")
 end
 
 local function get_key_char(key_event)
@@ -59,7 +30,8 @@ local function processor(key_event, env)
     if input == ";" then
         local char = get_key_char(key_event)
         local pending_input = char and (input .. char) or input
-        local symbol = pending_input:match(env.quick_symbol_pattern) and mapping[char]
+        local value = char and env.quick_symbol_mapping and env.quick_symbol_mapping:get_value(char)
+        local symbol = pending_input:match(env.quick_symbol_pattern) and value and value:get_string()
         if symbol then
             engine:commit_text(symbol)
             context:clear()
