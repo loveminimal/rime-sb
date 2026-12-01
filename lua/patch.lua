@@ -46,46 +46,42 @@ local function f_date(input, env)
     end
 end
 
--- 以 u 引导的候选唯一时上屏「 该函数更新飞天存在偶尔卡顿的情况，待优化 」
-local function f_auto_select(input, env)
-    local context = env.engine.context
-    local input_code = context.input
-    -- local sbfm_ext_prefix = env.engine.schema.config:get_string("sbfm_ext/prefix") or "'"	-- 获取飞码长词引导符
-    
-    -- if first_char ~= 'u' and first_char ~= sbfm_ext_prefix or #input_code <= 1 then
-    -- if first_char ~= 'u' and first_char ~= 'e' or #input_code <= 1 then
-    -- if input_code:match("^u[bpmfdtnlgkhjqxzcsrywv][a-z]*$") == nil then
-    -- 笔画类的直接放行 
-    if not input_code:find("^u[bpmfdtnlgkhjqxzcsrywv][a-z]*$") then
-        for cand in input:iter() do
-            yield(cand)
-        end
-        return
-    end
-    
-    local first_cand
-    local cand_count = 0
-    
-    for cand in input:iter() do
-        cand_count = cand_count + 1
+-- 在候选菜单更新完成后处理 u 引导的唯一候选，避免在 filter 内重入翻译链
+local p_auto_select = {}
 
-        if cand_count == 1 then
-            first_cand = cand
-        else
-            -- 发现第二个候选，开始输出
-            if cand_count == 2 then
-                yield(first_cand)
-            end
-            -- 继续输出后续候选
-            yield(cand)
+function p_auto_select.init(env)
+    env.auto_selecting = false
+    env.auto_select_connection = env.engine.context.update_notifier:connect(function(context)
+        if env.auto_selecting
+            or not context.input:find("^u[bpmfdtnlgkhjqxzcsrywv][a-z]*$")
+            or not context:has_menu() then
+            return
         end
-        
-    end
-    
-    -- 循环结束后的处理 -- 说明只有0或1个候选
-    if cand_count == 1 then
-        env.engine:commit_text(first_cand.text)
-        context:clear()
+
+        local segment = context.composition:back()
+        if not segment or not segment:has_tag("sbzdy") then
+            return
+        end
+
+        env.auto_selecting = true
+        local candidate_count = segment.menu:prepare(2)
+        local candidate = candidate_count == 1 and segment:get_candidate_at(0)
+        if candidate then
+            context:select(0)
+            context:commit()
+        end
+        env.auto_selecting = false
+    end)
+end
+
+function p_auto_select.func()
+    return rime.process_results.kNoop
+end
+
+function p_auto_select.fini(env)
+    if env.auto_select_connection then
+        env.auto_select_connection:disconnect()
+        env.auto_select_connection = nil
     end
 end
 
@@ -170,7 +166,7 @@ return {
     -- p_lower_first_char = p_lower_first_char,
     t_force_gc = t_force_gc,
     f_date = f_date,
-    f_auto_select = f_auto_select,
+    p_auto_select = p_auto_select,
     f_comment = f_comment,
     -- f_filter_non_first_word = f_filter_non_first_word,
 }

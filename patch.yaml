@@ -4,9 +4,9 @@ shared_patch:
   schema/ascii_icon: 'assets/ascii.ico'
   engine/processors/@before 0: chord_composer
   engine/processors/@before 1: lua_processor@*quick_symbol
+  engine/processors/@before 2: lua_processor@*patch*p_auto_select
   engine/translators/@after last: lua_translator@*patch*t_force_gc
   engine/filters/@after last: lua_filter@*patch*f_date
-  # engine/filters/@before 6: lua_filter@*patch*f_auto_select
   engine/filters/@before 7: lua_filter@*patch*f_comment
   # engine/filters/@before 8: lua_filter@*patch*f_filter_non_first_word
   recognizer/patterns/quick_symbol: "^;.$"
