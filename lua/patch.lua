@@ -98,7 +98,7 @@ local function f_comment(input, env)
         end
 
         -- 修改自造用户词提示图标
-        if cand.type == 'user_table' and cand.comment:find('☯') then
+        if cand.type == 'completion' and cand.comment:find('☯') then
             -- cand:get_genuine().comment = '🦄' -- 
             cand:get_genuine().comment = cand.comment:gsub('☯', '🦄')
         end
@@ -118,7 +118,7 @@ local function f_comment(input, env)
         -- mark = (code_table.multi[cand.text]) and 'ᵐ ' or ''
         -- cand:get_genuine().comment = mark .. cand.comment .. m_pinyin
         
-        -- 过滤掉首字符为数字的注释选项
+        -- 过滤掉首字符为数字的注释选项（为了避免候选部分数字与aeuio掺杂）
         if cand.comment == '' or not string.find('1234567890', cand.comment:sub(1, 1)) then
             yield(cand)
         end
