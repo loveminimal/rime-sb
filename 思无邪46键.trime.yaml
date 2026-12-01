@@ -1,0 +1,5418 @@
+# SPDX-FileCopyrightText: 2015 - 2024 Rime community
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Trime default style settings
+# encoding: utf-8
+
+config_version: '3.0'
+name: 思无邪46键
+author: Q_name/莫颜  #主制作：Q_name ，微配适：莫颜
+#中间行和底行可调整宽度：中间行左留白2.8  右留白2.2；底行空格26.3  句号引号10.95  回车14.8
+#因旧版（每夜版2025.09.16前）状态栏和液态键盘（流式键盘）不支持图片点九（.9），故状态栏和key_back_color图片需使用非点九（.9）命名。
+快捷配置锚点:
+  #悬浮窗
+      #请在  APP→候选窗口→候选词列表布局  中选择。
+      #如选择“自动”，默认竖向显示，在方案中设定相关参数后，可在同文键盘的方案开关里设置横竖向。可参考sbfm.custom.yaml设定。
+    #悬浮窗             #字号等
+  🥭: &预编辑字号 19    #新版 font_size          #旧版 text_size
+  🥭: &序号字号 19      #新版 label_font_size    #旧版 label_text_size
+  🥭: &文字字号 20      #新版 text_font_size     #旧版 candidate_text_size
+  🥭: &注释字号 16      #新版 comment_font_size  #旧版 comment_text_size
+  🥭: &悬浮圆角 5       #悬浮窗圆角半径（浮点）  #corner_radius
+
+  #字体
+    #字体设置           #组合方式必须要有[]
+#  🥭: &字体组合 [Singbit.ttf, LXGWWenKaiGBScreen.ttf, WenJinMinchoP0.ttf, WenJinMinchoP2.ttf, WenJinMinchoP3.ttf]
+#  🥭: &字体组合 [Singbit.ttf, LXGWWenKaiGBScreen.ttf, PlangothicP1.ttf, PlangothicP2.ttf]
+  🥭: &字体组合 [Singbit.ttf, LXGWWenKaiGBScreen.ttf, WenJinMinchoP0.ttf, WenJinMinchoP2.ttf, WenJinMinchoP3.ttf, PlangothicP1.ttf, PlangothicP2.ttf]
+    #键盘字号
+  🥭: &按键字号 20     #数字+字母+符号 字号
+  🥭: &功能字号 16     #功能键 字号
+
+  #键盘设置
+    #通用设置·竖屏
+  🥭: &竖屏总高 265
+  🥭: &竖屏增高 0
+  🥭: &竖屏两侧 0
+  🥭: &竖屏左侧 0
+  🥭: &竖屏右侧 0
+    #通用设置·横屏
+  🥭: &横屏总高 200
+  🥭: &横屏增高 0
+  🥭: &横屏两侧 40
+
+    #主键盘等
+  🥭: &主键高 57
+
+    # 主键盘数字行、数字键盘顶部留白：
+  🥭: &顶行高 7
+  🥭: &九键高 63
+  🥭: &末行高 20  #预留高度，未使用
+
+    # 键距（不包含数字键盘）/圆角：
+  🥭: &行距 2    #新旧版本此处设定不同。如果使用旧版，请自行调整 行距、列、圆角 至自己满意的值。
+  🥭: &列距 2
+  🥭: &圆角 6
+
+    # 字符 X/Y 轴偏移：左移上移负数-，右移下移正数
+  🥭: &上符x 0
+  🥭: &上符y -1.5
+  🥭: &字y 0
+  🥭: &下符y -1
+  🥭: &按下偏移y 2
+
+    #助记切片
+  🥭: &切片高 270    #两者相加等于：竖排锁定高度
+  🥭: &切片底 15     #两者相加等于：竖排锁定高度
+
+style:
+# 锁定总高度、边距
+  # 竖屏键盘
+  keyboard_height: *竖屏总高 #竖屏高
+  keyboard_padding: *竖屏两侧 #竖屏时，屏幕左右两侧与键盘的距离（曲面屏减少误触）
+  keyboard_padding_bottom: *竖屏增高 #竖屏时，屏幕底部与键盘的距离（避免误触发全面屏手势）
+  keyboard_padding_left: *竖屏左侧 #竖屏时，左手键盘布局，屏幕左侧与键盘的距离
+  keyboard_padding_right: *竖屏右侧 #竖屏时，右手键盘布局，屏幕右侧与键盘的距离
+# 横屏键盘
+  keyboard_height_land: *横屏总高 #横屏高
+  keyboard_padding_land: *横屏两侧 #横屏时，屏幕左右两侧与键盘的距离（避免横屏按键过度拉伸变形）
+  keyboard_padding_land_bottom: *横屏增高 #横屏时，屏幕底部与键盘的距离（避免误触发全面屏手势）
+
+# 字型、字号
+  latin_font: [LXGWWenKaiGBScreen.ttf] #latin.ttf #西文字型
+  text_font: [LXGWWenKaiGBScreen.ttf] #latin.ttf #编码字型
+  comment_font: *字体组合 #comment.ttf #編碼提示字型
+  candidate_font: *字体组合 #han.ttf #候选字型
+  key_font: [LXGWWenKaiGBScreen.ttf] #symbol.ttf #按键字型
+  popup_font: [LXGWWenKaiGBScreen.ttf] #latin.ttf #按键气泡字型  #每夜版2025.11.14起  新启用，popup替代preview
+  label_font: [LXGWWenKaiGBScreen.ttf] #label.ttf #悬浮窗序号字型
+  symbol_font: [LXGWWenKaiGBScreen.ttf] #symbol.ttf #符号字型
+  hanb_font: *字体组合 #扩充字型
+  comment_text_size: 13 #候选窗和状态栏提示字号
+  candidate_text_size: 19 #候选字号
+  key_text_size: *按键字号 #按键字号
+  popup_text_size: 20 #按键气泡字号  #每夜版2025.11.14起  新启用，popup替代preview
+  key_long_text_size: 17 #长文本按键字号
+  symbol_text_size: 10 #上下符字号
+
+# 状态栏
+  comment_position: top #编码提示布局位置：right / top / overlay
+  comment_height: 0 #编码提示区高度（仅 top 模式约束高度，其余模式与 candidate_view_height 无区别）
+  comment_vertical_bias: 0.0 #编码提示垂直偏移位置（仅 overlay 模式使用，需要间隙空间足够，范围 0.0~1.0，0.0=top，0.5=center，1.0=bottom）
+  candidate_view_height: 54 #候选区高度
+  candidate_text_vertical_bias: 1.0 #候选文本垂直偏移位置（仅 overlay 模式使用，需要间隙空间足够，范围 0.0~1.0，0.0=top，0.5=center，1.0=bottom）
+  candidate_corner_radius: 4 #候选项圆角半径
+  candidate_padding: 10 #候选项内边距
+  candidate_spacing: 1 #候选项分割线宽度（会影响候选间距）
+  candidate_use_cursor: true #候选项“高亮”标注
+
+# 语言/键盘
+  # background_folder: #背景图保存在background目录下的哪个子目录
+  auto_caps: false #自动句首大写:true|false|ascii
+  reset_ascii_mode_on_focus_change: false #焦点变更弹起输入法软键盘时，重置 ascii_mode
+  key_border: 1 #按键边框宽度
+  key_width: 10.0 #键宽，占银幕宽的百分比
+  key_height: 55 #键高
+  vertical_gap: *行距 #按键行距
+  horizontal_gap: *列距 #按键列距
+  round_corner: *圆角 #按鍵圓角半徑
+  vertical_correction: 0 #按键实际纵向偏移 负为向下
+  shadow_radius: 0.0 #按键阴影半径
+  popup_width: 38 #按键气泡宽度  #每夜版2025.11.14起  新启用，popup替代preview
+  popup_height: 55 #按键气泡高度
+  popup_bottom_margin: 68 #按键气泡底部边距（较原始按键上移距离）
+  popup_key_height: 57 #{__include: /style/popup_height} #按键气泡内键（容器）高度；跟随按键气泡高度，也可为数值（建议值：按键气泡高度+2）
+  proximity_correction: true #按键纠错
+  enter_label_mode: 3 #是否使用App提供的ActionLabel内容作为Enter键的文本（由于多数App没有适配ActionLable，实际影响不大）。0不使用，1只使用actionlabel，2优先使用，3当其他方式没有获得label时才读取actionlabel
+  enter_labels: #定义Enter键的文本
+    go: 前往
+    done: 完成
+    next: 下个
+    pre:  上个
+    search: 搜索
+    send: 发送
+    default: 回车 #定义默认Enter键的文本
+
+
+#预编辑（编码区）文本视图参数
+preedit:                          # 预编辑文本视图参数
+  horizontal_padding: 8           # 横向内边距（整数）
+#  alpha: 0.8                     # 透明度（0-1，浮点）
+  top_end_radius: 4               # 末上端圆角（浮点）
+  foreground:                     # 前景样式
+    font_size: *预编辑字号         # 预编辑字体大小（浮点）
+
+#悬浮窗（候选窗口）
+window:                           # 候选窗口（悬浮窗）参数
+  insets:                         # 窗口内边距
+    vertical: 4                   # 纵向内边距（整数）
+    horizontal: 4                 # 横向内边距（整数）
+  item_padding:                   # 候选项内边距
+#    vertical: 0                  # 纵向内边距（整数）
+    horizontal: 4                 # 横向内边距（整数）
+#  min_width: 0                   # 最小宽度（整数）
+  corner_radius: *悬浮圆角         # 圆角半径（浮点）
+  border: 2 #边框宽度（整数）
+  shadow: 15 #阴影半径（浮点）
+#  alpha: 1                       # 透明度（0-1，浮点）
+  foreground:                     # 前景样式
+    label_font_size: *序号字号     # 序号字体大小（浮点）
+    text_font_size: *文字字号      # 文字字体大小（浮点）
+    comment_font_size: *注释字号   # 注释字体大小（浮点）
+
+
+# 键盘配色引用字段：
+  # 数字行
+    # 总览
+0-9:
+  key_text_size: *按键字号
+  key_back_color: 0-9键色
+  hilited_key_back_color: 0-9高亮
+  key_text_color: 0-9字色
+  hilited_key_text_color: 0-9字高亮
+  key_symbol_color: 0-9符色
+  hilited_key_symbol_color: 0-9符高亮
+    # 分层
+14560:
+  key_text_size: *按键字号
+  key_back_color: 14560键色
+  hilited_key_back_color: 14560高亮
+  key_text_color: 14560字色
+  hilited_key_text_color: 14560字高亮
+  key_symbol_color: 14560符色
+  hilited_key_symbol_color: 14560符高亮
+23789:
+  key_text_size: *按键字号
+  key_back_color: 23789键色
+  hilited_key_back_color: 23789高亮
+  key_text_color: 23789字色
+  hilited_key_text_color: 23789字高亮
+  key_symbol_color: 23789符色
+  hilited_key_symbol_color: 23789符高亮
+    # 各键
+1:
+  key_text_size: *按键字号
+  key_back_color: 1键色
+  hilited_key_back_color: 1高亮
+  key_text_color: 1字色
+  hilited_key_text_color: 1字高亮
+  key_symbol_color: 1符色
+  hilited_key_symbol_color: 1符高亮
+2:
+  key_text_size: *按键字号
+  key_back_color: 2键色
+  hilited_key_back_color: 2高亮
+  key_text_color: 2字色
+  hilited_key_text_color: 2字高亮
+  key_symbol_color: 2符色
+  hilited_key_symbol_color: 2符高亮
+3:
+  key_text_size: *按键字号
+  key_back_color: 3键色
+  hilited_key_back_color: 3高亮
+  key_text_color: 3字色
+  hilited_key_text_color: 3字高亮
+  key_symbol_color: 3符色
+  hilited_key_symbol_color: 3符高亮
+4:
+  key_text_size: *按键字号
+  key_back_color: 4键色
+  hilited_key_back_color: 4高亮
+  key_text_color: 4字色
+  hilited_key_text_color: 4字高亮
+  key_symbol_color: 4符色
+  hilited_key_symbol_color: 4符高亮
+5:
+  key_text_size: *按键字号
+  key_back_color: 5键色
+  hilited_key_back_color: 5高亮
+  key_text_color: 5字色
+  hilited_key_text_color: 5字高亮
+  key_symbol_color: 5符色
+  hilited_key_symbol_color: 5符高亮
+6:
+  key_text_size: *按键字号
+  key_back_color: 6键色
+  hilited_key_back_color: 6高亮
+  key_text_color: 6字色
+  hilited_key_text_color: 6字高亮
+  key_symbol_color: 6符色
+  hilited_key_symbol_color: 6符高亮
+7:
+  key_text_size: *按键字号
+  key_back_color: 7键色
+  hilited_key_back_color: 7高亮
+  key_text_color: 7字色
+  hilited_key_text_color: 7字高亮
+  key_symbol_color: 7符色
+  hilited_key_symbol_color: 7符高亮
+8:
+  key_text_size: *按键字号
+  key_back_color: 8键色
+  hilited_key_back_color: 8高亮
+  key_text_color: 8字色
+  hilited_key_text_color: 8字高亮
+  key_symbol_color: 8符色
+  hilited_key_symbol_color: 8符高亮
+9:
+  key_text_size: *按键字号
+  key_back_color: 9键色
+  hilited_key_back_color: 9高亮
+  key_text_color: 9字色
+  hilited_key_text_color: 9字高亮
+  key_symbol_color: 9符色
+  hilited_key_symbol_color: 9符高亮
+0:
+  key_text_size: *按键字号
+  key_back_color: 0键色
+  hilited_key_back_color: 0高亮
+  key_text_color: 0字色
+  hilited_key_text_color: 0字高亮
+  key_symbol_color: 0符色
+  hilited_key_symbol_color: 0符高亮
+  # 字母行
+    # 总览
+a-z:
+  key_back_color: a-z键色
+  hilited_key_back_color: a-z高亮
+  key_text_color: a-z字色
+  hilited_key_text_color: a-z字高亮
+  key_symbol_color: a-z符色
+  hilited_key_symbol_color: a-z符高亮
+    # 顶功
+aeuio:
+  key_back_color: aeuio键色
+  hilited_key_back_color: aeuio高亮
+  key_text_color: aeuio字色
+  hilited_key_text_color: aeuio字高亮
+  key_symbol_color: aeuio符色
+  hilited_key_symbol_color: aeuio符高亮
+    # 各键：第①行
+q:
+  key_back_color: q键色
+  hilited_key_back_color: q高亮
+  key_text_color: q字色
+  hilited_key_text_color: q字高亮
+  key_symbol_color: q符色
+  hilited_key_symbol_color: q符高亮
+w:
+  key_back_color: w键色
+  hilited_key_back_color: w高亮
+  key_text_color: w字色
+  hilited_key_text_color: w字高亮
+  key_symbol_color: w符色
+  hilited_key_symbol_color: w符高亮
+e:
+  key_back_color: e键色
+  hilited_key_back_color: e高亮
+  key_text_color: e字色
+  hilited_key_text_color: e字高亮
+  key_symbol_color: e符色
+  hilited_key_symbol_color: e符高亮
+r:
+  key_back_color: r键色
+  hilited_key_back_color: r高亮
+  key_text_color: r字色
+  hilited_key_text_color: r字高亮
+  key_symbol_color: r符色
+  hilited_key_symbol_color: r符高亮
+t:
+  key_back_color: t键色
+  hilited_key_back_color: t高亮
+  key_text_color: t字色
+  hilited_key_text_color: t字高亮
+  key_symbol_color: t符色
+  hilited_key_symbol_color: t符高亮
+y:
+  key_back_color: y键色
+  hilited_key_back_color: y高亮
+  key_text_color: y字色
+  hilited_key_text_color: y字高亮
+  key_symbol_color: y符色
+  hilited_key_symbol_color: y符高亮
+u:
+  key_back_color: u键色
+  hilited_key_back_color: u高亮
+  key_text_color: u字色
+  hilited_key_text_color: u字高亮
+  key_symbol_color: u符色
+  hilited_key_symbol_color: u符高亮
+i:
+  key_back_color: i键色
+  hilited_key_back_color: i高亮
+  key_text_color: i字色
+  hilited_key_text_color: i字高亮
+  key_symbol_color: i符色
+  hilited_key_symbol_color: i符高亮
+o:
+  key_back_color: o键色
+  hilited_key_back_color: o高亮
+  key_text_color: o字色
+  hilited_key_text_color: o字高亮
+  key_symbol_color: o符色
+  hilited_key_symbol_color: o符高亮
+p:
+  key_back_color: p键色
+  hilited_key_back_color: p高亮
+  key_text_color: p字色
+  hilited_key_text_color: p字高亮
+  key_symbol_color: p符色
+  hilited_key_symbol_color: p符高亮
+    # 各键：第②行-45键
+a:
+  key_back_color: a键色
+  hilited_key_back_color: a高亮
+  key_text_color: a字色
+  hilited_key_text_color: a字高亮
+  key_symbol_color: a符色
+  hilited_key_symbol_color: a符高亮
+s:
+  key_back_color: s键色
+  hilited_key_back_color: s高亮
+  key_text_color: s字色
+  hilited_key_text_color: s字高亮
+  key_symbol_color: s符色
+  hilited_key_symbol_color: s符高亮
+d:
+  key_back_color: d键色
+  hilited_key_back_color: d高亮
+  key_text_color: d字色
+  hilited_key_text_color: d字高亮
+  key_symbol_color: d符色
+  hilited_key_symbol_color: d符高亮
+f:
+  key_back_color: f键色
+  hilited_key_back_color: f高亮
+  key_text_color: f字色
+  hilited_key_text_color: f字高亮
+  key_symbol_color: f符色
+  hilited_key_symbol_color: f符高亮
+g:
+  key_back_color: g键色
+  hilited_key_back_color: g高亮
+  key_text_color: g字色
+  hilited_key_text_color: g字高亮
+  key_symbol_color: g符色
+  hilited_key_symbol_color: g符高亮
+h:
+  key_back_color: h键色
+  hilited_key_back_color: h高亮
+  key_text_color: h字色
+  hilited_key_text_color: h字高亮
+  key_symbol_color: h符色
+  hilited_key_symbol_color: h符高亮
+j:
+  key_back_color: j键色
+  hilited_key_back_color: j高亮
+  key_text_color: j字色
+  hilited_key_text_color: j字高亮
+  key_symbol_color: j符色
+  hilited_key_symbol_color: j符高亮
+k:
+  key_back_color: k键色
+  hilited_key_back_color: k高亮
+  key_text_color: k字色
+  hilited_key_text_color: k字高亮
+  key_symbol_color: k符色
+  hilited_key_symbol_color: k符高亮
+l:
+  key_back_color: l键色
+  hilited_key_back_color: l高亮
+  key_text_color: l字色
+  hilited_key_text_color: l字高亮
+  key_symbol_color: l符色
+  hilited_key_symbol_color: l符高亮
+    # 各键：第②行-46键
+h2:
+  key_back_color: h2键色
+  hilited_key_back_color: h2高亮
+  key_text_color: h2字色
+  hilited_key_text_color: h2字高亮
+  key_symbol_color: h2符色
+  hilited_key_symbol_color: h2符高亮
+j2:
+  key_back_color: j2键色
+  hilited_key_back_color: j2高亮
+  key_text_color: j2字色
+  hilited_key_text_color: j2字高亮
+  key_symbol_color: j2符色
+  hilited_key_symbol_color: j2符高亮
+k2:
+  key_back_color: k2键色
+  hilited_key_back_color: k2高亮
+  key_text_color: k2字色
+  hilited_key_text_color: k2字高亮
+  key_symbol_color: k2符色
+  hilited_key_symbol_color: k2符高亮
+l2:
+  key_back_color: l2键色
+  hilited_key_back_color: l2高亮
+  key_text_color: l2字色
+  hilited_key_text_color: l2字高亮
+  key_symbol_color: l2符色
+  hilited_key_symbol_color: l2符高亮
+分号:
+  key_back_color: 分号键色
+  hilited_key_back_color: 分号高亮
+  key_text_color: 分号字色
+  hilited_key_text_color: 分号字高亮
+  key_symbol_color: 分号符色
+  hilited_key_symbol_color: 分号符高亮
+
+    # 各键：第③行
+z:
+  key_back_color: z键色
+  hilited_key_back_color: z高亮
+  key_text_color: z字色
+  hilited_key_text_color: z字高亮
+  key_symbol_color: z符色
+  hilited_key_symbol_color: z符高亮
+x:
+  key_back_color: x键色
+  hilited_key_back_color: x高亮
+  key_text_color: x字色
+  hilited_key_text_color: x字高亮
+  key_symbol_color: x符色
+  hilited_key_symbol_color: x符高亮
+c:
+  key_back_color: c键色
+  hilited_key_back_color: c高亮
+  key_text_color: c字色
+  hilited_key_text_color: c字高亮
+  key_symbol_color: c符色
+  hilited_key_symbol_color: c符高亮
+v:
+  key_back_color: v键色
+  hilited_key_back_color: v高亮
+  key_text_color: v字色
+  hilited_key_text_color: v字高亮
+  key_symbol_color: v符色
+  hilited_key_symbol_color: v符高亮
+b:
+  key_back_color: b键色
+  hilited_key_back_color: b高亮
+  key_text_color: b字色
+  hilited_key_text_color: b字高亮
+  key_symbol_color: b符色
+  hilited_key_symbol_color: b符高亮
+n:
+  key_back_color: n键色
+  hilited_key_back_color: n高亮
+  key_text_color: n字色
+  hilited_key_text_color: n字高亮
+  key_symbol_color: n符色
+  hilited_key_symbol_color: n符高亮
+m:
+  key_back_color: m键色
+  hilited_key_back_color: m高亮
+  key_text_color: m字色
+  hilited_key_text_color: m字高亮
+  key_symbol_color: m符色
+  hilited_key_symbol_color: m符高亮
+  # 功能区【含（非字母行）符号】
+    # 第①行
+功能:
+  key_text_size: *功能字号
+  key_back_color: 功能键色
+  hilited_key_back_color: 功能高亮
+  key_text_color: 功能字色
+  hilited_key_text_color: 功能字高亮
+  key_symbol_color: 功能符色
+  hilited_key_symbol_color: 功能符高亮
+退格:
+  key_text_size: *功能字号
+  key_back_color: 退格键色
+  hilited_key_back_color: 退格高亮
+  key_text_color: 退格字色
+  hilited_key_text_color: 退格字高亮
+  key_symbol_color: 退格符色
+  hilited_key_symbol_color: 退格符高亮
+    # 第②行 46键
+数字:
+  key_text_size: *功能字号
+  key_back_color: 数字键色
+  hilited_key_back_color: 数字高亮
+  key_text_color: 数字字色
+  hilited_key_text_color: 数字字高亮
+  key_symbol_color: 数字符色
+  hilited_key_symbol_color: 数字符高亮
+斜杠:
+  key_back_color: 斜杠键色
+  hilited_key_back_color: 斜杠高亮
+  key_text_color: 斜杠字色
+  hilited_key_text_color: 斜杠字高亮
+  key_symbol_color: 斜杠符色
+  hilited_key_symbol_color: 斜杠符高亮
+逗号:
+  key_text_size: *按键字号
+  key_back_color: 逗号键色
+  hilited_key_back_color: 逗号高亮
+  key_text_color: 逗号字色
+  hilited_key_text_color: 逗号字高亮
+  key_symbol_color: 逗号符色
+  hilited_key_symbol_color: 逗号符高亮
+空格:
+  key_text_size: *功能字号
+  key_back_color: 空格键色
+  hilited_key_back_color: 空格高亮
+  key_text_color: 空格字色
+  hilited_key_text_color: 空格字高亮
+  key_symbol_color: 空格符色
+  hilited_key_symbol_color: 空格符高亮
+句号:
+  key_text_size: *按键字号
+  key_back_color: 句号键色
+  hilited_key_back_color: 句号高亮
+  key_text_color: 句号字色
+  hilited_key_text_color: 句号字高亮
+  key_symbol_color: 句号符色
+  hilited_key_symbol_color: 句号符高亮
+引号:
+  key_text_size: *按键字号
+  key_back_color: 引号键色
+  hilited_key_back_color: 引号高亮
+  key_text_color: 引号字色
+  hilited_key_text_color: 引号字高亮
+  key_symbol_color: 引号符色
+  hilited_key_symbol_color: 引号符高亮
+回车:
+  key_text_size: *功能字号
+  key_back_color: 回车键色
+  hilited_key_back_color: 回车高亮
+  key_text_color: 回车字色
+  hilited_key_text_color: 回车字高亮
+  key_symbol_color: 回车符色
+  hilited_key_symbol_color: 回车符高亮
+    # 第②行 45键
+句号2:
+  key_text_size: *按键字号
+  key_back_color: 斜杠键色
+  hilited_key_back_color: 斜杠高亮
+  key_text_color: 斜杠字色
+  hilited_key_text_color: 斜杠字高亮
+  key_symbol_color: 斜杠符色
+  hilited_key_symbol_color: 斜杠符高亮
+分号2:
+  key_text_size: *按键字号
+  key_back_color: 句号键色
+  hilited_key_back_color: 句号高亮
+  key_text_color: 句号字色
+  hilited_key_text_color: 句号字高亮
+  key_symbol_color: 句号符色
+  hilited_key_symbol_color: 句号符高亮
+
+  #横屏
+d横:
+  key_back_color: d横键色
+  hilited_key_back_color: d横高亮
+  key_text_color: d横字色
+  hilited_key_text_color: d横字高亮
+  key_symbol_color: d横符色
+  hilited_key_symbol_color: d横符高亮
+f横:
+  key_back_color: f横键色
+  hilited_key_back_color: f横高亮
+  key_text_color: f横字色
+  hilited_key_text_color: f横字高亮
+  key_symbol_color: f横符色
+  hilited_key_symbol_color: f横符高亮
+g横:
+  key_back_color: g横键色
+  hilited_key_back_color: g横高亮
+  key_text_color: g横字色
+  hilited_key_text_color: g横字高亮
+  key_symbol_color: g横符色
+  hilited_key_symbol_color: g横符高亮
+
+h横:
+  key_back_color: h横键色
+  hilited_key_back_color: h横高亮
+  key_text_color: h横字色
+  hilited_key_text_color: h横字高亮
+  key_symbol_color: h横符色
+  hilited_key_symbol_color: h横符高亮
+j横:
+  key_back_color: j横键色
+  hilited_key_back_color: j横高亮
+  key_text_color: j横字色
+  hilited_key_text_color: j横字高亮
+  key_symbol_color: j横符色
+  hilited_key_symbol_color: j横符高亮
+k横:
+  key_back_color: k横键色
+  hilited_key_back_color: k横高亮
+  key_text_color: k横字色
+  hilited_key_text_color: k横字高亮
+  key_symbol_color: k横符色
+  hilited_key_symbol_color: k横符高亮
+l横:
+  key_back_color: l横键色
+  hilited_key_back_color: l横高亮
+  key_text_color: l横字色
+  hilited_key_text_color: l横字高亮
+  key_symbol_color: l横符色
+  hilited_key_symbol_color: l横符高亮
+分号横:
+  key_back_color: 分号横键色
+  hilited_key_back_color: 分号横高亮
+  key_text_color: 分号横字色
+  hilited_key_text_color: 分号横字高亮
+  key_symbol_color: 分号横符色
+  hilited_key_symbol_color: 分号横符高亮
+
+  # 辅助小键盘
+kp1:
+  key_back_color: kp1键色
+  hilited_key_back_color: kp1高亮
+  key_text_color: kp1字色
+  hilited_key_text_color: kp1字高亮
+  key_symbol_color: kp1符色
+  hilited_key_symbol_color: kp1符高亮
+kp2:
+  key_back_color: kp2键色
+  hilited_key_back_color: kp2高亮
+  key_text_color: kp2字色
+  hilited_key_text_color: kp2字高亮
+  key_symbol_color: kp2符色
+  hilited_key_symbol_color: kp2符高亮
+kp3:
+  key_back_color: kp3键色
+  hilited_key_back_color: kp3高亮
+  key_text_color: kp3字色
+  hilited_key_text_color: kp3字高亮
+  key_symbol_color: kp3符色
+  hilited_key_symbol_color: kp3符高亮
+kp4:
+  key_back_color: kp4键色
+  hilited_key_back_color: kp4高亮
+  key_text_color: kp4字色
+  hilited_key_text_color: kp4字高亮
+  key_symbol_color: kp4符色
+  hilited_key_symbol_color: kp4符高亮
+kp5:
+  key_back_color: kp5键色
+  hilited_key_back_color: kp5高亮
+  key_text_color: kp5字色
+  hilited_key_text_color: kp5字高亮
+  key_symbol_color: kp5符色
+  hilited_key_symbol_color: kp5符高亮
+kp6:
+  key_back_color: kp6键色
+  hilited_key_back_color: kp6高亮
+  key_text_color: kp6字色
+  hilited_key_text_color: kp6字高亮
+  key_symbol_color: kp6符色
+  hilited_key_symbol_color: kp6符高亮
+kp7:
+  key_back_color: kp7键色
+  hilited_key_back_color: kp7高亮
+  key_text_color: kp7字色
+  hilited_key_text_color: kp7字高亮
+  key_symbol_color: kp7符色
+  hilited_key_symbol_color: kp7符高亮
+kp8:
+  key_back_color: kp8键色
+  hilited_key_back_color: kp8高亮
+  key_text_color: kp8字色
+  hilited_key_text_color: kp8字高亮
+  key_symbol_color: kp8符色
+  hilited_key_symbol_color: kp8符高亮
+kp9:
+  key_back_color: kp9键色
+  hilited_key_back_color: kp9高亮
+  key_text_color: kp9字色
+  hilited_key_text_color: kp9字高亮
+  key_symbol_color: kp9符色
+  hilited_key_symbol_color: kp9符高亮
+kp0:
+  key_back_color: kp0键色
+  hilited_key_back_color: kp0高亮
+  key_text_color: kp0字色
+  hilited_key_text_color: kp0字高亮
+  key_symbol_color: kp0符色
+  hilited_key_symbol_color: kp0符高亮
+
+加号:
+  key_text_size: *功能字号
+  key_back_color: 加号键色
+  hilited_key_back_color: 加号高亮
+  key_text_color: 加号字色
+  hilited_key_text_color: 加号字高亮
+  key_symbol_color: 加号符色
+  hilited_key_symbol_color: 加号符高亮
+
+点:
+  key_text_size: *功能字号
+  key_back_color: 点键色
+  hilited_key_back_color: 点高亮
+  key_text_color: 点字色
+  hilited_key_text_color: 点字高亮
+  key_symbol_color: 点符色
+  hilited_key_symbol_color: 点符高亮
+
+  # 数字&编辑
+方向:
+  key_text_size: *功能字号
+  key_back_color: 方向键色
+  hilited_key_back_color: 方向高亮
+  key_text_color: 方向字色
+  hilited_key_text_color: 方向字高亮
+  key_symbol_color: 方向符色
+  hilited_key_symbol_color: 方向符高亮
+
+确认:
+  key_text_size: *功能字号
+  key_back_color: 确认键色
+  hilited_key_back_color: 确认高亮
+  key_text_color: 确认字色
+  hilited_key_text_color: 确认字高亮
+  key_symbol_color: 确认符色
+  hilited_key_symbol_color: 确认符高亮
+
+  # 助记
+助记:
+  key_text_size: *按键字号
+  hilited_key_back_color: 0xEFEFEF
+  key_text_color: 0x00
+  hilited_key_text_color: 0x00
+  key_symbol_color: 0x00
+  hilited_key_symbol_color: 0x00
+助记-数字:
+  key_text_size: *功能字号
+  hilited_key_back_color: 0xEFEFEF
+  key_text_color: 0x535353
+  hilited_key_text_color: 0x00
+  key_symbol_color: 0x535353
+  hilited_key_symbol_color: 0x00
+助记-功能:
+  key_text_size: *功能字号
+  hilited_key_back_color: 0xEFEFEF
+  key_text_color: 0xFFFFFF
+  hilited_key_text_color: 0x00
+  key_symbol_color: 0x00
+  hilited_key_symbol_color: 0x00
+助记-切片:
+  key_text_color: 0x00
+  key_back_color: 0x00
+  key_border: 0
+  # 符号键盘
+选中:
+  key_text_size: *功能字号
+  key_back_color: 选中键色
+  hilited_key_back_color: 选中高亮
+  key_text_color: 选中字色
+  hilited_key_text_color: 选中字高亮
+  key_symbol_color: 选中符色
+  hilited_key_symbol_color: 选中符高亮
+
+# 后备配色（兜底用）
+fallback_colors:
+# 内置参数
+# 🟠 背景：
+  hilited_candidate_back_color: 状态栏首选（高亮标注项）+非首选高亮 #🔴#可随光标移动
+  hilited_back_color: 编码+悬浮窗首选（高亮标注项） #可随光标移动
+  hilited_popup_back_color: 气泡高亮
+  编码+悬浮窗首选（高亮标注项）: 状态栏首选（高亮标注项）+非首选高亮 #➊
+  气泡高亮: 编码+悬浮窗首选（高亮标注项） #➌ #➊
+#==================================================================
+
+  keyboard_back_color: 键盘(状态栏+底栏) #🔴
+  keyboard_background: 键盘(状态栏+底栏) #🔴
+  candidate_background: 状态栏
+  text_back_color: 悬浮窗^
+  popup_back_color: 气泡  #每夜版2025.11.14起  新启用，popup替代preview
+  状态栏: 键盘(状态栏+底栏) #➊
+  悬浮窗^: 键盘(状态栏+底栏) #➋
+  气泡: 悬浮窗^ #➌ #➊
+  back_color: 悬浮窗^
+#==================================================================
+  key_back_color: 按键
+  hilited_key_back_color: 按键高亮
+#==================================================================
+
+# 🟠 字色：
+  hilited_candidate_text_color: 首选（高亮标注项） #🔴#可随光标移动
+  hilited_comment_text_color: 首选提示 #可随光标移动
+  hilited_label_color: 首选序号 #可随光标移动
+  hilited_popup_text_color: 气泡字高亮
+  首选提示: 首选（高亮标注项） #➊
+  首选序号: 首选（高亮标注项） #➋
+  气泡字高亮: 回车字色  #首选（高亮标注项） #➌
+#==================================================================
+
+  candidate_text_color: 非首选 #🔴
+  candidate_separator_color: 候选分割线 #宽度由candidate_spacing参数控制
+  candidate_border_color: 悬浮窗边框
+  hilited_text_color: 编码
+  text_color: “^”插入符号
+  comment_text_color: 非首选提示
+  label_color: 非首选序号
+  popup_text_color: 气泡字色  #每夜版2025.11.14起  新启用，popup替代preview
+  key_border_color: 按键边框 #边框宽度由key_border参数控制，#按键边框（图片背景无效）
+  悬浮窗边框: 首选（高亮标注项） #➊
+  候选分割线: 非首选 #➋
+  编码: 非首选 #➌
+  “^”插入符号: 非首选 #➍
+  非首选提示: 非首选 #➎
+  非首选序号: 非首选 #➏
+  气泡字色: 非首选 #➐
+  按键边框: 非首选 #➑
+#==================================================================
+
+  key_text_color: 按键字色 #🔴
+  hilited_key_text_color: 按键字高亮
+  key_symbol_color: 按键符色
+  hilited_key_symbol_color: 按键符高亮
+  shadow_color: 按键文字阴影 #阴影半径由shadow_radius参数控制
+  按键字高亮: 按键字色 #➊
+  按键符色: 按键字色 #➋
+  按键符高亮: 按键符色 #➌ #➊
+  按键文字阴影: 按键字色 #➍
+#==================================================================
+
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+  off_key_back_color: 常态背景
+  on_key_back_color: 锁定背景
+  锁定背景: 常态背景
+
+  hilited_off_key_back_color: 常态背景高亮
+  hilited_on_key_back_color: 锁定背景高亮
+  锁定背景高亮: 常态背景高亮
+
+  off_key_text_color: 常态字色
+  hilited_off_key_text_color: 常态字高亮
+  常态字高亮: 常态字色
+  常态符色: 常态字色
+  常态符高亮: 常态符色
+
+  on_key_text_color: 锁定字色
+  hilited_on_key_text_color: 锁定字高亮
+  锁定字高亮: 锁定字色
+
+# 🟠 键盘配色
+#==================================================================
+  #数字总览
+  0-9键色: off_key_back_color
+  0-9高亮: hilited_off_key_back_color
+  0-9字色: off_key_text_color
+  0-9字高亮: 数字字高亮
+  0-9符色: 数字符色
+  0-9符高亮: 数字符高亮
+
+  #数字分层-①
+  14560键色: 0-9键色
+  14560高亮: 0-9高亮
+  14560字色: 0-9字色
+  14560字高亮: 0-9字高亮
+  14560符色: 0-9符色
+  14560符高亮: 0-9符高亮
+
+  #数字分层-②
+  23789键色: 0-9键色
+  23789高亮: 0-9高亮
+  23789字色: 0-9字色
+  23789字高亮: 0-9字高亮
+  23789符色: 0-9符色
+  23789符高亮: 0-9符高亮
+
+  #数字各键
+  1键色: 14560键色
+  1高亮: 14560高亮
+  1字色: 14560字色
+  1字高亮: 14560字高亮
+  1符色: 14560符色
+  1符高亮: 14560符高亮
+
+  2键色: 23789键色
+  2高亮: 23789高亮
+  2字色: 23789字色
+  2字高亮: 23789字高亮
+  2符色: 23789符色
+  2符高亮: 23789符高亮
+
+  3键色: 23789键色
+  3高亮: 23789高亮
+  3字色: 23789字色
+  3字高亮: 23789字高亮
+  3符色: 23789符色
+  3符高亮: 23789符高亮
+
+  4键色: 14560键色
+  4高亮: 14560高亮
+  4字色: 14560字色
+  4字高亮: 14560字高亮
+  4符色: 14560符色
+  4符高亮: 14560符高亮
+
+  5键色: 14560键色
+  5高亮: 14560高亮
+  5字色: 14560字色
+  5字高亮: 14560字高亮
+  5符色: 14560符色
+  5符高亮: 14560符高亮
+
+  6键色: 14560键色
+  6高亮: 14560高亮
+  6字色: 14560字色
+  6字高亮: 14560字高亮
+  6符色: 14560符色
+  6符高亮: 14560符高亮
+
+  7键色: 23789键色
+  7高亮: 23789高亮
+  7字色: 23789字色
+  7字高亮: 23789字高亮
+  7符色: 23789符色
+  7符高亮: 23789符高亮
+
+  8键色: 23789键色
+  8高亮: 23789高亮
+  8字色: 23789字色
+  8字高亮: 23789字高亮
+  8符色: 23789符色
+  8符高亮: 23789符高亮
+
+  9键色: 23789键色
+  9高亮: 23789高亮
+  9字色: 23789字色
+  9字高亮: 23789字高亮
+  9符色: 23789符色
+  9符高亮: 23789符高亮
+
+  0键色: 14560键色
+  0高亮: 14560高亮
+  0字色: 14560字色
+  0字高亮: 14560字高亮
+  0符色: 14560符色
+  0符高亮: 14560符高亮
+
+  #字母总览
+  a-z键色: 按键
+  a-z高亮: 按键高亮
+  a-z字色: 按键字色
+  a-z字高亮: 按键字高亮
+  a-z符色: 按键符色
+  a-z符高亮: 按键符高亮
+
+  # 顶功
+  aeuio键色: 按键
+  aeuio高亮: 按键高亮
+  aeuio字色: 按键字色
+  aeuio字高亮: 按键字高亮
+  aeuio符色: 按键符色
+  aeuio符高亮: 按键符高亮
+
+  #字母·第①行
+  q键色: 按键
+  q高亮: 按键高亮
+  q字色: 按键字色
+  q字高亮: 按键字高亮
+  q符色: 按键符色
+  q符高亮: 按键符高亮
+
+  w键色: 按键
+  w高亮: 按键高亮
+  w字色: 按键字色
+  w字高亮: 按键字高亮
+  w符色: 按键符色
+  w符高亮: 按键符高亮
+
+  e键色: aeuio键色
+  e高亮: aeuio高亮
+  e字色: aeuio字色
+  e字高亮: aeuio字高亮
+  e符色: aeuio符色
+  e符高亮: aeuio符高亮
+
+  r键色: 按键
+  r高亮: 按键高亮
+  r字色: 按键字色
+  r字高亮: 按键字高亮
+  r符色: 按键符色
+  r符高亮: 按键符高亮
+
+  t键色: 按键
+  t高亮: 按键高亮
+  t字色: 按键字色
+  t字高亮: 按键字高亮
+  t符色: 按键符色
+  t符高亮: 按键符高亮
+
+  y键色: 按键
+  y高亮: 按键高亮
+  y字色: 按键字色
+  y字高亮: 按键字高亮
+  y符色: 按键符色
+  y符高亮: 按键符高亮
+
+  u键色: aeuio键色
+  u高亮: aeuio高亮
+  u字色: aeuio字色
+  u字高亮: aeuio字高亮
+  u符色: aeuio符色
+  u符高亮: aeuio符高亮
+
+  i键色: aeuio键色
+  i高亮: aeuio高亮
+  i字色: aeuio字色
+  i字高亮: aeuio字高亮
+  i符色: aeuio符色
+  i符高亮: aeuio符高亮
+
+  o键色: aeuio键色
+  o高亮: aeuio高亮
+  o字色: aeuio字色
+  o字高亮: aeuio字高亮
+  o符色: aeuio符色
+  o符高亮: aeuio符高亮
+
+  p键色: 按键
+  p高亮: 按键高亮
+  p字色: 按键字色
+  p字高亮: 按键字高亮
+  p符色: 按键符色
+  p符高亮: 按键符高亮
+
+  #字母·第②行
+  a键色: aeuio键色
+  a高亮: aeuio高亮
+  a字色: aeuio字色
+  a字高亮: aeuio字高亮
+  a符色: aeuio符色
+  a符高亮: aeuio符高亮
+
+  s键色: 按键
+  s高亮: 按键高亮
+  s字色: 按键字色
+  s字高亮: 按键字高亮
+  s符色: 按键符色
+  s符高亮: 按键符高亮
+
+  d键色: 按键
+  d高亮: 按键高亮
+  d字色: 按键字色
+  d字高亮: 按键字高亮
+  d符色: 按键符色
+  d符高亮: 按键符高亮
+
+  f键色: 按键
+  f高亮: 按键高亮
+  f字色: 按键字色
+  f字高亮: 按键字高亮
+  f符色: 按键符色
+  f符高亮: 按键符高亮
+
+  g键色: 按键
+  g高亮: 按键高亮
+  g字色: 按键字色
+  g字高亮: 按键字高亮
+  g符色: 按键符色
+  g符高亮: 按键符高亮
+
+  h键色: 按键
+  h高亮: 按键高亮
+  h字色: 按键字色
+  h字高亮: 按键字高亮
+  h符色: 按键符色
+  h符高亮: 按键符高亮
+
+  j键色: 按键
+  j高亮: 按键高亮
+  j字色: 按键字色
+  j字高亮: 按键字高亮
+  j符色: 按键符色
+  j符高亮: 按键符高亮
+
+  k键色: 按键
+  k高亮: 按键高亮
+  k字色: 按键字色
+  k字高亮: 按键字高亮
+  k符色: 按键符色
+  k符高亮: 按键符高亮
+
+  l键色: 按键
+  l高亮: 按键高亮
+  l字色: 按键字色
+  l字高亮: 按键字高亮
+  l符色: 按键符色
+  l符高亮: 按键符高亮
+
+  #字母·第②行-46键
+  h2键色: g键色
+  h2高亮: g高亮
+  h2字色: g字色
+  h2字高亮: g字高亮
+  h2符色: g符色
+  h2符高亮: g符高亮
+
+  j2键色: f键色
+  j2高亮: f高亮
+  j2字色: f字色
+  j2字高亮: f字高亮
+  j2符色: f符色
+  j2符高亮: f符高亮
+
+  k2键色: d键色
+  k2高亮: d高亮
+  k2字色: d字色
+  k2字高亮: d字高亮
+  k2符色: d符色
+  k2符高亮: d符高亮
+
+  l2键色: s键色
+  l2高亮: s高亮
+  l2字色: s字色
+  l2字高亮: s字高亮
+  l2符色: s符色
+  l2符高亮: s符高亮
+
+  分号键色: a键色
+  分号高亮: a高亮
+  分号字色: a字色
+  分号字高亮: a字高亮
+  分号符色: a符色
+  分号符高亮: a符高亮
+
+  #字母·第③行
+  z键色: 按键
+  z高亮: 按键高亮
+  z字色: 按键字色
+  z字高亮: 按键字高亮
+  z符色: 按键符色
+  z符高亮: 按键符高亮
+
+  x键色: 按键
+  x高亮: 按键高亮
+  x字色: 按键字色
+  x字高亮: 按键字高亮
+  x符色: 按键符色
+  x符高亮: 按键符高亮
+
+  c键色: 按键
+  c高亮: 按键高亮
+  c字色: 按键字色
+  c字高亮: 按键字高亮
+  c符色: 按键符色
+  c符高亮: 按键符高亮
+
+  v键色: 按键
+  v高亮: 按键高亮
+  v字色: 按键字色
+  v字高亮: 按键字高亮
+  v符色: 按键符色
+  v符高亮: 按键符高亮
+
+  b键色: 按键
+  b高亮: 按键高亮
+  b字色: 按键字色
+  b字高亮: 按键字高亮
+  b符色: 按键符色
+  b符高亮: 按键符高亮
+
+  n键色: 按键
+  n高亮: 按键高亮
+  n字色: 按键字色
+  n字高亮: 按键字高亮
+  n符色: 按键符色
+  n符高亮: 按键符高亮
+
+  m键色: 按键
+  m高亮: 按键高亮
+  m字色: 按键字色
+  m字高亮: 按键字高亮
+  m符色: 按键符色
+  m符高亮: 按键符高亮
+
+#==================================================================
+  # 功能区【含（非字母行）符号】·第①行
+  功能键色: off_key_back_color
+  功能高亮: hilited_off_key_back_color
+  功能字色: off_key_text_color
+  功能字高亮: hilited_off_key_text_color
+  功能符色: 常态符色
+  功能符高亮: 常态符高亮
+
+  退格键色: off_key_back_color
+  退格高亮: hilited_off_key_back_color
+  退格字色: off_key_text_color
+  退格字高亮: 退格字色
+  退格符色: 退格字色
+  退格符高亮: 退格符色
+
+  # 功能区【含（非字母行）符号】·第②行
+  数字键色: 功能键色
+  数字高亮: 功能高亮
+  数字字色: 功能字色
+  数字字高亮: 功能字色
+  数字符色: 功能字色
+  数字符高亮: 功能符色
+
+  斜杠键色: 逗号键色
+  斜杠高亮: 逗号高亮
+  斜杠字色: 逗号字色
+  斜杠字高亮: 逗号字色
+  斜杠符色: 逗号字色
+  斜杠符高亮: 逗号符色
+
+  逗号键色: 数字键色
+  逗号高亮: 数字高亮
+  逗号字色: 数字字色
+  逗号字高亮: 数字字色
+  逗号符色: 数字字色
+  逗号符高亮: 数字符色
+
+  空格键色: 按键
+  空格高亮: 按键高亮
+  空格字色: 按键字色
+  空格字高亮: 空格字色
+  空格符色: 空格字色
+  空格符高亮: 空格符色
+
+  引号键色: 句号键色
+  引号高亮: 句号高亮
+  引号字色: 句号字色
+  引号字高亮: 句号字色
+  引号符色: 句号字色
+  引号符高亮: 句号符色
+
+  句号键色: 退格键色
+  句号高亮: 退格高亮
+  句号字色: 退格字色
+  句号字高亮: 退格字色
+  句号符色: 退格字色
+  句号符高亮: 退格符色
+
+  回车键色: 退格键色
+  回车高亮: 退格高亮
+  回车字色: 退格字色
+  回车字高亮: 回车字色
+  回车符色: 回车字色
+  回车符高亮: 回车符色
+
+#==================================================================
+  #横屏
+  d横键色: d键色
+  d横高亮: d高亮
+  d横字色: d字色
+  d横字高亮: d字高亮
+  d横符色: d符色
+  d横符高亮: d符高亮
+
+  f横键色: f键色
+  f横高亮: f高亮
+  f横字色: f字色
+  f横字高亮: f字高亮
+  f横符色: f符色
+  f横符高亮: f符高亮
+
+  g横键色: g键色
+  g横高亮: g高亮
+  g横字色: g字色
+  g横字高亮: g字高亮
+  g横符色: g符色
+  g横符高亮: g符高亮
+
+  h横键色: g键色
+  h横高亮: g高亮
+  h横字色: g字色
+  h横字高亮: g字高亮
+  h横符色: g符色
+  h横符高亮: g符高亮
+
+  j横键色: f键色
+  j横高亮: f高亮
+  j横字色: f字色
+  j横字高亮: f字高亮
+  j横符色: f符色
+  j横符高亮: f符高亮
+
+  k横键色: d键色
+  k横高亮: d高亮
+  k横字色: d字色
+  k横字高亮: d字高亮
+  k横符色: d符色
+  k横符高亮: d符高亮
+
+  l横键色: s键色
+  l横高亮: s高亮
+  l横字色: s字色
+  l横字高亮: s字高亮
+  l横符色: s符色
+  l横符高亮: s符高亮
+
+  分号横键色: a键色
+  分号横高亮: a高亮
+  分号横字色: a字色
+  分号横字高亮: a字高亮
+  分号横符色: a符色
+  分号横符高亮: a符高亮
+
+#==================================================================
+  #辅助小键盘
+  kp1键色: 按键
+  kp1高亮: 按键高亮
+  kp1字色: 按键字色
+  kp1字高亮: 按键字高亮
+  kp1符色: 按键符色
+  kp1符高亮: 按键符高亮
+
+  kp2键色: 按键
+  kp2高亮: 按键高亮
+  kp2字色: 按键字色
+  kp2字高亮: 按键字高亮
+  kp2符色: 按键符色
+  kp2符高亮: 按键符高亮
+
+  kp3键色: 按键
+  kp3高亮: 按键高亮
+  kp3字色: 按键字色
+  kp3字高亮: 按键字高亮
+  kp3符色: 按键符色
+  kp3符高亮: 按键符高亮
+
+  kp4键色: 按键
+  kp4高亮: 按键高亮
+  kp4字色: 按键字色
+  kp4字高亮: 按键字高亮
+  kp4符色: 按键符色
+  kp4符高亮: 按键符高亮
+
+  kp5键色: 按键
+  kp5高亮: 按键高亮
+  kp5字色: 按键字色
+  kp5字高亮: 按键字高亮
+  kp5符色: 按键符色
+  kp5符高亮: 按键符高亮
+
+  kp6键色: 按键
+  kp6高亮: 按键高亮
+  kp6字色: 按键字色
+  kp6字高亮: 按键字高亮
+  kp6符色: 按键符色
+  kp6符高亮: 按键符高亮
+
+  kp7键色: 按键
+  kp7高亮: 按键高亮
+  kp7字色: 按键字色
+  kp7字高亮: 按键字高亮
+  kp7符色: 按键符色
+  kp7符高亮: 按键符高亮
+
+  kp8键色: 按键
+  kp8高亮: 按键高亮
+  kp8字色: 按键字色
+  kp8字高亮: 按键字高亮
+  kp8符色: 按键符色
+  kp8符高亮: 按键符高亮
+
+  kp9键色: 按键
+  kp9高亮: 按键高亮
+  kp9字色: 按键字色
+  kp9字高亮: 按键字高亮
+  kp9符色: 按键符色
+  kp9符高亮: 按键符高亮
+
+  kp0键色: 按键
+  kp0高亮: 按键高亮
+  kp0字色: 按键字色
+  kp0字高亮: 按键字高亮
+  kp0符色: 按键符色
+  kp0符高亮: 按键符高亮
+
+  加号键色: 功能键色
+  加号高亮: 功能高亮
+  加号字色: 功能字色
+  加号字高亮: 加号字色
+  加号符色: 加号字色
+  加号符高亮: 加号符色
+
+  点键色: 退格键色
+  点高亮: 退格高亮
+  点字色: 退格字色
+  点字高亮: 点字色
+  点符色: 点字色
+  点符高亮: 点符色
+
+#==================================================================
+  # 数字&编辑
+  方向键色: 功能键色
+  方向高亮: 功能高亮
+  方向字色: 功能字色
+  方向字高亮: 方向字色
+  方向符色: 方向字色
+  方向符高亮: 方向符色
+
+  确认键色: 退格键色
+  确认高亮: 退格高亮
+  确认字色: 退格字色
+  确认字高亮: 确认字色
+  确认符色: 确认字色
+  确认符高亮: 确认符色
+
+#==================================================================
+  # 符号键盘
+  选中键色: 回车键色
+  选中高亮: 回车高亮
+  选中字色: 回车字色
+  选中字高亮: 选中字色
+  选中符色: 选中字色
+  选中符高亮: 选中符色
+
+#==================================================================
+  #快捷工具栏
+  工具栏前景色: candidate_text_color  #candidate_text_color: 非首选
+
+# 配色方案：
+#（以下配色项注释参数无定义则跟随，悬浮窗定义图片背景报错，各项参数以顿号分隔）
+preset_color_schemes:
+  default:
+    name: 清白
+    dark_scheme: e0 #指定夜间配色
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 0xB2C7CC #状态栏、悬浮窗^、气泡
+    悬浮窗^: 0xbffefefe
+    按键: 思无邪/纯真/清白/zj.9.png
+    按键高亮: 0x0E5C68
+# 🍑 字色：
+    首选（高亮标注项）: 0xDC143C #首选提示、首选序号、气泡字高亮
+    非首选: 0x353535 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0x535353 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/纯真/清白/gn.9.png #锁定背景
+    常态背景高亮: 0xFBFBFB #锁定背景高亮
+    常态字色: 0xFFB773 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xFF0000 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x0E5C68
+
+  e:
+    name: 玫金
+    dark_scheme: e1 #指定夜间配色
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 0xDBC1C0 #状态栏、悬浮窗^、气泡
+    悬浮窗^: 0xbffefefe
+    按键: 思无邪/纯真/玫金/zj.9.png
+    按键高亮: 0x810100
+# 🍑 字色：
+    首选（高亮标注项）: 0x810100 #首选提示、首选序号、气泡字高亮
+    非首选: 0x303030 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0x810100 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/纯真/玫金/gn.9.png #锁定背景
+    常态背景高亮: 0xFBFBFB #锁定背景高亮
+    常态字色: 0xF1DFBB #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xFF0000 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x810100
+
+  e0:
+    name: 渐变
+    light_scheme: default #指定日间配色
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/纯真/渐变/jp.png #状态栏、悬浮窗^、气泡
+#    状态栏: 思无邪/纯真/渐变/ztl.png
+    悬浮窗^: 0xEDDBD6
+    按键: 思无邪/纯真/渐变/zj.9.png
+    按键高亮: 0xB4B8C1
+    回车键色: 思无邪/纯真/渐变/hc.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xDC143C #首选提示、首选序号、气泡字高亮
+    非首选: 0x353535 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0x535353 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    0-9字色: 0x535353
+    回车字色: 0xFBFBFB
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/纯真/渐变/gn.9.png #锁定背景
+    常态背景高亮: 0xFBFBFB #锁定背景高亮
+    常态字色: 0x303030 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xFF0000 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x4876FD
+
+  e1:
+    name: 彩虹
+    author: 移植自百度
+    light_scheme: e #指定日间配色
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 0xDED4CE #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/纯真/彩虹/ztl.9.png
+    按键: 思无邪/纯真/彩虹/zj.9.png
+    按键高亮: 思无邪/纯真/彩虹/zjh.9.png
+    q键色: 思无邪/纯真/彩虹/q.9.png
+    w键色: 思无邪/纯真/彩虹/w.9.png
+    e键色: 思无邪/纯真/彩虹/e.9.png
+    r键色: 思无邪/纯真/彩虹/r.9.png
+    t键色: 思无邪/纯真/彩虹/t.9.png
+    y键色: 思无邪/纯真/彩虹/y.9.png
+    u键色: 思无邪/纯真/彩虹/u.9.png
+    i键色: 思无邪/纯真/彩虹/i.9.png
+    o键色: 思无邪/纯真/彩虹/o.9.png
+    p键色: 思无邪/纯真/彩虹/p.9.png
+    a键色: 思无邪/纯真/彩虹/a.9.png
+    s键色: 思无邪/纯真/彩虹/s.9.png
+    d键色: 思无邪/纯真/彩虹/d.9.png
+    f键色: 思无邪/纯真/彩虹/f.9.png
+    g键色: 思无邪/纯真/彩虹/g.9.png
+    h键色: 思无邪/纯真/彩虹/h.9.png
+    j键色: 思无邪/纯真/彩虹/j.9.png
+    k键色: 思无邪/纯真/彩虹/k.9.png
+    l键色: 思无邪/纯真/彩虹/l.9.png
+    z键色: 思无邪/纯真/彩虹/z.9.png
+    x键色: 思无邪/纯真/彩虹/x.9.png
+    c键色: 思无邪/纯真/彩虹/c.9.png
+    v键色: 思无邪/纯真/彩虹/v.9.png
+    b键色: 思无邪/纯真/彩虹/b.9.png
+    n键色: 思无邪/纯真/彩虹/n.9.png
+    m键色: 思无邪/纯真/彩虹/m.9.png
+    空格键色: 思无邪/纯真/彩虹/zj.9.png
+    回车键色: 思无邪/纯真/彩虹/hc.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xF04E46 #首选提示、首选序号、气泡字高亮
+    非首选: 0x454545 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0x454545 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    回车字色: 0x353535
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/纯真/彩虹/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/纯真/彩虹/zjh.9.png #锁定背景高亮
+    常态字色: 0x404040 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0xFF9090
+
+  e2:
+    name: 哔哩
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 0xD1D4DD #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/纯真/哔哩/ztl.9.png
+    悬浮窗^: 0xFDFDFD
+    按键: 思无邪/纯真/哔哩/zj.9.png
+    按键高亮: 思无邪/纯真/哔哩/zjh.9.png
+    0-9键色: 思无邪/纯真/哔哩/zj.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xFF0299 #首选提示、首选序号、气泡字高亮
+    非首选: 0x353535 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0x535353 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    0-9字色: 0x535353
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/纯真/哔哩/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/纯真/哔哩/gnh.9.png #锁定背景高亮
+    常态字色: 0xFEEEEE #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0x00FF00 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0xF4588C
+
+  e3:
+    name: 红蓝
+    dark_scheme: e4 #指定夜间配色
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 0xD1D4DD #状态栏、悬浮窗^、气泡
+#    状态栏: 思无邪/纯真/红蓝/ztl.9.png
+    悬浮窗^: 0xFDFDFD
+    按键: 思无邪/纯真/红蓝/zj.9.png
+    按键高亮: 思无邪/纯真/红蓝/zjh.9.png
+    0-9键色: 思无邪/纯真/红蓝/zj.9.png
+    退格键色: 思无邪/纯真/红蓝/hc.9.png
+    退格高亮: 思无邪/纯真/红蓝/zjh.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xFF0299 #首选提示、首选序号、气泡字高亮
+    非首选: 0x353535 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0x535353 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    0-9字色: 0x535353
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/纯真/红蓝/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/纯真/红蓝/gnh.9.png #锁定背景高亮
+    常态字色: 0xFEEEEE #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0x00FF00 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x00A1D6
+
+  e4:
+    name: 朦胧
+    light_scheme: e3 #指定日间配色
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 0xF5F6FA #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/纯真/朦胧/ztl.9.png
+    按键: 思无邪/纯真/朦胧/zj.9.png
+    按键高亮: 思无邪/纯真/朦胧/zjh.9.png
+    0-9键色: 思无邪/纯真/朦胧/a.9.png
+    q键色: 思无邪/纯真/朦胧/q.9.png
+    w键色: 思无邪/纯真/朦胧/w.9.png
+    e键色: 思无邪/纯真/朦胧/e.9.png
+    r键色: 思无邪/纯真/朦胧/r.9.png
+    t键色: 思无邪/纯真/朦胧/t.9.png
+    y键色: 思无邪/纯真/朦胧/t.9.png
+    u键色: 思无邪/纯真/朦胧/r.9.png
+    i键色: 思无邪/纯真/朦胧/e.9.png
+    o键色: 思无邪/纯真/朦胧/w.9.png
+    p键色: 思无邪/纯真/朦胧/q.9.png
+    a键色: 思无邪/纯真/朦胧/a.9.png
+    s键色: 思无邪/纯真/朦胧/s.9.png
+    d键色: 思无邪/纯真/朦胧/d.9.png
+    f键色: 思无邪/纯真/朦胧/f.9.png
+    g键色: 思无邪/纯真/朦胧/g.9.png
+    h键色: 思无邪/纯真/朦胧/f.9.png
+    j键色: 思无邪/纯真/朦胧/d.9.png
+    k键色: 思无邪/纯真/朦胧/s.9.png
+    l键色: 思无邪/纯真/朦胧/a.9.png
+    z键色: 思无邪/纯真/朦胧/z.9.png
+    x键色: 思无邪/纯真/朦胧/x.9.png
+    c键色: 思无邪/纯真/朦胧/c.9.png
+    v键色: 思无邪/纯真/朦胧/v.9.png
+    b键色: 思无邪/纯真/朦胧/c.9.png
+    n键色: 思无邪/纯真/朦胧/x.9.png
+    m键色: 思无邪/纯真/朦胧/z.9.png
+    a高亮: 思无邪/纯真/朦胧/gnh.9.png
+    s高亮: 思无邪/纯真/朦胧/gnh.9.png
+    k高亮: 思无邪/纯真/朦胧/gnh.9.png
+    l高亮: 思无邪/纯真/朦胧/gnh.9.png
+    z高亮: 思无邪/纯真/朦胧/gnh.9.png
+    x高亮: 思无邪/纯真/朦胧/gnh.9.png
+    c高亮: 思无邪/纯真/朦胧/gnh.9.png
+    v高亮: 思无邪/纯真/朦胧/gnh.9.png
+    b高亮: 思无邪/纯真/朦胧/gnh.9.png
+    n高亮: 思无邪/纯真/朦胧/gnh.9.png
+    m高亮: 思无邪/纯真/朦胧/gnh.9.png
+    空格键色: 思无邪/纯真/朦胧/a.9.png
+    回车键色: 思无邪/纯真/朦胧/a.9.png
+    kp1键色: 思无邪/纯真/朦胧/w.9.png
+    kp2键色: 思无邪/纯真/朦胧/e.9.png
+    kp3键色: 思无邪/纯真/朦胧/w.9.png
+    kp4键色: 思无邪/纯真/朦胧/s.9.png
+    kp5键色: 思无邪/纯真/朦胧/d.9.png
+    kp6键色: 思无邪/纯真/朦胧/s.9.png
+    kp7键色: 思无邪/纯真/朦胧/x.9.png
+    kp8键色: 思无邪/纯真/朦胧/c.9.png
+    kp9键色: 思无邪/纯真/朦胧/x.9.png
+    kp0键色: 思无邪/纯真/朦胧/a.9.png
+    kp7高亮: 思无邪/纯真/朦胧/gnh.9.png
+    kp8高亮: 思无邪/纯真/朦胧/gnh.9.png
+    kp9高亮: 思无邪/纯真/朦胧/gnh.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xF04E46 #首选提示、首选序号、气泡字高亮
+    非首选: 0x353535 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0x454545 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    0-9字色: 0x454545
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/纯真/朦胧/q.9.png #锁定背景
+    常态背景高亮: 思无邪/纯真/朦胧/gnh.9.png #锁定背景高亮
+    常态字色: 0x353535 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x58C7D5
+
+  e5:
+    name: 灰白
+    dark_scheme: e6 #指定夜间配色
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 0xD0D3DC #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/纯真/灰白/ztl.9.png
+    悬浮窗^: 0xFDFDFD
+    按键: 思无邪/纯真/灰白/zj.9.png
+    按键高亮: 思无邪/纯真/灰白/zjh.9.png
+    回车键色: 思无邪/纯真/灰白/hc.9.png
+    回车高亮: 思无邪/纯真/灰白/hch.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xDC143C #首选提示、首选序号、气泡字高亮
+    非首选: 0x535353 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0x535353 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    回车字色: 0xF9F9F9
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/纯真/灰白/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/纯真/灰白/gnh.9.png #锁定背景高亮
+    常态字色: 0x323232 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x3266A0
+
+  e6:
+    name: 灰黑
+    light_scheme: e5 #指定日间配色
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 0x292929 #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/纯真/灰黑/ztl.9.png
+    悬浮窗^: 0x3A3A3A
+    按键: 思无邪/纯真/灰黑/zj.9.png
+    按键高亮: 思无邪/纯真/灰黑/zjh.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xFF6666 #首选提示、首选序号、气泡字高亮
+    非首选: 0xDDDDDD #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    按键字色: 0xDDDDDD #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    编码: 0xFF6666
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF6666
+    非首选序号: 0x2E81FF
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/纯真/灰黑/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/纯真/灰黑/gnh.9.png #锁定背景高亮
+    常态字色: 0xDDDDDD #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x3266A0
+
+  e7:
+    name: 小鹤
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 0xD0D3DC #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/纯真/小鹤/ztl.9.png
+    悬浮窗^: 0xFDFDFD
+    按键: 思无邪/纯真/小鹤/zj.9.png
+    按键高亮: 思无邪/纯真/小鹤/zjh.9.png
+    0-9键色: 思无邪/纯真/小鹤/zj.9.png
+    回车键色: 思无邪/纯真/小鹤/hc.9.png
+    回车高亮: 思无邪/纯真/小鹤/hch.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xDC143C #首选提示、首选序号、气泡字高亮
+    非首选: 0x535353 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0x535353 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    0-9字色: 0x535353
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/纯真/小鹤/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/纯真/小鹤/gnh.9.png #锁定背景高亮
+    常态字色: 0xF9F9F9 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0xF97F70
+
+  g:
+    name: 唐 · 海浪起
+    author: 移植自百度
+    dark_scheme: g0 #指定夜间配色
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/国风·壹/唐 · 海浪起/jp.9.png #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/国风·壹/唐 · 海浪起/ztl.9.png
+    悬浮窗^: 0x472424
+    按键: 思无邪/国风·壹/唐 · 海浪起/zj.9.png
+    按键高亮: 思无邪/国风·壹/唐 · 海浪起/zjh.9.png
+    空格键色: 思无邪/国风·壹/唐 · 海浪起/kg.9.png
+    空格高亮: 思无邪/国风·壹/唐 · 海浪起/kgh.9.png
+    回车键色: 思无邪/国风·壹/唐 · 海浪起/hc.9.png
+    回车高亮: 思无邪/国风·壹/唐 · 海浪起/hch.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0x7ACCAD #首选提示、首选序号、气泡字高亮
+    非首选: 0xFCD9CA #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0x7ACCAD
+    首选序号: 0x2E81FF
+    非首选提示: 0x7ACCAD
+    非首选序号: 0x2E81FF
+    按键字色: 0x6D220B #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    空格字色: 0xFFD7C7
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/国风·壹/唐 · 海浪起/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/国风·壹/唐 · 海浪起/gnh.9.png #锁定背景高亮
+    常态字色: 0xFFD7C7 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0x4ACCAD #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x24694E
+
+  g0:
+    name: 唐 · 海浪起  •  深色
+    author: 移植自百度
+    light_scheme: g #指定日间配色
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/国风·壹/唐 · 海浪起  •  深色/jp.9.png #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/国风·壹/唐 · 海浪起  •  深色/ztl.9.png
+    悬浮窗^: 0x3C1212
+    按键: 思无邪/国风·壹/唐 · 海浪起  •  深色/zj.9.png
+    按键高亮: 思无邪/国风·壹/唐 · 海浪起/zjh.9.png
+    空格键色: 思无邪/国风·壹/唐 · 海浪起/kg.9.png
+    空格高亮: 思无邪/国风·壹/唐 · 海浪起/kgh.9.png
+    回车键色: 思无邪/国风·壹/唐 · 海浪起/hc.9.png
+    回车高亮: 思无邪/国风·壹/唐 · 海浪起/hch.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0x50B38D #首选提示、首选序号、气泡字高亮
+    非首选: 0xEDB7A1 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0x7ACCAD
+    首选序号: 0x2E81FF
+    非首选提示: 0x7ACCAD
+    非首选序号: 0x2E81FF
+    按键字色: 0x6D220B #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    空格字色: 0xFFC5AE
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/国风·壹/唐 · 海浪起  •  深色/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/国风·壹/唐 · 海浪起/gnh.9.png #锁定背景高亮
+    常态字色: 0xFFC5AE #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0x4ACCAD #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x24694E
+
+  g1:
+    name: 宋 · 凉风至
+    author: 移植自百度
+    dark_scheme: g2 #指定夜间配色
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+#    键盘(状态栏+底栏): 思无邪/国风·壹/宋 · 凉风至/jp.9.png #状态栏、悬浮窗^、气泡
+    键盘(状态栏+底栏): 0x07424A #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/国风·壹/宋 · 凉风至/ztl.9.png
+    悬浮窗^: 0x07424A
+    按键: 思无邪/国风·壹/宋 · 凉风至/zj.9.png
+    按键高亮: 思无邪/国风·壹/宋 · 凉风至/zjh.9.png
+    空格键色: 思无邪/国风·壹/宋 · 凉风至/kg.9.png
+    空格高亮: 思无邪/国风·壹/宋 · 凉风至/kgh.9.png
+    回车键色: 思无邪/国风·壹/宋 · 凉风至/hc.9.png
+    回车高亮: 思无邪/国风·壹/宋 · 凉风至/zj.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xEDD9A7 #首选提示、首选序号、气泡字高亮
+    非首选: 0xE7F3F9 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xEDD9A7
+    首选序号: 0xFF6666
+    非首选提示: 0xEDD9A7
+    非首选序号: 0xFF6666
+    按键字色: 0x558098 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    回车字高亮: 0x558098
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/国风·壹/宋 · 凉风至/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/国风·壹/宋 · 凉风至/gnh.9.png #锁定背景高亮
+    常态字色: 0xE7F3F9 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xEFD256 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x8D3332
+
+  g2:
+    name: 宋 · 凉风至  •  深色
+    author: 移植自百度
+    light_scheme: g1 #指定日间配色
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+#    键盘(状态栏+底栏): 思无邪/国风·壹/宋 · 凉风至  •  深色/jp.9.png #状态栏、悬浮窗^、气泡
+    键盘(状态栏+底栏): 0x05282D #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/国风·壹/宋 · 凉风至  •  深色/ztl.9.png
+    悬浮窗^: 0x031B1E
+    按键: 思无邪/国风·壹/宋 · 凉风至  •  深色/zj.9.png
+    按键高亮: 思无邪/国风·壹/宋 · 凉风至  •  深色/zjh.9.png
+    0-9键色: 思无邪/国风·壹/宋 · 凉风至  •  深色/zj.9.png
+    0-9高亮: 思无邪/国风·壹/宋 · 凉风至  •  深色/zjh.9.png
+    空格键色: 思无邪/国风·壹/宋 · 凉风至  •  深色/kg.9.png
+    空格高亮: 思无邪/国风·壹/宋 · 凉风至  •  深色/kgh.9.png
+    回车键色: 思无邪/国风·壹/宋 · 凉风至  •  深色/hc.9.png
+    回车高亮: 思无邪/国风·壹/宋 · 凉风至  •  深色/zj.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xDBCA9E #首选提示、首选序号、气泡字高亮
+    非首选: 0xD3DCE0 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    按键字色: 0xA4BECD #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    编码: 0xDBCA9E
+    首选序号: 0xFF6666
+    非首选提示: 0xDBCA9E
+    非首选序号: 0xFF6666
+    0-9字色: 0xA4BECD
+    回车字高亮: 0xA4BECD
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/国风·壹/宋 · 凉风至  •  深色/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/国风·壹/宋 · 凉风至  •  深色/hc.9.png #锁定背景高亮
+    常态字色: 0xBAC9D1 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xFF9600 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x8D3332
+
+  g3:
+    name: 元 · 书卷里
+    author: 移植自百度
+    dark_scheme: g4 #指定夜间配色
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/国风·壹/元 · 书卷里/jp.9.png #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/国风·壹/元 · 书卷里/ztl.9.png
+    悬浮窗^: 0x9B8A77
+    按键: 思无邪/国风·壹/元 · 书卷里/zj.9.png
+    按键高亮: 思无邪/国风·壹/元 · 书卷里/zjh.9.png
+    数字键色: 思无邪/国风·壹/元 · 书卷里/sz.9.png
+    空格键色: 思无邪/国风·壹/元 · 书卷里/kg.9.png
+    空格高亮: 思无邪/国风·壹/元 · 书卷里/kgh.9.png
+    回车键色: 思无邪/国风·壹/元 · 书卷里/hc.9.png
+    回车高亮: 思无邪/国风·壹/元 · 书卷里/hch.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xFFB773 #首选提示、首选序号、气泡字高亮
+    非首选: 0xFFF4E5 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFFB773
+    首选序号: 0x52D7BC
+    非首选提示: 0xFFB773
+    非首选序号: 0x52D7BC
+    按键字色: 0x615444 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    回车字色: 0x4F4437
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/国风·壹/元 · 书卷里/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/国风·壹/元 · 书卷里/gnh.9.png #锁定背景高亮
+    常态字色: 0xEEDECA #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xFFFC00 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0xF3E3CE
+    气泡字高亮: 0x615444
+
+  g4:
+    name: 元 · 书卷里  •  深色
+    author: 移植自百度
+    light_scheme: g3 #指定日间配色
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/国风·壹/元 · 书卷里  •  深色/jp.9.png #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/国风·壹/元 · 书卷里  •  深色/ztl.9.png
+    悬浮窗^: 0x3E362E
+    按键: 思无邪/国风·壹/元 · 书卷里  •  深色/zj.9.png
+    按键高亮: 思无邪/国风·壹/元 · 书卷里  •  深色/zjh.9.png
+    空格键色: 思无邪/国风·壹/元 · 书卷里  •  深色/kg.9.png
+    空格高亮: 思无邪/国风·壹/元 · 书卷里  •  深色/kgh.9.png
+    回车键色: 思无邪/国风·壹/元 · 书卷里  •  深色/zj.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xFFB773 #首选提示、首选序号、气泡字高亮
+    非首选: 0xF7E7D3 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFFB773
+    首选序号: 0x52D7BC
+    非首选提示: 0xFFB773
+    非首选序号: 0x52D7BC
+    按键字色: 0xF7E7D3 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/国风·壹/元 · 书卷里  •  深色/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/国风·壹/元 · 书卷里  •  深色/gnh.9.png #锁定背景高亮
+    常态字色: 0xF7E7D3 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xFFFC00 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x91816B
+    气泡字高亮: 0xEEDECA
+
+  g5:
+    name: 明 · 山水间
+    author: 移植自百度
+    dark_scheme: g6 #指定夜间配色
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+#    键盘(状态栏+底栏): 思无邪/国风·壹/明 · 山水间/jp.9.png #状态栏、悬浮窗^、气泡
+    键盘(状态栏+底栏): 0x2C3441 #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/国风·壹/明 · 山水间/ztl.9.png
+    悬浮窗^: 0xF5F5F5
+    按键: 思无邪/国风·壹/明 · 山水间/zj.9.png
+    按键高亮: 思无邪/国风·壹/明 · 山水间/zjh.9.png
+    空格键色: 思无邪/国风·壹/明 · 山水间/kg.9.png
+    空格高亮: 思无邪/国风·壹/明 · 山水间/kgh.9.png
+    回车键色: 思无邪/国风·壹/明 · 山水间/hc.9.png
+    回车高亮: 思无邪/国风·壹/明 · 山水间/hch.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xD04E46 #首选提示、首选序号、气泡字高亮
+    非首选: 0x2C3441 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    按键字色: 0xECF3FF #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    编码: 0xD04E46
+    首选序号: 0x2E81FF
+    非首选提示: 0xD04E46
+    非首选序号: 0x2E81FF
+    空格字色: 0x505764
+    0-9字高亮: 0x505764
+    0-9符高亮: 0x505764
+    退格字高亮: 0x505764
+    退格符高亮: 0x505764
+    回车字色: 0x505764
+    回车字高亮: 0xECF3FF
+    回车符高亮: 0xECF3FF
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/国风·壹/明 · 山水间/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/国风·壹/明 · 山水间/gnh.9.png #锁定背景高亮
+    常态字色: 0xDDE2EB #常态字高亮、常态符色、常态符高亮
+    常态字高亮: 0x505764
+    常态符高亮: 0x505764
+    锁定字色: 0xFA7069 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x3B4350
+    气泡字高亮: 0xDDE2EB
+
+  g6:
+    name: 明 · 山水间  •  深色
+    author: 移植自百度
+    light_scheme: g5 #指定日间配色
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+#    键盘(状态栏+底栏): 思无邪/国风·壹/明 · 山水间  •  深色/jp.9.png #状态栏、悬浮窗^、气泡
+    键盘(状态栏+底栏): 0x222731 #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/国风·壹/明 · 山水间  •  深色/ztl.9.png
+    悬浮窗^: 0x242B35
+    按键: 思无邪/国风·壹/明 · 山水间  •  深色/zj.9.png
+    按键高亮: 思无邪/国风·壹/明 · 山水间  •  深色/zjh.9.png
+    空格键色: 思无邪/国风·壹/明 · 山水间  •  深色/kg.9.png
+    空格高亮: 思无邪/国风·壹/明 · 山水间  •  深色/kgh.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xFA7069 #首选提示、首选序号、气泡字高亮
+    非首选: 0xECF3FF #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFA7069
+    首选序号: 0x2E81FF
+    非首选提示: 0xFA7069
+    非首选序号: 0x2E81FF
+    按键字色: 0xECF3FF #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    空格字色: 0x505764
+    0-9字高亮: 0x505764
+    0-9符高亮: 0x505764
+    退格字高亮: 0x505764
+    退格符高亮: 0x505764
+    回车字色: 0xDBDFE8
+    回车字高亮: 0x505764
+    回车符高亮: 0xECF3FF
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/国风·壹/明 · 山水间  •  深色/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/国风·壹/明 · 山水间  •  深色/gnh.9.png #锁定背景高亮
+    常态字色: 0xDBDFE8 #常态字高亮、常态符色、常态符高亮
+    常态字高亮: 0x505764
+    常态符高亮: 0x505764
+    锁定字色: 0xFA7069 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x3B4350
+    气泡字高亮: 0xDDE2EB
+
+  g7:
+    name: 清 · 深宫外
+    author: 移植自百度
+    dark_scheme: g8 #指定夜间配色
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+#    键盘(状态栏+底栏): 思无邪/国风·壹/清 · 深宫外/jp.9.png #状态栏、悬浮窗^、气泡
+    键盘(状态栏+底栏): 0x0F2F44 #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/国风·壹/清 · 深宫外/ztl.9.png
+    悬浮窗^: 0x0F2F44
+    按键: 思无邪/国风·壹/清 · 深宫外/zj.9.png
+    按键高亮: 思无邪/国风·壹/清 · 深宫外/zjh.9.png
+    空格键色: 思无邪/国风·壹/清 · 深宫外/kg.9.png
+    空格高亮: 思无邪/国风·壹/清 · 深宫外/kgh.9.png
+    回车键色: 思无邪/国风·壹/清 · 深宫外/hc.9.png
+    回车高亮: 思无邪/国风·壹/清 · 深宫外/hch.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xFFB773 #首选提示、首选序号、气泡字高亮
+    非首选: 0xFFF6E5 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFFB773
+    首选序号: 0x52D7BC
+    非首选提示: 0xFFB773
+    非首选序号: 0x52D7BC
+    按键字色: 0x32414E #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    回车字色: 0xF5D09C
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/国风·壹/清 · 深宫外/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/国风·壹/清 · 深宫外/zj.9.png #锁定背景高亮
+    常态字色: 0xFAD6A0 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xFA7069 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0xC93F3F
+
+  g8:
+    name: 清 · 深宫外  •  深色
+    author: 移植自百度
+    light_scheme: g7 #指定日间配色
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+#    键盘(状态栏+底栏): 思无邪/国风·壹/清 · 深宫外  •  深色/jp.9.png #状态栏、悬浮窗^、气泡
+    键盘(状态栏+底栏): 0x021426 #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/国风·壹/清 · 深宫外  •  深色/ztl.9.png
+    悬浮窗^: 0x021426
+    按键: 思无邪/国风·壹/清 · 深宫外  •  深色/zj.9.png
+    按键高亮: 思无邪/国风·壹/清 · 深宫外  •  深色/zjh.9.png
+    0-9键色: 思无邪/国风·壹/清 · 深宫外  •  深色/zj.9.png
+    0-9高亮: 思无邪/国风·壹/清 · 深宫外  •  深色/zjh.9.png
+    空格键色: 思无邪/国风·壹/清 · 深宫外  •  深色/kg.9.png
+    空格高亮: 思无邪/国风·壹/清 · 深宫外  •  深色/kgh.9.png
+    回车键色: 思无邪/国风·壹/清 · 深宫外  •  深色/hc.9.png
+    回车高亮: 思无邪/国风·壹/清 · 深宫外  •  深色/hch.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xFFB773 #首选提示、首选序号、气泡字高亮
+    非首选: 0xFFF6E5 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFFB773
+    首选序号: 0x52D7BC
+    非首选提示: 0xFFB773
+    非首选序号: 0x52D7BC
+    按键字色: 0xFFE2A6 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    0-9字色: 0xFFE2A6
+    回车字色: 0xFEDDA2
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/国风·壹/清 · 深宫外  •  深色/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/国风·壹/清 · 深宫外  •  深色/zj.9.png #锁定背景高亮
+    常态字色: 0xFFE2A6 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xFA7069 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0xC93F3F
+
+  j:
+    name: 唐 · 不负韶华
+    author: 移植自搜狗
+    dark_scheme: j0 #指定夜间配色
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+#    键盘(状态栏+底栏): 思无邪/国风·贰/唐 · 不负韶华/jp.9.png #状态栏、悬浮窗^、气泡
+    键盘(状态栏+底栏): 0x022B31 #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/国风·贰/唐 · 不负韶华/ztl.9.png
+    悬浮窗^: 0x022B31
+    按键: 思无邪/国风·贰/唐 · 不负韶华/zj.9.png
+    按键高亮: 思无邪/国风·贰/唐 · 不负韶华/zjh.9.png
+    0-9键色: 思无邪/国风·贰/唐 · 不负韶华/kgh.9.png
+    退格键色: 思无邪/国风·贰/唐 · 不负韶华/tg.9.png
+    退格高亮: 思无邪/国风·贰/唐 · 不负韶华/hc.9.png
+    数字键色: 思无邪/国风·贰/唐 · 不负韶华/sz.9.png
+    逗号键色: 思无邪/国风·贰/唐 · 不负韶华/kgh.9.png
+    空格键色: 思无邪/国风·贰/唐 · 不负韶华/kg.9.png
+    空格高亮: 思无邪/国风·贰/唐 · 不负韶华/kgh.9.png
+    句号键色: 思无邪/国风·贰/唐 · 不负韶华/kgh.9.png
+    回车键色: 思无邪/国风·贰/唐 · 不负韶华/hc.9.png
+    回车高亮: 思无邪/国风·贰/唐 · 不负韶华/tg.9.png
+    加号键色: 思无邪/国风·贰/唐 · 不负韶华/kgh.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0x26BF96 #首选提示、首选序号、气泡字高亮
+    非首选: 0xBDECF2 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0x26BF96
+    首选序号: 0xFF6666
+    非首选提示: 0x26BF96
+    非首选序号: 0xFF6666
+    按键字色: 0x0D4952 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    按键字高亮: 0x97D5DE
+    按键符高亮: 0x97D5DE
+    0-9字高亮: 0x0D4952
+    0-9符高亮: 0x0D4952
+    退格字色: 0x0D4952
+    逗号字高亮: 0x0D4952
+    逗号符高亮: 0x0D4952
+    空格字高亮: 0x97D5DE
+    空格符高亮: 0x97D5DE
+    句号字色: 0x97D5DE
+    句号字高亮: 0x0D4952
+    句号符色: 0x97D5DE
+    句号符高亮: 0x0D4952
+    数字字高亮: 0x0D4952
+    数字符高亮: 0x0D4952
+    回车字色: 0xD8EAE9
+    回车字高亮: 0x0D4952
+    回车符高亮: 0x0D4952
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/国风·贰/唐 · 不负韶华/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/国风·贰/唐 · 不负韶华/zj.9.png #锁定背景高亮
+    常态字色: 0x97D5DE #常态字高亮、常态符色、常态符高亮
+    常态字高亮: 0x0D4952
+    常态符高亮: 0x0D4952
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0xD25151
+
+  j0:
+    name: 唐 · 不负韶华  •  深色
+    author: 移植自搜狗
+    light_scheme: j #指定日间配色
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+#    键盘(状态栏+底栏): 思无邪/国风·贰/唐 · 不负韶华  •  深色/jp.9.png #状态栏、悬浮窗^、气泡
+    键盘(状态栏+底栏): 0x022B31 #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/国风·贰/唐 · 不负韶华  •  深色/ztl.9.png
+    悬浮窗^: 0x022B31
+    按键: 思无邪/国风·贰/唐 · 不负韶华  •  深色/zj.9.png
+    按键高亮: 思无邪/国风·贰/唐 · 不负韶华  •  深色/zjh.9.png
+    0-9键色: 思无邪/国风·贰/唐 · 不负韶华  •  深色/kgh.9.png
+    退格键色: 思无邪/国风·贰/唐 · 不负韶华  •  深色/tg.9.png
+    退格高亮: 思无邪/国风·贰/唐 · 不负韶华  •  深色/hc.9.png
+    数字键色: 思无邪/国风·贰/唐 · 不负韶华  •  深色/sz.9.png
+    逗号键色: 思无邪/国风·贰/唐 · 不负韶华  •  深色/kgh.9.png
+    空格键色: 思无邪/国风·贰/唐 · 不负韶华  •  深色/kg.9.png
+    空格高亮: 思无邪/国风·贰/唐 · 不负韶华  •  深色/kgh.9.png
+    句号键色: 思无邪/国风·贰/唐 · 不负韶华  •  深色/kgh.9.png
+    回车键色: 思无邪/国风·贰/唐 · 不负韶华  •  深色/hc.9.png
+    回车高亮: 思无邪/国风·贰/唐 · 不负韶华  •  深色/tg.9.png
+    加号键色: 思无邪/国风·贰/唐 · 不负韶华  •  深色/kgh.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0x26BF96 #首选提示、首选序号、气泡字高亮
+    非首选: 0xBDECF2 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0x26BF96
+    首选序号: 0xFF6666
+    非首选提示: 0x26BF96
+    非首选序号: 0xFF6666
+    按键字色: 0xB3E4EB #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    退格字色: 0x0D4952
+    句号字色: 0x97D5DE
+    句号符色: 0x97D5DE
+    回车字色: 0xD8EAE9
+    回车字高亮: 0x0D4952
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/国风·贰/唐 · 不负韶华  •  深色/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/国风·贰/唐 · 不负韶华  •  深色/zj.9.png #锁定背景高亮
+    常态字色: 0x97D5DE #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0xD25151
+
+  j1:
+    name: 宋 · 落纸云烟
+    author: 移植自搜狗
+    dark_scheme: j2 #指定夜间配色
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/国风·贰/宋 · 落纸云烟/jp.9.png #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/国风·贰/宋 · 落纸云烟/ztl.9.png
+    悬浮窗^: 0xCDC2BF
+    按键: 思无邪/国风·贰/宋 · 落纸云烟/zj.9.png
+    按键高亮: 思无邪/国风·贰/宋 · 落纸云烟/zjh.9.png
+    0-9键色: 思无邪/国风·贰/宋 · 落纸云烟/kgh.9.png
+    退格键色: 思无邪/国风·贰/宋 · 落纸云烟/tg.9.png
+    退格高亮: 思无邪/国风·贰/宋 · 落纸云烟/hc.9.png
+    数字键色: 思无邪/国风·贰/宋 · 落纸云烟/sz.9.png
+    逗号键色: 思无邪/国风·贰/宋 · 落纸云烟/kgh.9.png
+    空格键色: 思无邪/国风·贰/宋 · 落纸云烟/kg.9.png
+    空格高亮: 思无邪/国风·贰/宋 · 落纸云烟/kgh.9.png
+    句号键色: 思无邪/国风·贰/宋 · 落纸云烟/kgh.9.png
+    回车键色: 思无邪/国风·贰/宋 · 落纸云烟/hc.9.png
+    回车高亮: 思无邪/国风·贰/宋 · 落纸云烟/sz.9.png
+    加号键色: 思无邪/国风·贰/宋 · 落纸云烟/kgh.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xDC143C #首选提示、首选序号、气泡字高亮
+    非首选: 0x403A38 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0x5F5856 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    退格字色: 0xF3EFEE
+    句号字色: 0x5F5856
+    句号符色: 0x5F5856
+    回车字色: 0xF3EFEE
+    回车字高亮: 0x5F5856
+    回车符高亮: 0x5F5856
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/国风·贰/宋 · 落纸云烟/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/国风·贰/宋 · 落纸云烟/zj.9.png #锁定背景高亮
+    常态字色: 0x5F5856 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xAA5034 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0xD16241
+
+  j2:
+    name: 宋 · 落纸云烟  •  深色
+    author: 移植自搜狗
+    light_scheme: j1 #指定日间配色
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/国风·贰/宋 · 落纸云烟  •  深色/jp.9.png #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/国风·贰/宋 · 落纸云烟  •  深色/ztl.9.png
+    悬浮窗^: 0x3C3736
+    按键: 思无邪/国风·贰/宋 · 落纸云烟  •  深色/zj.9.png
+    按键高亮: 思无邪/国风·贰/宋 · 落纸云烟  •  深色/zjh.9.png
+    0-9键色: 思无邪/国风·贰/宋 · 落纸云烟  •  深色/gnf.9.png
+    退格键色: 思无邪/国风·贰/宋 · 落纸云烟  •  深色/tg.9.png
+    数字键色: 思无邪/国风·贰/宋 · 落纸云烟  •  深色/sz.9.png
+    逗号键色: 思无邪/国风·贰/宋 · 落纸云烟  •  深色/gnf.9.png
+    空格键色: 思无邪/国风·贰/宋 · 落纸云烟  •  深色/kg.9.png
+    句号键色: 思无邪/国风·贰/宋 · 落纸云烟  •  深色/gnf.9.png
+    回车键色: 思无邪/国风·贰/宋 · 落纸云烟  •  深色/sz.9.png
+    加号键色: 思无邪/国风·贰/宋 · 落纸云烟  •  深色/kgh.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xFF6666 #首选提示、首选序号、气泡字高亮
+    非首选: 0xEBDDD8 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF6666
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF6666
+    非首选序号: 0x2E81FF
+    按键字色: 0xEBDDD8 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/国风·贰/宋 · 落纸云烟  •  深色/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/国风·贰/宋 · 落纸云烟  •  深色/zj.9.png #锁定背景高亮
+    常态字色: 0xEBDDD8 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE57C5C #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0xD16241
+
+  j3:
+    name: 元 · 弦歌三千
+    author: 移植自搜狗
+    dark_scheme: j4 #指定夜间配色
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+#    键盘(状态栏+底栏): 思无邪/国风·贰/元 · 弦歌三千/jp.9.png #状态栏、悬浮窗^、气泡
+    键盘(状态栏+底栏): 0xCDD9E6 #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/国风·贰/元 · 弦歌三千/ztl.9.png
+    按键: 思无邪/国风·贰/元 · 弦歌三千/zj.9.png
+    按键高亮: 思无邪/国风·贰/元 · 弦歌三千/zjh.9.png
+    g键色: 思无邪/国风·贰/元 · 弦歌三千/g.9.png
+    g高亮: 思无邪/国风·贰/元 · 弦歌三千/gh.9.png
+    0-9键色: 思无邪/国风·贰/元 · 弦歌三千/gnf.9.png
+    退格键色: 思无邪/国风·贰/元 · 弦歌三千/tg.9.png
+    数字键色: 思无邪/国风·贰/元 · 弦歌三千/sz.9.png
+    逗号键色: 思无邪/国风·贰/元 · 弦歌三千/gnf.9.png
+    空格键色: 思无邪/国风·贰/元 · 弦歌三千/kg.9.png
+    句号键色: 思无邪/国风·贰/元 · 弦歌三千/gnf.9.png
+    回车键色: 思无邪/国风·贰/元 · 弦歌三千/hc.9.png
+    kp5键色: 思无邪/国风·贰/元 · 弦歌三千/5.9.png
+    加号键色: 思无邪/国风·贰/元 · 弦歌三千/kgh.9.png
+    点键色: 思无邪/国风·贰/元 · 弦歌三千/kgh.9.png
+    确认键色: 思无邪/国风·贰/元 · 弦歌三千/hc.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xFF6666 #首选提示、首选序号、气泡字高亮
+    非首选: 0x697A8D #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF6666
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF6666
+    非首选序号: 0x2E81FF
+    按键字色: 0x455361 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    回车字色: 0xD0E0EF
+    回车字高亮: 0x455361
+    回车符高亮: 0x455361
+    确认字色: 0xD0E0EF
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/国风·贰/元 · 弦歌三千/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/国风·贰/元 · 弦歌三千/zjh.9.png #锁定背景高亮
+    常态字色: 0x455361 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x687A8B
+
+  j4:
+    name: 元 · 弦歌三千  •  深色
+    author: 移植自搜狗
+    light_scheme: j3 #指定日间配色
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+#    键盘(状态栏+底栏): 思无邪/国风·贰/元 · 弦歌三千  •  深色/jp.9.png #状态栏、悬浮窗^、气泡
+    键盘(状态栏+底栏): 0x272B2F #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/国风·贰/元 · 弦歌三千  •  深色/ztl.9.png
+    按键: 思无邪/国风·贰/元 · 弦歌三千  •  深色/zj.9.png
+    按键高亮: 思无邪/国风·贰/元 · 弦歌三千  •  深色/zjh.9.png
+    g键色: 思无邪/国风·贰/元 · 弦歌三千  •  深色/g.9.png
+    g高亮: 思无邪/国风·贰/元 · 弦歌三千  •  深色/gh.9.png
+    0-9键色: 思无邪/国风·贰/元 · 弦歌三千  •  深色/zjh.9.png
+    0-9高亮: 思无邪/国风·贰/元 · 弦歌三千  •  深色/zj.9.png
+    退格键色: 思无邪/国风·贰/元 · 弦歌三千  •  深色/tg.9.png
+    数字键色: 思无邪/国风·贰/元 · 弦歌三千  •  深色/sz.9.png
+    逗号键色: 思无邪/国风·贰/元 · 弦歌三千  •  深色/zjh.9.png
+    逗号高亮: 思无邪/国风·贰/元 · 弦歌三千  •  深色/zj.9.png
+    空格键色: 思无邪/国风·贰/元 · 弦歌三千  •  深色/kg.9.png
+    句号键色: 思无邪/国风·贰/元 · 弦歌三千  •  深色/zjh.9.png
+    句号高亮: 思无邪/国风·贰/元 · 弦歌三千  •  深色/zj.9.png
+    回车键色: 思无邪/国风·贰/元 · 弦歌三千  •  深色/hc.9.png
+    回车高亮: 思无邪/国风·贰/元 · 弦歌三千  •  深色/zj.9.png
+    kp5键色: 思无邪/国风·贰/元 · 弦歌三千  •  深色/5.9.png
+    kp5高亮: 思无邪/国风·贰/元 · 弦歌三千  •  深色/gh.9.png
+    加号键色: 思无邪/国风·贰/元 · 弦歌三千  •  深色/kgh.9.png
+    点键色: 思无邪/国风·贰/元 · 弦歌三千  •  深色/kgh.9.png
+    确认键色: 思无邪/国风·贰/元 · 弦歌三千  •  深色/hc.9.png
+    方向键色: 思无邪/国风·贰/元 · 弦歌三千  •  深色/hc.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xFF6666 #首选提示、首选序号、气泡字高亮
+    非首选: 0xE1EBF5 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF6666
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF6666
+    非首选序号: 0x2E81FF
+    按键字色: 0xD0E0EF #按键字高亮、按键符色、按键符高亮、按键文字阴影
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/国风·贰/元 · 弦歌三千  •  深色/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/国风·贰/元 · 弦歌三千  •  深色/zjh.9.png #锁定背景高亮
+    常态字色: 0xD0E0EF #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x687A8B
+
+  j5:
+    name: 明 · 青山如黛
+    author: 移植自搜狗
+    dark_scheme: j6 #指定夜间配色
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/国风·贰/明 · 青山如黛/jp.9.png #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/国风·贰/明 · 青山如黛/ztl.9.png
+    悬浮窗^: 0xD3E2D8
+    按键: 思无邪/国风·贰/明 · 青山如黛/zj.9.png
+    按键高亮: 思无邪/国风·贰/明 · 青山如黛/zjh.9.png
+    g键色: 思无邪/国风·贰/明 · 青山如黛/g.9.png
+    0-9键色: 思无邪/国风·贰/明 · 青山如黛/gnf.9.png
+    退格键色: 思无邪/国风·贰/明 · 青山如黛/tg.9.png
+    数字键色: 思无邪/国风·贰/明 · 青山如黛/sz.9.png
+    逗号键色: 思无邪/国风·贰/明 · 青山如黛/gnf.9.png
+    空格键色: 思无邪/国风·贰/明 · 青山如黛/kg.9.png
+    句号键色: 思无邪/国风·贰/明 · 青山如黛/gnf.9.png
+    回车键色: 思无邪/国风·贰/明 · 青山如黛/hc.9.png
+    kp5键色: 思无邪/国风·贰/明 · 青山如黛/5.9.png
+    加号键色: 思无邪/国风·贰/明 · 青山如黛/kgh.9.png
+    方向键色: 思无邪/国风·贰/明 · 青山如黛/hc.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0x107039 #首选提示、首选序号、气泡字高亮
+    非首选: 0x3F5245 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0x107039
+    首选序号: 0x2E81FF
+    非首选提示: 0x107039
+    非首选序号: 0x2E81FF
+    按键字色: 0x425147 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/国风·贰/明 · 青山如黛/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/国风·贰/明 · 青山如黛/zjh.9.png #锁定背景高亮
+    常态字色: 0x425147 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0xF5F8F5
+
+  j6:
+    name: 明 · 青山如黛  •  深色
+    author: 移植自搜狗
+    light_scheme: j5 #指定日间配色
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/国风·贰/明 · 青山如黛  •  深色/jp.9.png #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/国风·贰/明 · 青山如黛  •  深色/ztl.9.png
+    悬浮窗^: 0x1B201C
+    按键: 思无邪/国风·贰/明 · 青山如黛  •  深色/zj.9.png
+    按键高亮: 思无邪/国风·贰/明 · 青山如黛  •  深色/zjh.9.png
+    g键色: 思无邪/国风·贰/明 · 青山如黛  •  深色/g.9.png
+    0-9键色: 思无邪/国风·贰/明 · 青山如黛  •  深色/gnf.9.png
+    退格键色: 思无邪/国风·贰/明 · 青山如黛  •  深色/tg.9.png
+    数字键色: 思无邪/国风·贰/明 · 青山如黛  •  深色/sz.9.png
+    逗号键色: 思无邪/国风·贰/明 · 青山如黛  •  深色/gnf.9.png
+    空格键色: 思无邪/国风·贰/明 · 青山如黛  •  深色/kg.9.png
+    句号键色: 思无邪/国风·贰/明 · 青山如黛  •  深色/gnf.9.png
+    回车键色: 思无邪/国风·贰/明 · 青山如黛  •  深色/hc.9.png
+    kp5键色: 思无邪/国风·贰/明 · 青山如黛  •  深色/5.9.png
+    加号键色: 思无邪/国风·贰/明 · 青山如黛  •  深色/kgh.9.png
+    方向键色: 思无邪/国风·贰/明 · 青山如黛  •  深色/hc.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xFF6666 #首选提示、首选序号、气泡字高亮
+    非首选: 0xCFE5D6 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF6666
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF6666
+    非首选序号: 0x2E81FF
+    按键字色: 0xD7F3E0 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/国风·贰/明 · 青山如黛  •  深色/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/国风·贰/明 · 青山如黛  •  深色/zjh.9.png #锁定背景高亮
+    常态字色: 0xD7F3E0 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x55625A
+
+  j7:
+    name: 清 · 浮光掠影
+    author: 移植自搜狗
+    dark_scheme: j8 #指定夜间配色
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/国风·贰/清 · 浮光掠影/jp.9.png #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/国风·贰/清 · 浮光掠影/ztl.9.png
+    悬浮窗^: 0xEAEAF3
+    按键: 思无邪/国风·贰/清 · 浮光掠影/zj.9.png
+    按键高亮: 思无邪/国风·贰/清 · 浮光掠影/zjh.9.png
+    g键色: 思无邪/国风·贰/清 · 浮光掠影/g.9.png
+    0-9键色: 思无邪/国风·贰/清 · 浮光掠影/gnf.9.png
+    退格键色: 思无邪/国风·贰/清 · 浮光掠影/tg.9.png
+    数字键色: 思无邪/国风·贰/清 · 浮光掠影/sz.9.png
+    逗号键色: 思无邪/国风·贰/清 · 浮光掠影/gnf.9.png
+    空格键色: 思无邪/国风·贰/清 · 浮光掠影/kg.9.png
+    句号键色: 思无邪/国风·贰/清 · 浮光掠影/gnf.9.png
+    回车键色: 思无邪/国风·贰/清 · 浮光掠影/hc.9.png
+    kp5键色: 思无邪/国风·贰/清 · 浮光掠影/5.9.png
+    加号键色: 思无邪/国风·贰/清 · 浮光掠影/kgh.9.png
+    点键色: 思无邪/国风·贰/清 · 浮光掠影/sz.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xBA4444 #首选提示、首选序号、气泡字高亮
+    非首选: 0x414B5C #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0x414B5C #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    退格字色: 0xDDDDDD
+    句号字色: 0x414B5C
+    句号符色: 0x414B5C
+    回车字色: 0x414B5C
+    点字色: 0x414B5C
+    点符色: 0x414B5C
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/国风·贰/清 · 浮光掠影/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/国风·贰/清 · 浮光掠影/zjh.9.png #锁定背景高亮
+    常态字色: 0x414B5C #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xBA4444 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0xBC4747
+    气泡字高亮: 0xDDDDDD
+
+  j8:
+    name: 清 · 浮光掠影  •  深色
+    author: 移植自搜狗
+    light_scheme: j7 #指定日间配色
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/国风·贰/清 · 浮光掠影  •  深色/jp.9.png #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/国风·贰/清 · 浮光掠影  •  深色/ztl.9.png
+    悬浮窗^: 0x1B201C
+    按键: 思无邪/国风·贰/清 · 浮光掠影  •  深色/zj.9.png
+    按键高亮: 思无邪/国风·贰/清 · 浮光掠影  •  深色/zjh.9.png
+    g键色: 思无邪/国风·贰/清 · 浮光掠影  •  深色/g.9.png
+    0-9键色: 思无邪/国风·贰/清 · 浮光掠影  •  深色/gnf.9.png
+    退格键色: 思无邪/国风·贰/清 · 浮光掠影  •  深色/tg.9.png
+    数字键色: 思无邪/国风·贰/清 · 浮光掠影  •  深色/sz.9.png
+    逗号键色: 思无邪/国风·贰/清 · 浮光掠影  •  深色/gnf.9.png
+    空格键色: 思无邪/国风·贰/清 · 浮光掠影  •  深色/kg.9.png
+    句号键色: 思无邪/国风·贰/清 · 浮光掠影  •  深色/gnf.9.png
+    回车键色: 思无邪/国风·贰/清 · 浮光掠影  •  深色/hc.9.png
+    kp5键色: 思无邪/国风·贰/清 · 浮光掠影  •  深色/5.9.png
+    加号键色: 思无邪/国风·贰/清 · 浮光掠影/kgh.9.png
+    点键色: 思无邪/国风·贰/清 · 浮光掠影/sz.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xFF6666 #首选提示、首选序号、气泡字高亮
+    非首选: 0xD9E6FA #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF6666
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF6666
+    非首选序号: 0x2E81FF
+    按键字色: 0xD6E4FB #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    数字字色: 0x414B5C
+    逗号字色: 0xE8F2FF
+    逗号符色: 0xE8F2FF
+    点字色: 0x414B5C
+    点符色: 0xE8F2FF
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/国风·贰/清 · 浮光掠影  •  深色/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/国风·贰/清 · 浮光掠影  •  深色/zjh.9.png #锁定背景高亮
+    常态字色: 0xE8F2FF #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE55C5C #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0xBC4747
+
+  s:
+    name: 浅绿
+    author: 移植自搜狗
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/时尚·壹/浅绿/jp.9.png #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/时尚·壹/浅绿/ztl.9.png
+    悬浮窗^: 0xC8DEDC
+    按键: 思无邪/时尚·壹/浅绿/zj.9.png
+    按键高亮: 思无邪/时尚·壹/浅绿/zjh.9.png
+    数字键色: 思无邪/时尚·壹/浅绿/sz.9.png
+    逗号键色: 思无邪/时尚·壹/浅绿/gn.9.png
+    空格键色: 思无邪/时尚·壹/浅绿/gn.9.png
+    空格高亮: 思无邪/时尚·壹/浅绿/zj.9.png
+    回车键色: 思无邪/时尚·壹/浅绿/hc.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xDC143C #首选提示、首选序号、气泡字高亮
+    非首选: 0x454545 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0x454545 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·壹/浅绿/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·壹/浅绿/zj.9.png #锁定背景高亮
+    常态字色: 0x454545 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x9AC2BE
+
+  s0:
+    name: 简约光影
+    author: 移植自搜狗
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/时尚·壹/简约光影/jp.png #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/时尚·壹/简约光影/ztl.9.png
+    悬浮窗^: 0xCADCEE
+    按键: 思无邪/时尚·壹/简约光影/zj.9.png
+    按键高亮: 思无邪/时尚·壹/简约光影/zjh.9.png
+    0-9键色: 思无邪/时尚·壹/简约光影/gn.9.png
+    空格键色: 思无邪/时尚·壹/简约光影/gn.9.png
+    空格高亮: 思无邪/时尚·壹/简约光影/gnh.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xDC143C #首选提示、首选序号、气泡字高亮
+    非首选: 0x6B7B8C #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0x2E3136 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    工具栏前景色: 0x6B7B8C
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·壹/简约光影/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·壹/简约光影/gnh.9.png #锁定背景高亮
+    常态字色: 0x2E3136 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x89ACCF
+
+  s1:
+    name: 森 · 零度
+    author: 移植自搜狗
+    dark_scheme: s2 #指定夜间配色
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/时尚·壹/森 · 零度/jp.9.png #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/时尚·壹/森 · 零度/ztl.9.png
+    悬浮窗^: 0xD1D2CF
+    按键: 思无邪/时尚·壹/森 · 零度/zj.9.png
+    按键高亮: 思无邪/时尚·壹/森 · 零度/zjh.9.png
+    0-9键色: 思无邪/时尚·壹/森 · 零度/tg.9.png
+    退格键色: 思无邪/时尚·壹/森 · 零度/tg.9.png
+    数字键色: 思无邪/时尚·壹/森 · 零度/tg.9.png
+    逗号键色: 思无邪/时尚·壹/森 · 零度/tg.9.png
+    空格键色: 思无邪/时尚·壹/森 · 零度/kg.9.png
+    句号键色: 思无邪/时尚·壹/森 · 零度/tg.9.png
+    回车键色: 思无邪/时尚·壹/森 · 零度/hc.9.png
+    kp1键色: 思无邪/时尚·壹/森 · 零度/1.9.png
+    kp1高亮: 思无邪/时尚·壹/森 · 零度/1h.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xDC143C #首选提示、首选序号、气泡字高亮
+    非首选: 0x303336 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0x303336 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    回车字色: 0xCFD0CC
+    回车字高亮: 0x303336
+    回车符高亮: 0x303336
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·壹/森 · 零度/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·壹/森 · 零度/zjh.9.png #锁定背景高亮
+    常态字色: 0x303336 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xAA5034 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x363B39
+
+  s2:
+    name: 森 · 零度  •  深色
+    author: 移植自搜狗
+    light_scheme: s1 #指定日间配色
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/时尚·壹/森 · 零度  •  深色/jp.9.png #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/时尚·壹/森 · 零度  •  深色/ztl.9.png
+    悬浮窗^: 0x2D2F2E
+    按键: 思无邪/时尚·壹/森 · 零度  •  深色/zj.9.png
+    按键高亮: 思无邪/时尚·壹/森 · 零度  •  深色/zjh.9.png
+    0-9键色: 思无邪/时尚·壹/森 · 零度  •  深色/tg.9.png
+    退格键色: 思无邪/时尚·壹/森 · 零度  •  深色/tg.9.png
+    数字键色: 思无邪/时尚·壹/森 · 零度  •  深色/tg.9.png
+    逗号键色: 思无邪/时尚·壹/森 · 零度  •  深色/tg.9.png
+    空格键色: 思无邪/时尚·壹/森 · 零度  •  深色/kg.9.png
+    句号键色: 思无邪/时尚·壹/森 · 零度  •  深色/tg.9.png
+    回车键色: 思无邪/时尚·壹/森 · 零度  •  深色/hc.9.png
+    kp1键色: 思无邪/时尚·壹/森 · 零度  •  深色/1.9.png
+    1高亮: 思无邪/时尚·壹/森 · 零度  •  深色/1h.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xFF6666 #首选提示、首选序号、气泡字高亮
+    非首选: 0xE9E9E9 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF6666
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF6666
+    非首选序号: 0x2E81FF
+    按键字色: 0xE9E9E9 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    回车字色: 0xCFD0CC
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·壹/森 · 零度  •  深色/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·壹/森 · 零度  •  深色/zjh.9.png #锁定背景高亮
+    常态字色: 0xE9E9E9 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE57C5C #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x636460
+
+  s3:
+    name: 森 · 桃源里
+    author: 移植自搜狗
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/时尚·壹/森 · 桃源里/jp.9.png #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/时尚·壹/森 · 桃源里/ztl.9.png
+    悬浮窗^: 0xF4EADE
+    按键: 思无邪/时尚·壹/森 · 桃源里/zj.9.png
+    按键高亮: 思无邪/时尚·壹/森 · 桃源里/zjh.9.png
+    空格键色: 思无邪/时尚·壹/森 · 桃源里/kg.9.png
+    空格高亮: 思无邪/时尚·壹/森 · 桃源里/kgh.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xDC143C #首选提示、首选序号、气泡字高亮
+    非首选: 0x81615A #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0xA07168 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·壹/森 · 桃源里/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·壹/森 · 桃源里/gnh.9.png #锁定背景高亮
+    常态字色: 0xFCEAE7 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0xD8B2A9
+
+  s4:
+    name: 清雅颂
+    author: 移植自搜狗
+    dark_scheme: s5 #指定夜间配色
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 0xD8D8D8 #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/时尚·壹/清雅颂/ztl.9.png
+    按键: 思无邪/时尚·壹/清雅颂/zj.9.png
+    按键高亮: 思无邪/时尚·壹/清雅颂/zjh.9.png
+    0-9键色: 思无邪/时尚·壹/清雅颂/sz.9.png
+    退格键色: 思无邪/时尚·壹/清雅颂/tg.9.png
+    数字键色: 思无邪/时尚·壹/清雅颂/sz.9.png
+    逗号键色: 思无邪/时尚·壹/清雅颂/sz.9.png
+    空格键色: 思无邪/时尚·壹/清雅颂/kg.9.png
+    句号键色: 思无邪/时尚·壹/清雅颂/sz.9.png
+    回车键色: 思无邪/时尚·壹/清雅颂/hc.9.png
+    kp1键色: 思无邪/时尚·壹/清雅颂/1.9.png
+    加号键色: 思无邪/时尚·壹/清雅颂/kgh.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xDC143C #首选提示、首选序号、气泡字高亮
+    非首选: 0x3B3B3B #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0x606060 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·壹/清雅颂/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·壹/清雅颂/gnh.9.png #锁定背景高亮
+    常态字色: 0x575757 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE53F3F #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x868686
+
+  s5:
+    name: 清雅颂  •  深色
+    author: 移植自搜狗
+    light_scheme: s4 #指定日间配色
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 0x383838 #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/时尚·壹/清雅颂  •  深色/ztl.9.png
+    按键: 思无邪/时尚·壹/清雅颂  •  深色/zj.9.png
+    按键高亮: 思无邪/时尚·壹/清雅颂  •  深色/zjh.9.png
+    0-9键色: 思无邪/时尚·壹/清雅颂  •  深色/sz.9.png
+    退格键色: 思无邪/时尚·壹/清雅颂  •  深色/tg.9.png
+    数字键色: 思无邪/时尚·壹/清雅颂  •  深色/sz.9.png
+    逗号键色: 思无邪/时尚·壹/清雅颂  •  深色/sz.9.png
+    空格键色: 思无邪/时尚·壹/清雅颂  •  深色/kg.9.png
+    句号键色: 思无邪/时尚·壹/清雅颂  •  深色/sz.9.png
+    回车键色: 思无邪/时尚·壹/清雅颂  •  深色/hc.9.png
+    kp1键色: 思无邪/时尚·壹/清雅颂  •  深色/1.9.png
+    加号键色: 思无邪/时尚·壹/清雅颂  •  深色/kgh.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xFF6666 #首选提示、首选序号、气泡字高亮
+    非首选: 0xE9E9E9 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF6666
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF6666
+    非首选序号: 0x2E81FF
+    按键字色: 0xE9E9E9 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·壹/清雅颂  •  深色/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·壹/清雅颂  •  深色/gnh.9.png #锁定背景高亮
+    常态字色: 0xE9E9E9 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xFF6666 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x6E6E6E
+
+  s6:
+    name: Gboard  •  深色
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 0x292E33 #状态栏、悬浮窗^、气泡
+    按键: 思无邪/时尚·壹/Gboard  •  深色/zj.9.png
+    按键高亮: 思无邪/时尚·壹/Gboard  •  深色/zjh.9.png
+    回车: 思无邪/时尚·壹/Gboard  •  深色/hc.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xFF6666 #首选提示、首选序号、气泡字高亮
+    非首选: 0xDDDDDD #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF6666
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF6666
+    非首选序号: 0x2E81FF
+    按键字色: 0xDDDDDD #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    回车字色: 0xF9F9F9
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·壹/Gboard  •  深色/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·壹/Gboard  •  深色/gnh.9.png #锁定背景高亮
+    常态字色: 0xDDDDDD #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x484C4F
+
+  s7:
+    name: Gboard  •  咖啡
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 0x4E342E #状态栏、悬浮窗^、气泡
+    按键: 思无邪/时尚·壹/Gboard  •  咖啡/zj.9.png
+    按键高亮: 思无邪/时尚·壹/Gboard  •  咖啡/zjh.9.png
+    回车: 思无邪/时尚·壹/Gboard  •  咖啡/hc.9.png
+    回车高亮: 思无邪/时尚·壹/Gboard  •  咖啡/hch.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0x52D7BC #首选提示、首选序号、气泡字高亮
+    非首选: 0xDCD6D5 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0x52D7BC
+    首选序号: 0x00FF30
+    非首选提示: 0x52D7BC
+    非首选序号: 0x00FF30
+    按键字色: 0xF9F9F9 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    回车字色: 0xF9F9F9
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·壹/Gboard  •  咖啡/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·壹/Gboard  •  咖啡/gnh.9.png #锁定背景高亮
+    常态字色: 0xF9F9F9 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x6D5853
+
+  s8:
+    name: Gboard  •  墨绿
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 0x00695C #状态栏、悬浮窗^、气泡
+    按键: 思无邪/时尚·壹/Gboard  •  墨绿/zj.9.png
+    按键高亮: 思无邪/时尚·壹/Gboard  •  墨绿/zjh.9.png
+    回车: 思无邪/时尚·壹/Gboard  •  墨绿/hc.9.png
+    回车高亮: 思无邪/时尚·壹/Gboard  •  墨绿/hch.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xFFB900 #首选提示、首选序号、气泡字高亮
+    非首选: 0xCCE1DE #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFFB900
+    首选序号: 0x00FF30
+    非首选提示: 0xFFB900
+    非首选序号: 0x00FF30
+    按键字色: 0xFDFDFD #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    回车字色: 0xF9F9F9
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·壹/Gboard  •  墨绿/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·壹/Gboard  •  墨绿/gnh.9.png #锁定背景高亮
+    常态字色: 0xFDFDFD #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x2E8479
+
+  ss:
+    name: 指尖生花
+    author: 移植自百度
+    dark_scheme: ss0 #指定夜间配色
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/时尚·贰/指尖生花/jp.9.png #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/时尚·贰/指尖生花/ztl.9.png
+    悬浮窗^: 0xD4E0D6
+    按键: 思无邪/时尚·贰/指尖生花/w.9.png
+    按键高亮: 思无邪/时尚·贰/指尖生花/gl.9.png
+    0-9键色: 思无邪/时尚·贰/指尖生花/w.9.png
+    q键色: 思无邪/时尚·贰/指尖生花/q.9.png
+    e键色: 思无邪/时尚·贰/指尖生花/q.9.png
+    t键色: 思无邪/时尚·贰/指尖生花/q.9.png
+    u键色: 思无邪/时尚·贰/指尖生花/q.9.png
+    o键色: 思无邪/时尚·贰/指尖生花/q.9.png
+    s键色: 思无邪/时尚·贰/指尖生花/q.9.png
+    f键色: 思无邪/时尚·贰/指尖生花/f.9.png
+    g键色: 思无邪/时尚·贰/指尖生花/g.9.png
+    h键色: 思无邪/时尚·贰/指尖生花/h.9.png
+    k键色: 思无邪/时尚·贰/指尖生花/q.9.png
+    x键色: 思无邪/时尚·贰/指尖生花/q.9.png
+    v键色: 思无邪/时尚·贰/指尖生花/q.9.png
+    n键色: 思无邪/时尚·贰/指尖生花/q.9.png
+    h2键色: 思无邪/时尚·贰/指尖生花/h.9.png
+    j2键色: 思无邪/时尚·贰/指尖生花/w.9.png
+    k2键色: 思无邪/时尚·贰/指尖生花/q.9.png
+    l2键色: 思无邪/时尚·贰/指尖生花/w.9.png
+    分号键色: 思无邪/时尚·贰/指尖生花/q.9.png
+    数字键色: 思无邪/时尚·贰/指尖生花/sz.9.png
+    加号键色: 思无邪/时尚·贰/指尖生花/w.9.png
+    点键色: 思无邪/时尚·贰/指尖生花/sz.9.png
+    逗号键色: 思无邪/时尚·贰/指尖生花/w.9.png
+    空格键色: 思无邪/时尚·贰/指尖生花/q.9.png
+    句号键色: 思无邪/时尚·贰/指尖生花/w.9.png
+    退格键色: 思无邪/时尚·贰/指尖生花/tg.9.png
+    回车键色: 思无邪/时尚·贰/指尖生花/hc.9.png
+    kp1键色: 思无邪/时尚·贰/指尖生花/1.9.png
+    kp3键色: 思无邪/时尚·贰/指尖生花/q.9.png
+    kp5键色: 思无邪/时尚·贰/指尖生花/5.9.png
+    kp7键色: 思无邪/时尚·贰/指尖生花/q.9.png
+    kp9键色: 思无邪/时尚·贰/指尖生花/q.9.png
+    kp0键色: 思无邪/时尚·贰/指尖生花/q.9.png
+
+    d横键色: 思无邪/时尚·贰/指尖生花/f.9.png
+    f横键色: 思无邪/时尚·贰/指尖生花/g.9.png
+    g横键色: 思无邪/时尚·贰/指尖生花/h.9.png
+    h横键色: 思无邪/时尚·贰/指尖生花/f.9.png
+    j横键色: 思无邪/时尚·贰/指尖生花/g.9.png
+    k横键色: 思无邪/时尚·贰/指尖生花/h.9.png
+    l横键色: 思无邪/时尚·贰/指尖生花/q.9.png
+    分号横键色: 思无邪/时尚·贰/指尖生花/w.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xDC143C #首选提示、首选序号、气泡字高亮
+    非首选: 0x28402F #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    按键字色: 0x36573F #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    退格字色: 0xFFF2C6
+    句号字色: 0x36573F
+    点字色: 0x36573F
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·贰/指尖生花/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·贰/指尖生花/gl.9.png #锁定背景高亮
+    常态字色: 0x36573F #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0xFEB096
+
+  ss0:
+    name: 指尖生花  •  深色
+    author: 移植自百度
+    light_scheme: ss #指定日间配色
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/时尚·贰/指尖生花  •  深色/jp.9.png #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/时尚·贰/指尖生花  •  深色/ztl.9.png
+    悬浮窗^: 0x313432
+    按键: 思无邪/时尚·贰/指尖生花  •  深色/w.9.png
+    按键高亮: 思无邪/时尚·贰/指尖生花  •  深色/gl.9.png
+    0-9键色: 思无邪/时尚·贰/指尖生花  •  深色/w.9.png
+    q键色: 思无邪/时尚·贰/指尖生花  •  深色/q.9.png
+    e键色: 思无邪/时尚·贰/指尖生花  •  深色/q.9.png
+    t键色: 思无邪/时尚·贰/指尖生花  •  深色/q.9.png
+    u键色: 思无邪/时尚·贰/指尖生花  •  深色/q.9.png
+    o键色: 思无邪/时尚·贰/指尖生花  •  深色/q.9.png
+    s键色: 思无邪/时尚·贰/指尖生花  •  深色/q.9.png
+    f键色: 思无邪/时尚·贰/指尖生花  •  深色/f.9.png
+    g键色: 思无邪/时尚·贰/指尖生花  •  深色/g.9.png
+    h键色: 思无邪/时尚·贰/指尖生花  •  深色/h.9.png
+    k键色: 思无邪/时尚·贰/指尖生花  •  深色/q.9.png
+    x键色: 思无邪/时尚·贰/指尖生花  •  深色/q.9.png
+    v键色: 思无邪/时尚·贰/指尖生花  •  深色/q.9.png
+    n键色: 思无邪/时尚·贰/指尖生花  •  深色/q.9.png
+    h2键色: 思无邪/时尚·贰/指尖生花  •  深色/h.9.png
+    j2键色: 思无邪/时尚·贰/指尖生花  •  深色/w.9.png
+    k2键色: 思无邪/时尚·贰/指尖生花  •  深色/q.9.png
+    l2键色: 思无邪/时尚·贰/指尖生花  •  深色/w.9.png
+    分号键色: 思无邪/时尚·贰/指尖生花  •  深色/q.9.png
+    数字键色: 思无邪/时尚·贰/指尖生花  •  深色/sz.9.png
+    加号键色: 思无邪/时尚·贰/指尖生花  •  深色/w.9.png
+    点键色: 思无邪/时尚·贰/指尖生花  •  深色/sz.9.png
+    逗号键色: 思无邪/时尚·贰/指尖生花  •  深色/w.9.png
+    空格键色: 思无邪/时尚·贰/指尖生花  •  深色/q.9.png
+    句号键色: 思无邪/时尚·贰/指尖生花  •  深色/w.9.png
+    退格键色: 思无邪/时尚·贰/指尖生花  •  深色/tg.9.png
+    回车键色: 思无邪/时尚·贰/指尖生花  •  深色/hc.9.png
+    kp1键色: 思无邪/时尚·贰/指尖生花  •  深色/1.9.png
+    kp3键色: 思无邪/时尚·贰/指尖生花  •  深色/q.9.png
+    kp5键色: 思无邪/时尚·贰/指尖生花  •  深色/5.9.png
+    kp7键色: 思无邪/时尚·贰/指尖生花  •  深色/q.9.png
+    kp9键色: 思无邪/时尚·贰/指尖生花  •  深色/q.9.png
+    kp0键色: 思无邪/时尚·贰/指尖生花  •  深色/q.9.png
+
+    d横键色: 思无邪/时尚·贰/指尖生花  •  深色/f.9.png
+    f横键色: 思无邪/时尚·贰/指尖生花  •  深色/g.9.png
+    g横键色: 思无邪/时尚·贰/指尖生花  •  深色/h.9.png
+    h横键色: 思无邪/时尚·贰/指尖生花  •  深色/f.9.png
+    j横键色: 思无邪/时尚·贰/指尖生花  •  深色/g.9.png
+    k横键色: 思无邪/时尚·贰/指尖生花  •  深色/h.9.png
+    l横键色: 思无邪/时尚·贰/指尖生花  •  深色/q.9.png
+    分号横键色: 思无邪/时尚·贰/指尖生花  •  深色/w.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xFF6666 #首选提示、首选序号、气泡字高亮
+    非首选: 0xE9F5EC #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF6666
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF6666
+    非首选序号: 0x2E81FF
+    按键字色: 0xDFEFE3 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    退格字色: 0xFFF2C6
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·贰/指尖生花  •  深色/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·贰/指尖生花  •  深色/gl.9.png #锁定背景高亮
+    常态字色: 0xDDEDE1 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x634A42
+
+  ss1:
+    name: 拟态
+    dark_scheme: ss2 #指定夜间配色
+    author: 移植自搜狗
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 0xE0E0E0 #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/时尚·贰/拟态/zj.9.png
+    按键: 思无邪/时尚·贰/拟态/zj.9.png
+    按键高亮: 思无邪/时尚·贰/拟态/zjh.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xFA636E #首选提示、首选序号、气泡字高亮
+    非首选: 0x454545 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0x454545 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    回车字色: 0xFA636E
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·贰/拟态/zj.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·贰/拟态/zjh.9.png #锁定背景高亮
+    常态字色: 0x454545 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xFA5D60 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0xB8B8B8
+
+  ss2:
+    name: 拟态  •  深色
+    light_scheme: ss1 #指定夜间配色
+    author: 移植自搜狗
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 0x303138 #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/时尚·贰/拟态  •  深色/zj.9.png
+    按键: 思无邪/时尚·贰/拟态  •  深色/zj.9.png
+    按键高亮: 思无邪/时尚·贰/拟态  •  深色/zjh.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xDA636E #首选提示、首选序号、气泡字高亮
+    非首选: 0xAAAAAA #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF6666
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF6666
+    非首选序号: 0x2E81FF
+    按键字色: 0xAAAAAA #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    回车字色: 0xDA636E
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·贰/拟态  •  深色/zj.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·贰/拟态  •  深色/zjh.9.png #锁定背景高亮
+    常态字色: 0xAAAAAA #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xDA5D60 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x1D1E24
+
+  ss3:
+    name: 拟态 · 极
+    dark_scheme: ss4 #指定夜间配色
+    author: 移植自搜狗
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 0xE4E4E4 #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/时尚·贰/拟态 · 极/zj.9.png
+    按键: 思无邪/时尚·贰/拟态 · 极/zj.9.png
+    按键高亮: 思无邪/时尚·贰/拟态 · 极/zjh.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xFA636E #首选提示、首选序号、气泡字高亮
+    非首选: 0x454545 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0x454545 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    回车字色: 0xFA636E
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·贰/拟态 · 极/zj.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·贰/拟态 · 极/zjh.9.png #锁定背景高亮
+    常态字色: 0x454545 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xFA5D60 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0xCACACA
+
+  ss4:
+    name: 拟态 · 极  •  深色
+    light_scheme: ss3 #指定夜间配色
+    author: 移植自搜狗
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 0x3E3F48 #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/时尚·贰/拟态 · 极  •  深色/zj.9.png
+    按键: 思无邪/时尚·贰/拟态 · 极  •  深色/zj.9.png
+    按键高亮: 思无邪/时尚·贰/拟态 · 极  •  深色/zjh.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xDA636E #首选提示、首选序号、气泡字高亮
+    非首选: 0xAAAAAA #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF6666
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF6666
+    非首选序号: 0x2E81FF
+    按键字色: 0xAAAAAA #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    回车字色: 0xDA636E
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·贰/拟态 · 极  •  深色/zj.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·贰/拟态 · 极  •  深色/zjh.9.png #锁定背景高亮
+    常态字色: 0xAAAAAA #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xDA5D60 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x25262D
+
+  ss5:
+    name: 方圆
+    dark_scheme: ss6 #指定夜间配色
+    author: 移植自百度
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 0xEEEEEE #状态栏、悬浮窗^、气泡
+    按键: 思无邪/时尚·贰/方圆/zj.9.png
+    按键高亮: 思无邪/时尚·贰/方圆/zjh.9.png
+    回车键色: 思无邪/时尚·贰/方圆/hc.9.png
+    回车高亮: 思无邪/时尚·贰/方圆/hch.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0x2EA3A1 #首选提示、首选序号、气泡字高亮
+    非首选: 0x454545 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0x2EA3A1
+    首选序号: 0xFF6666
+    非首选提示: 0x2EA3A1
+    非首选序号: 0xFF6666
+    按键字色: 0x454545 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·贰/方圆/zj.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·贰/方圆/zjh.9.png #锁定背景高亮
+    常态字色: 0x454545 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0x2EA3A1 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x2EB6B2
+
+  ss6:
+    name: 方圆  •  深色
+    light_scheme: ss7 #指定日间配色
+    author: 移植自百度
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 0x131618 #状态栏、悬浮窗^、气泡
+    按键: 思无邪/时尚·贰/方圆  •  深色/zj.9.png
+    按键高亮: 思无邪/时尚·贰/方圆  •  深色/zjh.9.png
+    回车键色: 思无邪/时尚·贰/方圆  •  深色/hc.9.png
+    回车高亮: 思无邪/时尚·贰/方圆  •  深色/hch.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0x92E3DF #首选提示、首选序号、气泡字高亮
+    非首选: 0xBBBBBB #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0x92E3DF
+    首选序号: 0xFF6666
+    非首选提示: 0x92E3DF
+    非首选序号: 0xFF6666
+    按键字色: 0xBBBBBB #按键字高亮、按键符色、按键符高亮、按键文字阴影
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·贰/方圆  •  深色/zj.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·贰/方圆  •  深色/zjh.9.png #锁定背景高亮
+    常态字色: 0xBBBBBB #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0x52E3DF #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x20928E
+
+  ss7:
+    name: 粉色星星
+    author: 移植自搜狗
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/时尚·贰/粉色星星/jp.9.png #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/时尚·贰/粉色星星/ztl.9.png
+    悬浮窗^: 0x2D1E22
+    按键: 思无邪/时尚·贰/粉色星星/zj.9.png
+    按键高亮: 思无邪/时尚·贰/粉色星星/zjh.9.png
+    0-9键色: 思无邪/时尚·贰/粉色星星/zj.9.png
+    数字键色: 思无邪/时尚·贰/粉色星星/sz.9.png
+    逗号键色: 思无邪/时尚·贰/粉色星星/gn.9.png
+    空格键色: 思无邪/时尚·贰/粉色星星/kg.9.png
+    回车键色: 思无邪/时尚·贰/粉色星星/hc.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xF6A7BE #首选提示、首选序号、气泡字高亮
+    非首选: 0xE9E9E9 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xF6A7BE
+    首选序号: 0x00FF30
+    非首选提示: 0xF6A7BE
+    非首选序号: 0x00FF30
+    按键字色: 0xE9E9E9 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    数字字色: 0xFABACD
+    逗号字色: 0xE9E9E9
+    逗号符色: 0xE9E9E9
+    回车字色: 0xFABACD
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·贰/粉色星星/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·贰/粉色星星/zjh.9.png #锁定背景高亮
+    常态字色: 0xE9E9E9 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xFA6666 #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0xAD8893
+    气泡字高亮: 0xE9E9E9
+
+  ss8:
+    name: 炫彩OS
+    author: 移植自搜狗
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/时尚·贰/炫彩OS/jp.9.png #状态栏、悬浮窗^、气泡
+    悬浮窗^: 0xDEDBE7
+    状态栏: 思无邪/时尚·贰/炫彩OS/ztl.9.png
+    按键: 思无邪/时尚·贰/炫彩OS/zj.9.png
+    按键高亮: 思无邪/时尚·贰/炫彩OS/zjh.9.png
+    0-9键色: 思无邪/时尚·贰/炫彩OS/gnf.9.png
+    0-9高亮: 思无邪/时尚·贰/炫彩OS/tg.9.png
+    退格键色: 思无邪/时尚·贰/炫彩OS/tg.9.png
+    数字键色: 思无邪/时尚·贰/炫彩OS/sz.9.png
+    逗号键色: 思无邪/时尚·贰/炫彩OS/gnf.9.png
+    逗号高亮: 思无邪/时尚·贰/炫彩OS/tg.9.png
+    空格键色: 思无邪/时尚·贰/炫彩OS/kg.9.png
+    空格高亮: 思无邪/时尚·贰/炫彩OS/gnf.9.png
+    句号键色: 思无邪/时尚·贰/炫彩OS/gnf.9.png
+    句号高亮: 思无邪/时尚·贰/炫彩OS/tg.9.png
+    回车键色: 思无邪/时尚·贰/炫彩OS/hc.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xC63517 #首选提示、首选序号、气泡字高亮
+    非首选: 0x4A5766 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0x4A5766 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    0-9字色: 0xDBE8F8
+    退格字色: 0xFFD5DC
+    数字字色: 0xECDAFF
+    逗号字色: 0xDBE8F8
+    空格字色: 0xFAF2EC
+    句号字色: 0xDBE8F8
+    回车字色: 0xD5F3FF
+# 🟠 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·贰/炫彩OS/gn.9.png #锁定背景
+    锁定背景: 思无邪/时尚·贰/炫彩OS/tg.9.png
+    常态背景高亮: 思无邪/时尚·贰/炫彩OS/gnf.9.png #锁定背景高亮
+    常态字色: 0xD5FFF0 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xFFD5DC #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0x3F84AB
+
+  sss:
+    name: 落叶知秋
+    author: 移植自搜狗
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/时尚·叁/落叶知秋/jp.9.png #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/时尚·叁/落叶知秋/ztl.9.png
+    悬浮窗^: 0xE0D0BE
+    按键: 思无邪/时尚·叁/落叶知秋/zj.9.png
+    按键高亮: 思无邪/时尚·叁/落叶知秋/qwerfghcvb.9.png
+    0-9键色: 思无邪/时尚·叁/落叶知秋/zj.9.png
+    0-9字色: 0x9B7761
+    l键色: 思无邪/时尚·叁/落叶知秋/l.9.png
+    分号键色: 思无邪/时尚·叁/落叶知秋/l.9.png
+    m键色: 思无邪/时尚·叁/落叶知秋/m.9.png
+    t高亮: 思无邪/时尚·叁/落叶知秋/tyuiop.9.png
+    y高亮: 思无邪/时尚·叁/落叶知秋/tyuiop.9.png
+    u高亮: 思无邪/时尚·叁/落叶知秋/tyuiop.9.png
+    i高亮: 思无邪/时尚·叁/落叶知秋/tyuiop.9.png
+    o高亮: 思无邪/时尚·叁/落叶知秋/tyuiop.9.png
+    p高亮: 思无邪/时尚·叁/落叶知秋/tyuiop.9.png
+    a高亮: 思无邪/时尚·叁/落叶知秋/asdzx.9.png
+    s高亮: 思无邪/时尚·叁/落叶知秋/asdzx.9.png
+    d高亮: 思无邪/时尚·叁/落叶知秋/asdzx.9.png
+    z高亮: 思无邪/时尚·叁/落叶知秋/asdzx.9.png
+    x高亮: 思无邪/时尚·叁/落叶知秋/asdzx.9.png
+    j高亮: 思无邪/时尚·叁/落叶知秋/jklnm.9.png
+    k高亮: 思无邪/时尚·叁/落叶知秋/jklnm.9.png
+    l高亮: 思无邪/时尚·叁/落叶知秋/jklnm.9.png
+    n高亮: 思无邪/时尚·叁/落叶知秋/jklnm.9.png
+    m高亮: 思无邪/时尚·叁/落叶知秋/jklnm.9.png
+    数字键色: 思无邪/时尚·叁/落叶知秋/sz.9.png
+    数字高亮: 思无邪/时尚·叁/落叶知秋/asdzx.9.png
+    加号键色: 思无邪/时尚·叁/落叶知秋/zj.9.png
+    逗号键色: 思无邪/时尚·叁/落叶知秋/dh.9.png
+    逗号高亮: 思无邪/时尚·叁/落叶知秋/asdzx.9.png
+    句号键色: 思无邪/时尚·叁/落叶知秋/jh.9.png
+    句号高亮: 思无邪/时尚·叁/落叶知秋/jklnm.9.png
+    空格键色: 思无邪/时尚·叁/落叶知秋/kg.9.png
+    空格高亮: 思无邪/时尚·叁/落叶知秋/kgh.9.png
+    退格键色: 思无邪/时尚·叁/落叶知秋/tg.9.png
+    退格高亮: 思无邪/时尚·叁/落叶知秋/jklnm.9.png
+    回车键色: 思无邪/时尚·叁/落叶知秋/hc.9.png
+    回车高亮: 思无邪/时尚·叁/落叶知秋/jklnm.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xDC143C #首选提示、首选序号、气泡字高亮
+    非首选: 0x5B6745 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    编码: 0xFF1900
+    非首选提示: 0xFF1900
+    非首选序号: 0xDC143C
+    按键字色: 0x9B7761 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·叁/落叶知秋/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·叁/落叶知秋/asdzx.9.png #锁定背景高亮
+    常态字色: 0xA1685C #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0xF5CB95
+
+  sss1:
+    name: 心动草莓
+    author: 移植自百度
+# 🍑 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    键盘(状态栏+底栏): 思无邪/时尚·叁/心动草莓/jp.9.png #状态栏、悬浮窗^、气泡
+    状态栏: 思无邪/时尚·叁/心动草莓/ztl.9.png
+    悬浮窗^: 0xEBD3CF
+    按键: 思无邪/时尚·叁/心动草莓/zj.9.png
+    按键高亮: 思无邪/时尚·叁/心动草莓/zjh.9.png
+    0-9键色: 思无邪/时尚·叁/心动草莓/zj.9.png
+# 🍑 字色：
+    首选（高亮标注项）: 0xDC143C #首选提示、首选序号、气泡字高亮
+    非首选: 0x303030 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    按键字色: 0xB77276 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    工具栏前景色: 0xAD7577
+# 🍑 Shift键（功能键，开启：functional: true；上下符无法跟随）：
+    常态背景: 思无邪/时尚·叁/心动草莓/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·叁/心动草莓/zjh.9.png #锁定背景高亮
+    常态字色: 0xB77276 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xE9300E #锁定字高亮
+# 🍑 气泡：
+    气泡高亮: 0xD4A19E
+    气泡字高亮: 0xE9E9E9
+
+  sss2:
+    name: 代号09
+    dark_scheme: sss3 #指定夜间配色
+    author: 移植自百度
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    气泡高亮: 0xD3A60D
+    键盘(状态栏+底栏): 0x65656D #状态栏、悬浮窗^、气泡
+    悬浮窗^: 0xE4E4F2
+    状态栏: 思无邪/时尚·叁/代号09/ztl.9.png
+    按键: 思无邪/时尚·叁/代号09/zj.9.png
+    按键高亮: 思无邪/时尚·叁/代号09/zjh.9.png
+    回车键色: 思无邪/时尚·叁/代号09/hc.9.png
+    回车高亮: 思无邪/时尚·叁/代号09/gn.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xDC143C #首选提示、首选序号、气泡字高亮
+    气泡字高亮: 0x303030
+    非首选: 0x474747 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0x303030 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    回车字色: 0x404040
+    回车字高亮: 0xF0F0F0
+    回车符高亮: 0xF0F0F0
+# 🟠 Shift键：
+    常态背景: 思无邪/时尚·叁/代号09/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·叁/代号09/zjh.9.png #锁定背景高亮
+    常态字色: 0xF0F0F0 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xF55D60 #锁定字高亮
+
+  sss3:
+    name: 代号09  •  深色
+    light_scheme: sss2 #指定日间配色
+    author: 移植自百度
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    气泡高亮: 0xA7830A
+    键盘(状态栏+底栏): 0x242426 #状态栏、悬浮窗^、气泡
+    悬浮窗^: 0x505054
+    状态栏: 思无邪/时尚·叁/代号09  •  深色/ztl.9.png
+    按键: 思无邪/时尚·叁/代号09  •  深色/zj.9.png
+    按键高亮: 思无邪/时尚·叁/代号09  •  深色/zjh.9.png
+    回车键色: 思无邪/时尚·叁/代号09  •  深色/hc.9.png
+    回车高亮: 思无邪/时尚·叁/代号09  •  深色/gn.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xFF6666 #首选提示、首选序号、气泡字高亮
+    气泡字高亮: 0xEEEEEE
+    非首选: 0xDDDDDD #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF6666
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF6666
+    非首选序号: 0x2E81FF
+    按键字色: 0xDDDDDD #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    回车字色: 0x454545
+    回车字高亮: 0xDDDDDD
+    回车符高亮: 0xDDDDDD
+# 🟠 Shift键：
+    常态背景: 思无邪/时尚·叁/代号09  •  深色/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·叁/代号09  •  深色/zjh.9.png #锁定背景高亮
+    常态字色: 0xDDDDDD #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xF55D60 #锁定字高亮
+
+  sss4:
+    name: 渐变Q
+    dark_scheme: sss5 #指定夜间配色
+    author: 移植自百度
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    气泡高亮: 0x5C9483
+    键盘(状态栏+底栏): 0x272929 #状态栏、悬浮窗^、气泡
+    悬浮窗^: 0xC5CBCD
+    状态栏: 思无邪/时尚·叁/渐变/ztl.9.png
+    按键: 思无邪/时尚·叁/渐变/g.9.png
+    按键高亮: 思无邪/时尚·叁/渐变/gh.9.png
+    0-9键色: 思无邪/时尚·叁/渐变/gnf.9.png
+    q键色: 思无邪/时尚·叁/渐变/q.9.png
+    w键色: 思无邪/时尚·叁/渐变/w.9.png
+    e键色: 思无邪/时尚·叁/渐变/e.9.png
+    r键色: 思无邪/时尚·叁/渐变/r.9.png
+    t键色: 思无邪/时尚·叁/渐变/t.9.png
+    y键色: 思无邪/时尚·叁/渐变/y.9.png
+    u键色: 思无邪/时尚·叁/渐变/u.9.png
+    i键色: 思无邪/时尚·叁/渐变/i.9.png
+    o键色: 思无邪/时尚·叁/渐变/o.9.png
+    p键色: 思无邪/时尚·叁/渐变/p.9.png
+    a键色: 思无邪/时尚·叁/渐变/a.9.png
+    s键色: 思无邪/时尚·叁/渐变/s.9.png
+    d键色: 思无邪/时尚·叁/渐变/d.9.png
+    f键色: 思无邪/时尚·叁/渐变/f.9.png
+    h键色: 思无邪/时尚·叁/渐变/h.9.png
+    j键色: 思无邪/时尚·叁/渐变/j.9.png
+    k键色: 思无邪/时尚·叁/渐变/k.9.png
+    l键色: 思无邪/时尚·叁/渐变/l.9.png
+    z键色: 思无邪/时尚·叁/渐变/z.9.png
+    x键色: 思无邪/时尚·叁/渐变/x.9.png
+    c键色: 思无邪/时尚·叁/渐变/c.9.png
+    v键色: 思无邪/时尚·叁/渐变/v.9.png
+    b键色: 思无邪/时尚·叁/渐变/b.9.png
+    n键色: 思无邪/时尚·叁/渐变/n.9.png
+    m键色: 思无邪/时尚·叁/渐变/m.9.png
+    数字键色: 思无邪/时尚·叁/渐变/sz.9.png
+    逗号键色: 思无邪/时尚·叁/渐变/dhZ.9.png
+    空格键色: 思无邪/时尚·叁/渐变/kg.9.png
+    句号键色: 思无邪/时尚·叁/渐变/jhZ.9.png
+    回车键色: 思无邪/时尚·叁/渐变/hc.9.png
+    退格键色: 思无邪/时尚·叁/渐变/tg.9.png
+    kp1键色: 思无邪/时尚·叁/渐变/1.9.png
+    kp2键色: 思无邪/时尚·叁/渐变/2.9.png
+    kp3键色: 思无邪/时尚·叁/渐变/3.9.png
+    kp4键色: 思无邪/时尚·叁/渐变/4.9.png
+    kp5键色: 思无邪/时尚·叁/渐变/5.9.png
+    kp6键色: 思无邪/时尚·叁/渐变/6.9.png
+    kp7键色: 思无邪/时尚·叁/渐变/7.9.png
+    kp8键色: 思无邪/时尚·叁/渐变/8.9.png
+    kp9键色: 思无邪/时尚·叁/渐变/9.9.png
+    kp0键色: 思无邪/时尚·叁/渐变/0.9.png
+    0-9高亮: 思无邪/时尚·叁/渐变/gnfh.9.png
+    q高亮: 思无邪/时尚·叁/渐变/qh.9.png
+    w高亮: 思无邪/时尚·叁/渐变/wh.9.png
+    e高亮: 思无邪/时尚·叁/渐变/eh.9.png
+    r高亮: 思无邪/时尚·叁/渐变/rh.9.png
+    t高亮: 思无邪/时尚·叁/渐变/th.9.png
+    y高亮: 思无邪/时尚·叁/渐变/yh.9.png
+    u高亮: 思无邪/时尚·叁/渐变/uh.9.png
+    i高亮: 思无邪/时尚·叁/渐变/ih.9.png
+    o高亮: 思无邪/时尚·叁/渐变/oh.9.png
+    p高亮: 思无邪/时尚·叁/渐变/ph.9.png
+    a高亮: 思无邪/时尚·叁/渐变/ah.9.png
+    s高亮: 思无邪/时尚·叁/渐变/sh.9.png
+    d高亮: 思无邪/时尚·叁/渐变/dh.9.png
+    f高亮: 思无邪/时尚·叁/渐变/fh.9.png
+    h高亮: 思无邪/时尚·叁/渐变/hh.9.png
+    j高亮: 思无邪/时尚·叁/渐变/jh.9.png
+    k高亮: 思无邪/时尚·叁/渐变/kh.9.png
+    l高亮: 思无邪/时尚·叁/渐变/lh.9.png
+    z高亮: 思无邪/时尚·叁/渐变/zh.9.png
+    x高亮: 思无邪/时尚·叁/渐变/xh.9.png
+    c高亮: 思无邪/时尚·叁/渐变/ch.9.png
+    v高亮: 思无邪/时尚·叁/渐变/vh.9.png
+    b高亮: 思无邪/时尚·叁/渐变/bh.9.png
+    n高亮: 思无邪/时尚·叁/渐变/nh.9.png
+    m高亮: 思无邪/时尚·叁/渐变/mh.9.png
+    数字高亮: 思无邪/时尚·叁/渐变/szh.9.png
+    逗号高亮: 思无邪/时尚·叁/渐变/dhZh.9.png
+    空格高亮: 思无邪/时尚·叁/渐变/kgh.9.png
+    句号高亮: 思无邪/时尚·叁/渐变/jhZh.9.png
+    回车高亮: 思无邪/时尚·叁/渐变/hch.9.png
+    退格高亮: 思无邪/时尚·叁/渐变/tgh.9.png
+    kp1高亮: 思无邪/时尚·叁/渐变/1h.9.png
+    kp2高亮: 思无邪/时尚·叁/渐变/2h.9.png
+    kp3高亮: 思无邪/时尚·叁/渐变/3h.9.png
+    kp4高亮: 思无邪/时尚·叁/渐变/4h.9.png
+    kp5高亮: 思无邪/时尚·叁/渐变/5h.9.png
+    kp6高亮: 思无邪/时尚·叁/渐变/6h.9.png
+    kp7高亮: 思无邪/时尚·叁/渐变/7h.9.png
+    kp8高亮: 思无邪/时尚·叁/渐变/8h.9.png
+    kp9高亮: 思无邪/时尚·叁/渐变/9h.9.png
+    kp0高亮: 思无邪/时尚·叁/渐变/0h.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xDC143C #首选提示、首选序号、气泡字高亮
+    非首选: 0x474747 #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFF1900
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF1900
+    非首选序号: 0x2E81FF
+    按键字色: 0xEBF5FF #按键字高亮、按键符色、按键符高亮、按键文字阴影
+# 🟠 Shift键：
+    常态背景: 思无邪/时尚·叁/渐变/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·叁/渐变/gnh.9.png #锁定背景高亮
+    常态字色: 0xE9F5F5 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xF55D60 #锁定字高亮
+
+  sss5:
+    name: 渐变Q  •  深色
+    light_scheme: sss4 #指定日间配色
+    author: 移植自百度
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    气泡高亮: 0x3C5C52
+    键盘(状态栏+底栏): 0x141414 #状态栏、悬浮窗^、气泡
+    悬浮窗^: 0x272C2C
+    状态栏: 思无邪/时尚·叁/渐变  •  深色/ztl.9.png
+    按键: 思无邪/时尚·叁/渐变  •  深色/g.9.png
+    按键高亮: 思无邪/时尚·叁/渐变  •  深色/gh.9.png
+    0-9键色: 思无邪/时尚·叁/渐变  •  深色/gnf.9.png
+    q键色: 思无邪/时尚·叁/渐变  •  深色/q.9.png
+    w键色: 思无邪/时尚·叁/渐变  •  深色/w.9.png
+    e键色: 思无邪/时尚·叁/渐变  •  深色/e.9.png
+    r键色: 思无邪/时尚·叁/渐变  •  深色/r.9.png
+    t键色: 思无邪/时尚·叁/渐变  •  深色/t.9.png
+    y键色: 思无邪/时尚·叁/渐变  •  深色/y.9.png
+    u键色: 思无邪/时尚·叁/渐变  •  深色/u.9.png
+    i键色: 思无邪/时尚·叁/渐变  •  深色/i.9.png
+    o键色: 思无邪/时尚·叁/渐变  •  深色/o.9.png
+    p键色: 思无邪/时尚·叁/渐变  •  深色/p.9.png
+    a键色: 思无邪/时尚·叁/渐变  •  深色/a.9.png
+    s键色: 思无邪/时尚·叁/渐变  •  深色/s.9.png
+    d键色: 思无邪/时尚·叁/渐变  •  深色/d.9.png
+    f键色: 思无邪/时尚·叁/渐变  •  深色/f.9.png
+    h键色: 思无邪/时尚·叁/渐变  •  深色/h.9.png
+    j键色: 思无邪/时尚·叁/渐变  •  深色/j.9.png
+    k键色: 思无邪/时尚·叁/渐变  •  深色/k.9.png
+    l键色: 思无邪/时尚·叁/渐变  •  深色/l.9.png
+    z键色: 思无邪/时尚·叁/渐变  •  深色/z.9.png
+    x键色: 思无邪/时尚·叁/渐变  •  深色/x.9.png
+    c键色: 思无邪/时尚·叁/渐变  •  深色/c.9.png
+    v键色: 思无邪/时尚·叁/渐变  •  深色/v.9.png
+    b键色: 思无邪/时尚·叁/渐变  •  深色/b.9.png
+    n键色: 思无邪/时尚·叁/渐变  •  深色/n.9.png
+    m键色: 思无邪/时尚·叁/渐变  •  深色/m.9.png
+    数字键色: 思无邪/时尚·叁/渐变  •  深色/sz.9.png
+    逗号键色: 思无邪/时尚·叁/渐变  •  深色/dhZ.9.png
+    空格键色: 思无邪/时尚·叁/渐变  •  深色/kg.9.png
+    句号键色: 思无邪/时尚·叁/渐变  •  深色/jhZ.9.png
+    回车键色: 思无邪/时尚·叁/渐变  •  深色/hc.9.png
+    退格键色: 思无邪/时尚·叁/渐变  •  深色/tg.9.png
+    kp1键色: 思无邪/时尚·叁/渐变  •  深色/1.9.png
+    kp2键色: 思无邪/时尚·叁/渐变  •  深色/2.9.png
+    kp3键色: 思无邪/时尚·叁/渐变  •  深色/3.9.png
+    kp4键色: 思无邪/时尚·叁/渐变  •  深色/4.9.png
+    kp5键色: 思无邪/时尚·叁/渐变  •  深色/5.9.png
+    kp6键色: 思无邪/时尚·叁/渐变  •  深色/6.9.png
+    kp7键色: 思无邪/时尚·叁/渐变  •  深色/7.9.png
+    kp8键色: 思无邪/时尚·叁/渐变  •  深色/8.9.png
+    kp9键色: 思无邪/时尚·叁/渐变  •  深色/9.9.png
+    kp0键色: 思无邪/时尚·叁/渐变  •  深色/0.9.png
+    0-9高亮: 思无邪/时尚·叁/渐变  •  深色/gnfh.9.png
+    q高亮: 思无邪/时尚·叁/渐变  •  深色/qh.9.png
+    w高亮: 思无邪/时尚·叁/渐变  •  深色/wh.9.png
+    e高亮: 思无邪/时尚·叁/渐变  •  深色/eh.9.png
+    r高亮: 思无邪/时尚·叁/渐变  •  深色/rh.9.png
+    t高亮: 思无邪/时尚·叁/渐变  •  深色/th.9.png
+    y高亮: 思无邪/时尚·叁/渐变  •  深色/yh.9.png
+    u高亮: 思无邪/时尚·叁/渐变  •  深色/uh.9.png
+    i高亮: 思无邪/时尚·叁/渐变  •  深色/ih.9.png
+    o高亮: 思无邪/时尚·叁/渐变  •  深色/oh.9.png
+    p高亮: 思无邪/时尚·叁/渐变  •  深色/ph.9.png
+    a高亮: 思无邪/时尚·叁/渐变  •  深色/ah.9.png
+    s高亮: 思无邪/时尚·叁/渐变  •  深色/sh.9.png
+    d高亮: 思无邪/时尚·叁/渐变  •  深色/dh.9.png
+    f高亮: 思无邪/时尚·叁/渐变  •  深色/fh.9.png
+    h高亮: 思无邪/时尚·叁/渐变  •  深色/hh.9.png
+    j高亮: 思无邪/时尚·叁/渐变  •  深色/jh.9.png
+    k高亮: 思无邪/时尚·叁/渐变  •  深色/kh.9.png
+    l高亮: 思无邪/时尚·叁/渐变  •  深色/lh.9.png
+    z高亮: 思无邪/时尚·叁/渐变  •  深色/zh.9.png
+    x高亮: 思无邪/时尚·叁/渐变  •  深色/xh.9.png
+    c高亮: 思无邪/时尚·叁/渐变  •  深色/ch.9.png
+    v高亮: 思无邪/时尚·叁/渐变  •  深色/vh.9.png
+    b高亮: 思无邪/时尚·叁/渐变  •  深色/bh.9.png
+    n高亮: 思无邪/时尚·叁/渐变  •  深色/nh.9.png
+    m高亮: 思无邪/时尚·叁/渐变  •  深色/mh.9.png
+    数字高亮: 思无邪/时尚·叁/渐变  •  深色/szh.9.png
+    逗号高亮: 思无邪/时尚·叁/渐变  •  深色/dhZh.9.png
+    空格高亮: 思无邪/时尚·叁/渐变  •  深色/kgh.9.png
+    句号高亮: 思无邪/时尚·叁/渐变  •  深色/jhZh.9.png
+    回车高亮: 思无邪/时尚·叁/渐变  •  深色/hch.9.png
+    退格高亮: 思无邪/时尚·叁/渐变  •  深色/tgh.9.png
+    kp1高亮: 思无邪/时尚·叁/渐变  •  深色/1h.9.png
+    kp2高亮: 思无邪/时尚·叁/渐变  •  深色/2h.9.png
+    kp3高亮: 思无邪/时尚·叁/渐变  •  深色/3h.9.png
+    kp4高亮: 思无邪/时尚·叁/渐变  •  深色/4h.9.png
+    kp5高亮: 思无邪/时尚·叁/渐变  •  深色/5h.9.png
+    kp6高亮: 思无邪/时尚·叁/渐变  •  深色/6h.9.png
+    kp7高亮: 思无邪/时尚·叁/渐变  •  深色/7h.9.png
+    kp8高亮: 思无邪/时尚·叁/渐变  •  深色/8h.9.png
+    kp9高亮: 思无邪/时尚·叁/渐变  •  深色/9h.9.png
+    kp0高亮: 思无邪/时尚·叁/渐变  •  深色/0h.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xFF6666 #首选提示、首选序号、气泡字高亮
+    编码: 0xFF6666
+    首选序号: 0x2E81FF
+    非首选提示: 0xFF6666
+    非首选序号: 0x2E81FF
+    非首选: 0xADB6BE #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    按键字色: 0xC3CDD6 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+# 🟠 Shift键：
+    常态背景: 思无邪/时尚·叁/渐变  •  深色/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·叁/渐变  •  深色/gnh.9.png #锁定背景高亮
+    常态字色: 0xBBC4CD #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xF55D60 #锁定字高亮
+
+  sss6:
+    name: 说梦
+    author: 移植自百度
+    dark_scheme: sss7 #指定夜间配色
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    气泡高亮: 0xFFDFB7
+    键盘(状态栏+底栏): 思无邪/时尚·叁/说梦/jp.9.png #状态栏、悬浮窗^、气泡
+    气泡: 0x425B89
+    状态栏: 思无邪/时尚·叁/说梦/ztl.9.png
+    悬浮窗^: 0x1F3158
+    按键: 思无邪/时尚·叁/说梦/zj.9.png
+    按键高亮: 思无邪/时尚·叁/说梦/zjh.9.png
+    空格键色: 思无邪/时尚·叁/说梦/kg.9.png
+    回车键色: 思无邪/时尚·叁/说梦/hc.9.png
+    回车高亮: 思无邪/时尚·叁/说梦/tg.9.png
+    退格键色: 思无邪/时尚·叁/说梦/tg.9.png
+    退格高亮: 思无邪/时尚·叁/说梦/hc.9.png
+    句号键色: 思无邪/时尚·叁/说梦/zjh.9.png
+    句号高亮: 思无邪/时尚·叁/说梦/zj.9.png
+    点键色: 思无邪/时尚·叁/说梦/zjh.9.png
+    点高亮: 思无邪/时尚·叁/说梦/zj.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xFCDBB3 #首选提示、首选序号、气泡字高亮
+    气泡字高亮: 0xB08752
+    非首选: 0xEBF2FF #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFFB773
+    首选序号: 0x52D7BC
+    非首选提示: 0xFFB773
+    非首选序号: 0x52D7BC
+    按键字色: 0x101E38 #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    空格字色: 0xF8CC96
+    回车字色: 0x82423F
+    退格字色: 0xB08752
+    句号字色: 0xF8CC96
+    句号符色: 0xF8CC96
+    点字色: 0xF8CC96
+# 🟠 Shift键：
+    常态背景: 思无邪/时尚·叁/说梦/zjh.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·叁/说梦/zj.9.png #锁定背景高亮
+    常态字色: 0xF8CC96 #常态字高亮、常态符色、常态符高亮
+    锁定字色: 0xFA8179 #锁定字高亮
+
+  sss7:
+    name: 说梦  •  深色
+    author: 移植自百度
+    light_scheme: sss6 #指定日间配色
+# 🟠 背景：
+    状态栏首选（高亮标注项）+非首选高亮: 0x00 #编码+悬浮窗首选（高亮标注项）、气泡高亮
+    气泡高亮: 0xE2C6A2
+    键盘(状态栏+底栏): 思无邪/时尚·叁/说梦  •  深色/jp.9.png #状态栏、悬浮窗^、气泡
+    气泡: 0x425B89
+    状态栏: 思无邪/时尚·叁/说梦  •  深色/ztl.9.png
+    悬浮窗^: 0x172847
+    按键: 思无邪/时尚·叁/说梦  •  深色/zj.9.png
+    按键高亮: 思无邪/时尚·叁/说梦  •  深色/zjh.9.png
+    空格键色: 思无邪/时尚·叁/说梦  •  深色/kg.9.png
+    空格高亮: 思无邪/时尚·叁/说梦  •  深色/zj.9.png
+    回车键色: 思无邪/时尚·叁/说梦  •  深色/hc.9.png
+    回车高亮: 思无邪/时尚·叁/说梦  •  深色/tg.9.png
+    退格键色: 思无邪/时尚·叁/说梦  •  深色/tg.9.png
+    退格高亮: 思无邪/时尚·叁/说梦  •  深色/hc.9.png
+    句号键色: 思无邪/时尚·叁/说梦  •  深色/gn.9.png
+    句号高亮: 思无邪/时尚·叁/说梦  •  深色/zjh.9.png
+    点键色: 思无邪/时尚·叁/说梦  •  深色/gn.9.png
+    点高亮: 思无邪/时尚·叁/说梦  •  深色/zjh.9.png
+# 🟠 字色：
+    首选（高亮标注项）: 0xFCDBB3 #首选提示、首选序号、气泡字高亮
+    气泡字高亮: 0xB08752
+    非首选: 0xEBF2FF #悬浮窗边框、候选分割线、编码、“^”插入符号、非首选提示、非首选序号、气泡字色、按键边框
+    编码: 0xFFB773
+    首选序号: 0x52D7BC
+    非首选提示: 0xFFB773
+    非首选序号: 0x52D7BC
+    按键字色: 0xE4EEFF #按键字高亮、按键符色、按键符高亮、按键文字阴影
+    空格字色: 0xF8CC96
+    回车字色: 0x82423F
+    退格字色: 0xB08752
+    数字字高亮: 0x82423F
+    数字符高亮: 0x82423F
+    逗号字高亮: 0x82423F
+    逗号符高亮: 0x82423F
+    句号字高亮: 0x82423F
+    句号符高亮: 0x82423F
+    句号字色: 0xF8CC96
+    句号符色: 0xF8CC96
+    点字色: 0xF8CC96
+# 🟠 Shift键：
+    常态背景: 思无邪/时尚·叁/说梦  •  深色/gn.9.png #锁定背景
+    常态背景高亮: 思无邪/时尚·叁/说梦  •  深色/zjh.9.png #锁定背景高亮
+    常态字色: 0xF8CC96 #常态字高亮、常态符色、常态符高亮
+    常态字高亮: 0x82423F
+    常态符高亮: 0x82423F
+    锁定字色: 0xFA8179 #锁定字高亮
+
+
+android_keys:
+  # 仅供编辑键盘时参考，实际不产生任何效果
+  when:
+    ascii: 西文標籤
+    paging: 翻頁標籤
+    has_menu: 選單標籤
+    composing: 輸入狀態標籤
+    #always: 始終
+    #hover: 划過
+    combo: 並擊
+    click: 單按
+    long_click: 長按
+    #double_click: 雙按
+    swipe_left: 左划
+    swipe_right: 右划
+    swipe_up: 上划
+    swipe_down: 下划
+  property:
+    width: 寬度
+    height: 高度
+    gap: 間隔
+    preview: 預覽
+    hint: 提示
+    label: 標籤
+    states: 狀態標籤
+    repeatable: 連續按鍵
+    functional: 功能鍵
+    shift_lock: Shift鎖定 #ascii_long: 英文長按中文單按鎖定, long: 長按鎖定, click: 單按鎖定
+  action:
+    command: 命令
+    option: 參數
+    select: 選擇
+    toggle: 狀態
+    send: 按鍵
+    text: 文字
+    commit: 上屏
+
+preset_keys:
+  # 安卓
+  BRIGHTNESS_DOWN: {label: 亮度-, send: BRIGHTNESS_DOWN}
+  BRIGHTNESS_UP: {label: 亮度+, send: BRIGHTNESS_UP}
+  CALCULATOR: {label: 計算機, send: CALCULATOR}
+  CALENDAR: {label: 日曆, send: CALENDAR}
+  CONTACTS: {label: 電話簿, send: CONTACTS}
+  ENVELOPE: {label: 信箱, send: ENVELOPE}
+  EXPLORER: {label: 瀏覽器, send: EXPLORER}
+  MUSIC: {label: 音樂, send: MUSIC}
+  POWER: {label: 電源, send: POWER}
+  SEARCH: {label: 搜尋, send: Find}
+  SLEEP: {label: 休眠, send: SLEEP}
+  VOICE_ASSIST: {label: 語音, send: VOICE_ASSIST}
+  VOLUME_DOWN: {label: 音量-, send: VOLUME_DOWN}
+  VOLUME_UP: {label: 音量+, send: VOLUME_UP}
+  VOLUME_MUTE: {label: 靜音, send: VOLUME_MUTE}
+
+  # rime狀態
+  Mode_switch: {toggle: ascii_mode, send: Mode_switch, states: [ 中文, En ]}
+  Zenkaku_Hankaku: {toggle: full_shape, send: Mode_switch, states: [ 半角, 全角 ]}
+  Henkan: {toggle: simplification, send: Mode_switch, states: [ 漢字, 汉字 ]}
+  Charset_switch: {toggle: extended_charset, send: Mode_switch, states: [ 常用, 增廣 ]}
+  Punct_switch: {toggle: ascii_punct, send: Mode_switch, states: [ 。，, ．， ]}
+
+  # rime組合鍵
+  F4: {label: 方案選單, send: F4}
+  BackToPreviousSyllable: {label: 刪音節, send: Control+BackSpace}
+  CommitRawInput: {label: 編碼, send: Control+Return}
+  CommitScriptText: {label: 編碼, send: Shift+Return}
+  CommitComment: {label: 編碼, send: Control+Shift+Return}
+  编码注释: {label: "✿", send: Control+Shift+Return}
+  DeleteCandidate: {label: 刪詞, send: Control+Delete}
+  次选: {label: 转换, send: Control+2}
+  三选: {label: ☻, send: Control+3}
+  四选: {label: ⏍, send: Control+4}
+
+  # trime命令
+  Date: {label: 日期, command: date, option: "yyyy-MM-dd"}
+  ChineseDate: {label: 農曆, command: date, option: "zh_CN@calendar=chinese"} #農曆等日期（>=Android 7.0）：date 語言@calendar=曆法 格式。具體參見https://developer.android.com/reference/android/icu/util/Calendar.html
+  Time: {label: 時間, command: date, option: "HH:mm:ss"} #時間： date 格式
+  TrimeApp: {label: 同文, command: run, option: "com.osfans.trime"} #運行程序: run 包名
+#  TrimeCmp: {label: 同文組件, command: run, option: "com.osfans.trime/.Pref"} #運行程序指定組件: run 包名/組件名
+  TrimeCmp: {label: 同文組件, command: run, option: "com.osfans.trime/.ui.main.PrefMainActivity"} #運行程序指定組件: run 包名/組件名
+  Homepage: {label: 同文主頁, command: run, option: "https://github.com/osfans/trime"} #查看網頁: run 網址
+  CommitHomepage: {label: 同文網址, commit: "https://github.com/osfans/trime"} #直接上屏
+  TrimeWiki: {label: Wiki, send: function, command: run, option: "https://github.com/osfans/trime/wiki/trime.yaml-詳解"}
+  Wiki: {label: 維基, command: run, option: "https://zh.wikipedia.org/wiki/%s"} #搜索網頁: %s或者%1$s爲當前字符
+  Google: {label: 谷歌, command: run, option: "https://www.google.com/search?q=%s"} #搜索網頁: %s或者%1$s爲當前字符
+  MoeDict: {label: 萌典, command: run, option: "https://www.moedict.tw/%3$s"} #搜索網頁: %3$s爲光標前字符
+  Baidu: {label: 百度搜索, command: run, option: "https://www.baidu.com/s?wd=%4$s"} #搜索網頁: %4s爲光標前所有字符
+  Zdic: {label: 漢典, command: run, option: "https://www.zdic.net/hans/%1$s"} #搜索網頁: %s或者%1$s爲當前字符
+  Zdic2: {label: 漢典, command: run, option: "http://www.zdic.net/sousuo/?q=%2$s"} #搜索網頁: %2$s爲當前輸入的編碼
+  WebSearch: {label: 搜索網頁, command: web_search, option: "%4$s"} #搜索，其他view、dial、edit、search等intent，參考安卓的intent文檔：https://developer.android.com/reference/android/content/Intent.html
+  Search: {label: 搜索, command: search, option: "%1$s"} #搜索短信、字典等
+  Share: {label: 分享, command: send, option: "%s"} #分享指定文本: %s或者%1$s爲當前字符
+#  Deploy: {label: 部署, command: broadcast, option: "com.osfans.trime.deploy"}
+#  Sync: {label: 同步, command: broadcast, option: "com.osfans.trime.sync"}
+  Deploy: {label: 部署, command: broadcast, option: "com.osfans.trime.action.DEPLOY"}
+  部署: {label: ⟲, command: broadcast, option: "com.osfans.trime.action.DEPLOY"}
+  Sync: {label: 同步, command: broadcast, option: "com.osfans.trime.action.SYNC_USER_DATA"}
+  RepeatCommit: { label: 重复,  command: commit, option: "%1$s" } #重复输入刚上屏的内容
+
+  # trime設定
+  IME_switch: { label: 🌐, send: LANGUAGE_SWITCH } #彈出對話框選擇輸入法
+  IME_last: { label: 上一輸入法, send: LANGUAGE_SWITCH, select: .last } #直接切換到上一輸入法
+  IME_next: { label: 下一輸入法, send: LANGUAGE_SWITCH, select: .next } #直接切換到下一輸入法
+  Schema_switch: {label: 下一方案, send: Control+Shift+1}
+  one_hand_switch_1: {toggle: _one_hand_mode_1, send: Mode_switch, states: [ 左手, 普通 ]}
+  one_hand_switch_2: {toggle: _one_hand_mode_2, send: Mode_switch, states: [ 右手, 普通 ]}
+  one_hand_switch_3: {toggle: _one_hand_mode_3, send: Mode_switch, states: [ 左手, 右手 ]}
+  Color_switch: {label: 配色, send: PROG_RED}
+  Help: {label: 說明, send: Help}
+  Info: {label: 關於, send: INFO}
+  Menu: {label: 方案, send: Menu}
+  Settings: {label: ⚙, send: SETTINGS}
+  Color_settings: {label: 配色, send: SETTINGS, option: "color"}
+  Theme_settings: {label: 主題, send: SETTINGS, option: "theme"}
+  Schema_settings: {label: 方案, send: SETTINGS, option: "schema"}
+  Candidate_switch: {toggle: _hide_candidate, send: Mode_switch, states: [ 有候選, 無候選]}
+  Comment_switch: {toggle: _hide_comment, send: Mode_switch, states: [ 有註釋, 無註釋]}
+  Symbol_switch: {toggle: _hide_key_symbol, send: Mode_switch, states: [ ≡, ️□]} #上符隐藏，lable显示定义无法去除
+  Hint_switch: {toggle: _hide_key_hint, send: Mode_switch, states: [ 有助記, 無助記]}
+
+  # 編輯
+  Escape: {label: Esc, send: Escape}
+  Home: {label: 行首, send: Home}
+  Home1: {label: 首, send: Home}
+  Insert: {label: 插入, send: Insert}
+  Delete: {label: 刪除, send: Delete}
+  End: {label: 行尾, send: End}
+  End1: {label: 尾, send: End}
+  Page_Up: {label: 上頁, send: Page_Up}
+  Page_Down: {label: 下頁, send: Page_Down}
+  Left: {label: '←', repeatable: true, send: Left}
+  Down: {label: '↓', repeatable: true, send: Down}
+  Up: {label: '↑', repeatable: true, send: Up}
+  Right: {label: '→', repeatable: true, send: Right}
+  select_all: {label: ☑, send: Control+a}
+  select_all1: {label: 全选, send: Control+a}
+  Clear: {label: 清除, text: "{Control+a}{BackSpace}"} #全選並刪除
+  cut: {label: ✁, send: Control+x}
+  cut1: {label: 剪切, send: Control+x}
+  cut_all: {label: 全挪, text: "{Control+a}{Control+x}"} #全選並剪切
+  copy: {label: ❐, send: Control+c}
+  copy1: {label: 复制, send: Control+c}
+  copy_all: {label: 全謄, text: "{Control+a}{Control+c}"} #全選並複製
+  paste: {label: 貼上, send: Control+v}
+  paste1: {label: 粘贴, send: Control+v}
+  paste_text: {label: 貼上文本, send: Control+Shift+Alt+v} #>=Android 6.0
+  paste_clip: {label: ▣, send: function, command: clipboard}
+  share_text: {label: 分享文本, send: Control+Alt+s} #>=Android 6.0
+  undo: {label: ↶, repeatable: true, send: Control+z} #>=Android 6.0
+  redo: {label: ↷, repeatable: true, send: Control+Shift+z} #>=Android 6.0
+  Tab1: {label: Tab, preview: '↹', repeatable: false, text: '	'}
+  select_H: {label: ☑↔, text: '{End}{Shift+Home}'}  #选择行
+  DelH: {label: ☒↔, text: '{End}{Shift+Home}{Delete}'}  #删除行
+  键盘背景: {label: 盘背, commit: 'keyboard_back_color: '}
+  按下x: {label: 按下x, commit: ', key_press_offset_x: '}
+  按下y: {label: 按下y, commit: ', key_press_offset_y: '}
+  有候选: {label: 有候, commit: ', has_menu: '}
+  按键背景: {label: 键背, commit: ', key_back_color: '}
+  背景高亮: {label: 背高, commit: ', hilited_key_back_color: '}
+  字高亮: {label: 字高, commit: ', hilited_key_text_color: '}
+  符高: {label: 符高, commit: ', hilited_key_symbol_color: '}
+  字色: {label: 字色, commit: ', key_text_color: '}
+  字号: {label: 字号, commit: ', key_text_size: '}
+  显示: {label: 显示, commit: ', label: '}
+  键宽: {label: 键宽, commit: ', width: '}
+  行距: {label: 行距, commit: 'vertical_gap: '}
+  键高: {label: 键高, commit: 'height: '}
+  列距: {label: 列距, commit: 'horizontal_gap: '}
+  符色: {label: 符色, commit: ', key_symbol_color: '}
+  圆角: {label: 圆角, commit: 'round_corner: '}
+  上符显示: {label: 上显, commit: ', label_symbol: '}
+  下符显示: {label: 下显, commit: ', hint: '}
+  键值: {label: 键值, commit: 'click: '}
+  双击: {label: 双击, commit: ', double_click: '}
+  仅编码: {label: 仅编, commit: ', composing: '}
+  长按: {label: 长按, commit: ', long_click: '}
+  符号: {label: 符号, commit: ', symbol_text_size: '}
+  字x: {label: 字x, commit: ', key_text_offset_x: '}
+  字y: {label: 字y, commit: ', key_text_offset_y: '}
+  上符x: {label: 上符x, commit: ', key_symbol_offset_x: '}
+  上符y: {label: 上符y, commit: ', key_symbol_offset_y: '}
+  下符x: {label: 下符x, commit: ', key_hint_offset_x: '}
+  下符y: {label: 下符y, commit: ', key_hint_offset_y: '}
+  上划: {label: 上划, commit: ', swipe_up: '}
+  上: {label: 上, commit: Up}
+  下划: {label: 下划, commit: ', swipe_down: '}
+  下: {label: 下, commit: Down}
+  左划: {label: 左划, commit: ', swipe_left: '}
+  左: {label: 左, commit: Left}
+  右划: {label: 右划, commit: ', swipe_right: '}
+  右: {label: 右, commit: Right}
+  符号_点: {label: '.', commit: "."}
+  计算: {label: 计算, text: "{Keyboard_jisuanqi}{=}"}  #可直接写在按键上  "{Keyboard_jisuanqi}="
+  计算1: {label: =, text: "{Keyboard_jisuanqi}{=}"}  #可直接写在按键上  "{Keyboard_jisuanqi}="
+
+  # 键盘切换、主键
+  Shift_L: {label: 转换, functional: true, send: Shift_L, shift_lock: long} #long中英状态长按锁定｜ascii_long英文長按中文單按鎖定｜click單按鎖定
+  Shift_L2: {label: 选择, functional: true, send: Shift_L, shift_lock: long}
+  Shift_L3: {functional: true, send: Shift_L, shift_lock: click} #供双击使用，仅shift_lock: click支持双击
+  Return: {label: ' 回车 ', send: Return}
+  Hide: {label: 收起, send: BACK}
+  BackSpace: {label: ' 退格 ', repeatable: true, send: BackSpace}
+#  BackSpace: {label: 退格, repeatable: true, slide_delete: true, send: BackSpace} #逐字删除/恢复文本
+#  Space: {send: space} 
+  Space: {slide_cursor: true, send: space}
+  Space1: {label: '', send: space}
+  Space2: {label: ' 空格 ', send: space}
+  顶行: {label: '🐀   🐂   🐅   🐇   🐉   🐍   🐎  🐐   🐒   🐓   🐕   🐖'}
+  Keyboard_switch: {label: 鍵盤, send: Eisu_toggle, select: .next}
+  set_color_ink: { label: 切换到ink配色, send: function, command: set_color_scheme, option: ink}
+  set_theme_ink: { label: 切换到ink主题, send: function, command: set_theme, option: "ink" } #空参数为刷新主题
+  刷新: { label: 刷新, send: function, command: set_theme, option: "" } #空参数为刷新主题
+  刷新1: { label: ϟ, send: function, command: set_theme, option: "" } #空参数为刷新主题
+  Keyboard_lock: {label: 返回, send: Eisu_toggle, select: .last_lock} #返回上一个锁定的键盘，主题内有多个主键盘时，非主键盘勿开启lock。
+  Keyboard_default: {label: 返回, send: Eisu_toggle, select: .default}
+  Keyboard_default1: {label: 默认, send: Eisu_toggle, select: .default}
+  Keyboard_number: {label: 123, send: Eisu_toggle, select: number}
+  Keyboard_edit: {label: "◂I▸", send: Eisu_toggle, select: edit}
+  Keyboard_editor: {label: ️✎, send: Eisu_toggle, select: editor}
+  Keyboard_editor1: {label: ️编辑, send: Eisu_toggle, select: editor}
+  Keyboard_mini: {label: 迷你, send: Eisu_toggle, select: mini}
+  Keyboard_jisuanqi: {label: ️计算, send: Eisu_toggle, select: jisuanqi}
+  Keyboard_landscape: {label: 横屏, send: Eisu_toggle, select: landscape_default}  #横屏键盘
+  liquid_keyboard_switch: { label: ' 更多 ', send: function, command: liquid_keyboard, option: 更多}
+  liquid_keyboard_exit: {label: ' 返回 ', send: function, command: liquid_keyboard, option: "-1"}  #退出liquidkeyboard
+  liquid_keyboard_emoji: { label: 表情, send: function, command: liquid_keyboard, option: emoji}
+  liquid_keyboard_cn: { label: 标点, send: function, command: liquid_keyboard, option: 中文}
+  menu_keyboard: { label: 菜单, send: function, command: menu_keyboard }
+#剪贴板：旧版【每夜版2025.11.20及之前】版本使用，目前兼容
+  liquid_keyboard_clipboard: { label: ⏍, send: function, command: liquid_keyboard, option: 剪贴}
+  liquid_keyboard_clipboard1: { label: ' 剪贴 ', send: function, command: liquid_keyboard, option: 剪贴}
+#剪贴板：新版【每夜版2025.11.21起】版本使用
+  Clipboard_window: {label: ⏍, send: function, command: clipboard_window}
+  Clipboard_window1: {label: ' 剪贴 ', send: function, command: clipboard_window}
+
+#助记键盘
+  助记_简码: {label: 助记, functional: false, send: Eisu_toggle, select: sbxlzj}
+  助记_自然: {label: 助记, functional: false, send: Eisu_toggle, select: sbzrzj}
+  助记_小鹤: {label: 助记, functional: false, send: Eisu_toggle, select: sbxhzj}
+  助记_飞码: {label: 助记, functional: false, send: Eisu_toggle, select: sbfmzj}
+  助记_象码: {label: 助记, functional: false, send: Eisu_toggle, select: sbxmzj}
+
+#助记切片-飞码
+  飞码_切片-A: {label: A, functional: false, send: Eisu_toggle, select: ZJJP-FM-A}
+  飞码_切片-B: {label: B, functional: false, send: Eisu_toggle, select: ZJJP-FM-B}
+  飞码_切片-C: {label: C, functional: false, send: Eisu_toggle, select: ZJJP-FM-C}
+  飞码_切片-D: {label: D, functional: false, send: Eisu_toggle, select: ZJJP-FM-D}
+  飞码_切片-E: {label: E, functional: false, send: Eisu_toggle, select: ZJJP-FM-E}
+  飞码_切片-F: {label: F, functional: false, send: Eisu_toggle, select: ZJJP-FM-F}
+  飞码_切片-G: {label: G, functional: false, send: Eisu_toggle, select: ZJJP-FM-G}
+  飞码_切片-H: {label: H, functional: false, send: Eisu_toggle, select: ZJJP-FM-H}
+  飞码_切片-I: {label: I, functional: false, send: Eisu_toggle, select: ZJJP-FM-I}
+  飞码_切片-J: {label: J, functional: false, send: Eisu_toggle, select: ZJJP-FM-J}
+  飞码_切片-K: {label: K, functional: false, send: Eisu_toggle, select: ZJJP-FM-K}
+  飞码_切片-L: {label: L, functional: false, send: Eisu_toggle, select: ZJJP-FM-L}
+  飞码_切片-M: {label: M, functional: false, send: Eisu_toggle, select: ZJJP-FM-M}
+  飞码_切片-N: {label: N, functional: false, send: Eisu_toggle, select: ZJJP-FM-N}
+  飞码_切片-O: {label: O, functional: false, send: Eisu_toggle, select: ZJJP-FM-O}
+  飞码_切片-P: {label: P, functional: false, send: Eisu_toggle, select: ZJJP-FM-P}
+  飞码_切片-Q: {label: Q, functional: false, send: Eisu_toggle, select: ZJJP-FM-Q}
+  飞码_切片-R: {label: R, functional: false, send: Eisu_toggle, select: ZJJP-FM-R}
+  飞码_切片-S: {label: S, functional: false, send: Eisu_toggle, select: ZJJP-FM-S}
+  飞码_切片-T: {label: T, functional: false, send: Eisu_toggle, select: ZJJP-FM-T}
+  飞码_切片-U: {label: U, functional: false, send: Eisu_toggle, select: ZJJP-FM-U}
+  飞码_切片-V: {label: V, functional: false, send: Eisu_toggle, select: ZJJP-FM-V}
+  飞码_切片-W: {label: W, functional: false, send: Eisu_toggle, select: ZJJP-FM-W}
+  飞码_切片-X: {label: X, functional: false, send: Eisu_toggle, select: ZJJP-FM-X}
+  飞码_切片-Y: {label: Y, functional: false, send: Eisu_toggle, select: ZJJP-FM-Y}
+  飞码_切片-Z: {label: Z, functional: false, send: Eisu_toggle, select: ZJJP-FM-Z}
+
+#助记切片-象码
+  象码_切片-A: {label: A, functional: false, send: Eisu_toggle, select: ZJJP-XM-A}
+  象码_切片-B: {label: B, functional: false, send: Eisu_toggle, select: ZJJP-XM-B}
+  象码_切片-C: {label: C, functional: false, send: Eisu_toggle, select: ZJJP-XM-C}
+  象码_切片-D: {label: D, functional: false, send: Eisu_toggle, select: ZJJP-XM-D}
+  象码_切片-E: {label: E, functional: false, send: Eisu_toggle, select: ZJJP-XM-E}
+  象码_切片-F: {label: F, functional: false, send: Eisu_toggle, select: ZJJP-XM-F}
+  象码_切片-G: {label: G, functional: false, send: Eisu_toggle, select: ZJJP-XM-G}
+  象码_切片-H: {label: H, functional: false, send: Eisu_toggle, select: ZJJP-XM-H}
+  象码_切片-I: {label: I, functional: false, send: Eisu_toggle, select: ZJJP-XM-I}
+  象码_切片-J: {label: J, functional: false, send: Eisu_toggle, select: ZJJP-XM-J}
+  象码_切片-K: {label: K, functional: false, send: Eisu_toggle, select: ZJJP-XM-K}
+  象码_切片-L: {label: L, functional: false, send: Eisu_toggle, select: ZJJP-XM-L}
+  象码_切片-M: {label: M, functional: false, send: Eisu_toggle, select: ZJJP-XM-M}
+  象码_切片-N: {label: N, functional: false, send: Eisu_toggle, select: ZJJP-XM-N}
+  象码_切片-O: {label: O, functional: false, send: Eisu_toggle, select: ZJJP-XM-O}
+  象码_切片-P: {label: P, functional: false, send: Eisu_toggle, select: ZJJP-XM-P}
+  象码_切片-Q: {label: Q, functional: false, send: Eisu_toggle, select: ZJJP-XM-Q}
+  象码_切片-R: {label: R, functional: false, send: Eisu_toggle, select: ZJJP-XM-R}
+  象码_切片-S: {label: S, functional: false, send: Eisu_toggle, select: ZJJP-XM-S}
+  象码_切片-T: {label: T, functional: false, send: Eisu_toggle, select: ZJJP-XM-T}
+  象码_切片-U: {label: U, functional: false, send: Eisu_toggle, select: ZJJP-XM-U}
+  象码_切片-V: {label: V, functional: false, send: Eisu_toggle, select: ZJJP-XM-V}
+  象码_切片-W: {label: W, functional: false, send: Eisu_toggle, select: ZJJP-XM-W}
+  象码_切片-X: {label: X, functional: false, send: Eisu_toggle, select: ZJJP-XM-X}
+  象码_切片-Y: {label: Y, functional: false, send: Eisu_toggle, select: ZJJP-XM-Y}
+  象码_切片-Z: {label: Z, functional: false, send: Eisu_toggle, select: ZJJP-XM-Z}
+
+
+# 主布局  #键盘布局
+preset_keyboards:
+  default:
+    landscape_keyboard: landscape_default  # lock不可为true
+    lock: false
+#在不同程序中切换时锁住当前键盘，不返回默认的主键盘。用于单手键盘等。（true：锁住；false：不锁，可省略不写）
+#切换程序时记忆键盘，但设为true时，横屏模式landscape_keyboard不生效。
+#目前lock: true和.last_lock冲突，开启后无法使用.last_lock。
+#发现：在助记键盘中lock: true，一旦使用助记键盘，返回并收取键盘后，再次进入直接打开的是助记键盘。
+#同时，助记键盘写为lock: false，有可能键盘和同文APP设置同时打不开（亲测），如您没该问题也可能引起其他bug，故建议助记键盘不写lock。
+#popup: 的写法可不需要 长按【long_click】配合且长按无效；未设置长按且需要显示，添加对应 label_symbol 即可。
+#使用 Space: {slide_cursor: true, send: space}设置后，可快速连续左右“滑动”编码或上屏后的字词，swipe_left和swipe_right失效；原left和right为单次左右“划动”编码（横向显示时，为候选字词）或上屏后的字词。
+    ascii_mode: 0
+    width: 10
+    height: *主键高
+    key_symbol_offset_x: *上符x
+    key_symbol_offset_y: *上符y
+    key_text_offset_y: *字y
+    key_hint_offset_y: *下符y
+    key_press_offset_y: *按下偏移y
+    label_transform: uppercase # 中文时字母大写显示：uppercase 小写：none
+    keys:
+# 顶部透明占位，避免隐藏候选框后数字行紧贴键盘顶部
+      - {width: 100, height: *顶行高, key_back_color: 0x00, hilited_key_back_color: 0x00, key_border_color: 0x00, hilited_key_border_color: 0x00}
+# 第一行
+      - {click: 1, long_click: '!', __include: 1}
+      - {click: 2, long_click: '@', __include: 2}
+      - {click: 3, long_click: '#', __include: 3}
+      - {click: 4, long_click: '$', __include: 4}
+      - {click: 5, long_click: '%', __include: 5}
+      - {click: 6, long_click: '^', __include: 6}
+      - {click: 7, long_click: '&', __include: 7}
+      - {click: 8, long_click: '*', __include: 8}
+      - {click: 9, long_click: '(', __include: 9}
+      - {click: 0, long_click: ')', __include: 0}
+# 第二行
+      - {click: q, long_click: '`', swipe_up: Q, __include: q}
+      - {click: w, long_click: '~', swipe_up: W, __include: w}
+      - {click: e, long_click: '+', swipe_up: E, __include: e}
+      - {click: r, long_click: '-', swipe_up: R, __include: r}
+      - {click: t, long_click: '=', swipe_up: T, __include: t}
+      - {click: y, long_click: '_', swipe_up: Y, __include: y}
+      - {click: u, long_click: '{', swipe_up: U, __include: u}
+      - {click: i, long_click: '}', swipe_up: I, __include: i}
+      - {click: o, long_click: '[', swipe_up: O, __include: o}
+      - {click: p, long_click: ']', swipe_up: P, __include: p}
+# 第三行
+      - {width: 2.8}
+      - {width: 9.5, click: a, long_click: '\', swipe_up: A, __include: a}
+      - {width: 9.5, click: s, long_click: '|', swipe_up: S, __include: s}
+      - {width: 9.5, click: d, long_click: '×', swipe_up: D, __include: d}
+      - {width: 9.5, click: f, long_click: '÷', swipe_up: F, __include: f}
+      - {width: 9.5, click: g, long_click: '←', popup: ["←", "Home1"], swipe_up: G, __include: g}
+      - {width: 9.5, click: h, long_click: '→', popup: ["→", "End1"], swipe_up: H, __include: h2}
+      - {width: 9.5, click: j, long_click: undo, label_symbol: ↶, swipe_up: J, __include: j2}
+      - {width: 9.5, click: k, long_click: redo, label_symbol: ↷, swipe_up: K, __include: k2}
+      - {width: 9.5, click: l, long_click: '{Control+l}', label_symbol: ⇐, swipe_up: L, __include: l2}
+      - {width: 9.5, click: ';', label: ' ；', long_click: ':', __include: 分号}
+      - {width: 2.2}
+# 第四行
+      - {width: 15, click: Shift_L, long_click: Shift_L, double_click: Shift_L3, label_symbol: ' ', composing: Tab, swipe_up: '{Shift+Tab}', swipe_down: Page_Down, __include: 功能}
+      - {click: z, long_click: select_all, swipe_up: Z, __include: z}
+      - {click: x, long_click: cut, swipe_up: X, __include: x}
+      - {click: c, long_click: copy, swipe_up: C, __include: c}
+      - {click: v, long_click: paste_clip, swipe_up: V, __include: v}
+      - {click: b, long_click: Clipboard_window, swipe_up: B, __include: b}
+      - {click: n, long_click: liquid_keyboard_emoji, swipe_up: N, __include: n}
+      - {click: m, long_click: Hide, swipe_up: M, __include: m}
+      - {width: 15, click: BackSpace, swipe_up: '{Shift+Return}', swipe_left: Escape, swipe_down: DeleteCandidate, __include: 退格}
+# 第五行
+      - {width: 15, click: Keyboard_number, composing: Escape, long_click: 计算, popup: ["计算1", "编码注释", "刷新1"], swipe_up: "{Schema_switch}", __include: 数字}
+      - {width: 11, click: '/', long_click: '?', swipe_up: '{Symbol_switch}{Hint_switch}', swipe_down: '{Symbol_switch}{Hint_switch}', key_text_size: 20, __include: 斜杠}
+      - {width: 11, click: ',', label: '️ ，️', long_click: '<', swipe_up: IME_switch, swipe_down: IME_switch, key_text_size: 20, __include: 逗号}
+#      - {width: 26, click: Space, long_click: Mode_switch, label_symbol: " ", swipe_up: '{Shift+space}', swipe_down: '{space}{Mode_switch}', swipe_left: Left, swipe_right: Right, __include: 空格}
+      - {width: 26, click: Space, long_click: Mode_switch, label_symbol: " ", swipe_up: '{Shift+space}', swipe_down: '{space}{Mode_switch}', __include: 空格}
+      - {width: 11, click: '.', label: ' 。', long_click: '>', swipe_up: Menu, swipe_down: Menu, key_text_size: 20, __include: 句号}
+      - {width: 11, click: "'", long_click: '"', swipe_up: Theme_settings, swipe_down: Theme_settings, key_text_size: 20, __include: 引号}
+      - {width: 15, click: Return, label: enter_labels, long_click: Color_settings, label_symbol: ' ', swipe_up: '{Control+Return}', __include: 回车}
+
+# 横屏布局
+  landscape_default:
+    landscape_split_percent: 0
+    lock: false
+#在不同程序中切换时锁住当前键盘，不返回默认的主键盘。用于单手键盘等。（true：锁住；false：不锁，可省略不写）
+#切换程序时记忆键盘，但设为true时，横屏模式landscape_keyboard不生效。
+#目前lock: true和.last_lock冲突，开启后无法使用.last_lock。
+#发现：在助记键盘中lock: true，一旦使用助记键盘，返回并收取键盘后，再次进入直接打开的是助记键盘。
+#同时，助记键盘写为lock: false，有可能键盘和同文APP设置同时打不开（亲测），如您没该问题也可能引起其他bug，故建议助记键盘不写lock。
+#popup: 的写法可不需要 长按【long_click】配合且长按无效；未设置长按且需要显示，添加对应 label_symbol 即可。
+#使用 Space: {slide_cursor: true, send: space}设置后，可快速连续左右“滑动”编码或上屏后的字词，swipe_left和swipe_right失效；原left和right为单次左右“划动”编码（横向显示时，为候选字词）或上屏后的字词。
+    ascii_mode: 0
+    width: 7
+    height: *主键高
+    key_symbol_offset_x: *上符x
+    key_symbol_offset_y: *上符y
+    key_text_offset_y: *字y
+    key_hint_offset_y: *下符y
+    key_press_offset_y: *按下偏移y
+    label_transform: uppercase # 中文时字母大写显示：uppercase 小写：none
+    keys:
+# 第一行
+      - {click: q, long_click: '`', swipe_up: Q, __include: q}
+      - {click: w, long_click: '~', swipe_up: W, __include: w}
+      - {click: e, long_click: Home, swipe_up: E, __include: e}
+      - {click: r, long_click: '↑', swipe_up: R, __include: r}
+      - {click: t, long_click: End, swipe_up: T, __include: t}
+      - {width: 1}
+      - {click: 7, long_click: '&', swipe_up: "⁷", swipe_down: "₇", __include: kp1}
+      - {click: 8, long_click: '*', swipe_up: "⁸", swipe_down: "₈", __include: kp2}
+      - {click: 9, long_click: '(', swipe_up: "⁹", swipe_down: "₉", __include: kp3}
+      - {click: '+', long_click: ")"}
+      - {width: 1}
+      - {click: y, long_click: '_', swipe_up: Y, __include: y}
+      - {click: u, long_click: '{', swipe_up: U, __include: u}
+      - {click: i, long_click: '}', swipe_up: I, __include: i}
+      - {click: o, long_click: '[', swipe_up: O, __include: o}
+      - {click: p, long_click: ']', swipe_up: P, __include: p}
+# 第二行
+      - {click: a, long_click: '\', swipe_up: A, __include: a}
+      - {click: s, long_click: '|', swipe_up: S, __include: s}
+      - {click: d, long_click: '·', swipe_up: D, __include: d横}
+      - {click: f, long_click: '↓', swipe_up: F, __include: f横}
+      - {click: g, long_click: '←', swipe_up: G, __include: g横}
+      - {width: 1}
+      - {click: 4, long_click: '$', swipe_up: "⁴", swipe_down: "₄", __include: kp4}
+      - {click: 5, long_click: '%', swipe_up: "⁵", swipe_down: "₅", __include: kp5}
+      - {click: 6, long_click: '^', swipe_up: "⁶", swipe_down: "₆", __include: kp6}
+      - {click: '-', long_click: "±", swipe_up: "㎡"}
+      - {width: 1}
+      - {click: h, long_click: '→', swipe_up: H, __include: h横}
+      - {click: j, long_click: undo, label_symbol: ↶, swipe_up: J, __include: j横}
+      - {click: k, long_click: redo, label_symbol: ↷, swipe_up: K, __include: k横}
+      - {click: l, long_click: '{Control+l}', label_symbol: ⇐, swipe_up: L, __include: l横}
+      - {click: ';', label: ' ；', long_click: ':', key_text_size: 20, __include: 分号横}
+# 第三行
+      - {click: Shift_L, long_click: Shift_L, double_click: Shift_L3, label_symbol: ' ', composing: Tab, swipe_up: '{Shift+Tab}', swipe_down: Page_Down, __include: 功能}
+      - {click: z, long_click: select_all, swipe_up: Z, __include: z}
+      - {click: x, long_click: cut, swipe_up: X, __include: x}
+      - {click: c, long_click: copy, swipe_up: C, __include: c}
+      - {click: v, long_click: paste_clip, swipe_up: V, __include: v}
+      - {width: 1}
+      - {click: 1, long_click: '!', swipe_up: "¹", swipe_down: "₁", __include: kp7}
+      - {click: 2, long_click: '@', swipe_up: "²", swipe_down: "₂", __include: kp8}
+      - {click: 3, long_click: '#', swipe_up: "³", swipe_down: "₃", __include: kp9}
+      - {click: '*', long_click: '×', swipe_up: "㎥"}
+      - {width: 1}
+      - {click: b, long_click: Clipboard_window, swipe_up: B, __include:  b}
+      - {click: n, long_click: liquid_keyboard_emoji, swipe_up: N, __include: n}
+      - {click: m, long_click: Hide, swipe_up: M, __include: m}
+      - {width: 14, click: BackSpace, swipe_up: '{Shift+Return}', swipe_left: Escape, swipe_down: DeleteCandidate, __include: 退格}
+# 第四行
+      - {click: "'", long_click: '"', swipe_up: Theme_settings, swipe_down: Theme_settings, key_text_size: 20, __include: 斜杠}
+#      - {width: 14, click: Space, long_click: Mode_switch, label_symbol: " ", swipe_up: '{Shift+space}', swipe_down: '{space}{Mode_switch}', swipe_left: Left, swipe_right: Right, __include: 空格}
+      - {width: 14, click: Space, long_click: Mode_switch, label_symbol: " ", swipe_up: '{Shift+space}', swipe_down: '{space}{Mode_switch}', __include: 空格}
+      - {click: '/', long_click: '?', swipe_up: '{Symbol_switch}{Hint_switch}', swipe_down: '{Symbol_switch}{Hint_switch}', key_text_size: 20, __include: 句号}
+      - {click: ',', label: '️ ，️', long_click: '<', swipe_up: IME_switch, swipe_down: IME_switch, key_text_size: 20, __include: 句号}
+      - {width: 1}
+      - {click: '.', label: ' 。', long_click: '>', swipe_up: Menu, swipe_down: Menu, key_text_size: 20, __include: 斜杠}
+      - {click: '=', long_click: "≠"}
+      - {click: 0, swipe_up: "⁰", swipe_down: "₀"}
+      - {click: '/', long_click: '?', swipe_up: Menu, swipe_down: Menu, key_text_size: 20, __include: 句号}
+      - {width: 1}
+      - {click: "'", long_click: '"', swipe_up: Theme_settings, swipe_down: Theme_settings, key_text_size: 20, __include: 斜杠}
+#      - {width: 14, click: Space, long_click: Mode_switch, label_symbol: " ", swipe_up: '{Shift+space}', swipe_down: '{space}{Mode_switch}', swipe_left: Left, swipe_right: Right, __include: 空格}
+      - {width: 14, click: Space, long_click: Mode_switch, label_symbol: " ", swipe_up: '{Shift+space}', swipe_down: '{space}{Mode_switch}', __include: 空格}
+      - {width: 14, click: Return, label: enter_labels, long_click: Color_settings, label_symbol: ' ', swipe_up: '{Control+Return}', __include: 回车}
+
+
+# 数字布局
+  number:
+    __include: preset_keyboards/default
+    ascii_mode: 1
+    width: 16.5
+    height: *九键高
+    keys:
+#      - {width: 100, height: *顶行高, click: 顶行, key_back_color: 0x00, hilited_key_back_color: 0x00}
+
+      # 第一行
+      - {click: "+", long_click: "X", __include: 加号}
+      - {click: "-", long_click: "~", __include: 加号}
+      - {click: "1", swipe_up: "¹", swipe_down: "₁", __include: kp1}
+      - {click: "2", swipe_up: "²", swipe_down: "₂", __include: kp2}
+      - {click: "3", swipe_up: "³", swipe_down: "₃", __include: kp3}
+      - {click: Keyboard_default, width: 17.5, __include: 确认}
+      # 第二行
+      - {click: "*", long_click: "×", swipe_up: "㎡", __include: 加号}
+      - {click: "/", long_click: "÷", swipe_up: "㎥", swipe_down: "／", __include: 加号}
+      - {click: "4", swipe_up: "⁴", swipe_down: "₄", __include: kp4}
+      - {click: "5", swipe_up: "⁵", swipe_down: "₅", __include: kp5}
+      - {click: "6", swipe_up: "⁶", swipe_down: "₆", __include: kp6}
+      - {click: Space2, width: 17.5, __include: 确认}
+      # 第三行
+      - {click: "(){Left}", long_click: "[]{Left}", __include: 加号}
+      - {click: "=", long_click: "≠", __include: 加号}
+      - {click: "7", swipe_up: "⁷", swipe_down: "₇", __include: kp7}
+      - {click: "8", swipe_up: "⁸", swipe_down: "₈", __include: kp8}
+      - {click: "9", swipe_up: "⁹", swipe_down: "₉", __include: kp9}
+      - {click: BackSpace, swipe_up: Clear, swipe_down: Escape, width: 17.5, __include: 确认}
+      # 第四行
+      - {click: liquid_keyboard_cn, long_click: ",", __include: 数字}
+      - {click: liquid_keyboard_emoji, long_click: "±", __include: 数字}
+      - {click: Keyboard_editor1, long_click: "%", __include: 数字}
+      - {click: "0", long_click: "@", swipe_up: "⁰", swipe_down: "₀"}
+      - {click: ".", long_click: "^", swipe_up: "·", __include: 点}
+      - {click: Return, width: 17.5, __include: 回车}
+
+#计算键盘
+  jisuanqi:
+    __include: preset_keyboards/default
+    ascii_mode: 0
+    width: 16
+    keys:
+# 第一行
+      - {width: 2}
+      - {click: "sum", long_click: 'max'}
+      - {click: "avg", long_click: 'min'}
+      - {click: "sin", long_click: "asin"}
+      - {click: "cos", long_click: "acos"}
+      - {click: "tan", long_click: "atan"}
+      - {click: "BackSpace", swipe_up: Escape, swipe_left: Escape, swipe_down: Escape, hint: "esc", __include: 确认}
+      - {width: 2}
+#第二行
+      - {width: 2}
+      - {click: "log", long_click: 'map'}
+      - {click: "ln", long_click: 'exp'}
+      - {click: "sqrt", long_click: abs, label: "ˣ√￣"}
+      - {click: "^", long_click: fac}
+      - {click: "%", long_click: mod}
+      - {click: "/", long_click: '\'}
+      - {width: 2}
+#第三行
+      - {width: 2}
+      - {click: "{", long_click: $}
+      - {click: "}", long_click: x}
+      - {click: "7", __include: kp1}
+      - {click: "8", __include: kp2}
+      - {click: "9", __include: kp3}
+      - {click: "*", long_click: trunc}
+      - {width: 2}
+#第四行
+      - {width: 2}
+      - {click: "(", long_click: rad}
+      - {click: ")", long_click: deg}
+      - {click: "4", __include: kp4}
+      - {click: "5", __include: kp5}
+      - {click: "6", __include: kp6}
+      - {click: "+", long_click: ceil}
+      - {width: 2}
+#第五行
+      - {width: 2}
+      - {click: "=", long_click: '|'}
+      - {click: "pi", long_click: "e", label: "π"}
+      - {click: "1", __include: kp7}
+      - {click: "2", __include: kp8}
+      - {click: "3", __include: kp9}
+      - {click: "-", long_click: floor}
+      - {width: 2}
+#第六行
+      - {width: 2}
+      - {click: "Keyboard_default", long_click: deriv, __include: 数字}
+      - {click: ",", long_click: integ}
+      - {click: Space2, label: "输出", long_click: random, __include: 数字}
+      - {click: "0", __include: kp0}
+      - {click: ".", long_click: range}
+      - {click: Return, __include: 回车}
+      - {width: 2}
+
+# 工具栏编辑
+  edit:
+    __include: preset_keyboards/default
+    ascii_mode: 0
+    width: 20
+    key_symbol_offset_x: 0
+    keys:
+# 第一行
+      - {click: Clipboard_window1, __include: 数字}
+      - {click: liquid_keyboard_cn}
+      - {click: Tab1}
+      - {click: liquid_keyboard_emoji}
+      - {click: Keyboard_number, __include: 确认}
+# 第二行
+      - {click: select_all1, __include: 数字}
+      - {click: undo}
+      - {click: Up, __include: 数字}
+      - {click: redo}
+      - {click: Keyboard_default, __include: 确认}
+# 第三行
+      - {click: cut1, __include: 数字}
+      - {click: Left, __include: 数字}
+      - {click: Shift_L2}
+      - {click: Right, __include: 数字}
+      - {click: Space2, __include: 确认}
+# 第四行
+      - {click: copy1, __include: 数字}
+      - {click: Home}
+      - {click: Down, __include: 数字}
+      - {click: End}
+      - {click: BackSpace, __include: 确认}
+# 第五行
+      - {click: paste1, __include: 数字}
+      - {click: 计算}
+      - {click: Keyboard_editor1}
+      - {click: Keyboard_mini}
+      - {click: Return, __include: 回车}
+
+# 编辑布局
+  editor:
+    __include: preset_keyboards/default
+    ascii_mode: 1
+    width: 10
+    key_symbol_offset_x: 0
+    keys:
+# 第一行
+      - {click: 1, long_click: '!', __include: 1}
+      - {click: 2, long_click: '@', __include: 2}
+      - {click: 3, long_click: '#', __include: 3}
+      - {click: 4, long_click: '$', __include: 4}
+      - {click: 5, long_click: '%', __include: 5}
+      - {click: 6, long_click: '^', __include: 6}
+      - {click: 7, long_click: '&', __include: 7}
+      - {click: 8, long_click: '*', __include: 8}
+      - {click: 9, long_click: '(', __include: 9}
+      - {click: 0, long_click: ')', __include: 0}
+# 第二行
+      - {click: 键盘背景, long_click: 圆角, key_text_size: 14}
+      - {click: 键高, long_click: 行距, key_text_size: 14}
+      - {click: 键宽, long_click: 列距, key_text_size: 14}
+      - {click: 键值, long_click: 长按, swipe_down: 双击, hint: 双击, key_text_size: 14}
+      - {click: 显示, long_click: 上符显示, swipe_down: 下符显示, hint: 下显, key_text_size: 14}
+      - {click: 按键背景, long_click: 背景高亮, swipe_down: ', popup: []{Left}', hint: 气泡, key_text_size: 14}
+      - {click: 字色, long_click: 符色, key_text_size: 14}
+      - {click: 字高亮, long_click: 符高, key_text_size: 14}
+      - {click: 字号, long_click: 符号, key_text_size: 14}
+      - {click: 字x, long_click: 字y, key_text_size: 14}
+# 第三行
+      - {click: 上符x, long_click: 上符y, key_text_size: 14}
+      - {click: 下符x, long_click: 下符y, key_text_size: 14}
+      - {click: 按下x, long_click: 按下y, key_text_size: 14}
+      - {click: 上划, long_click: 上, key_text_size: 14}
+      - {click: 下划, long_click: 下, key_text_size: 14}
+      - {click: 左划, long_click: 左, key_text_size: 14}
+      - {click: 右划, long_click: 右, key_text_size: 14}
+      - {click: Home, long_click: 有候选, key_text_size: 14}
+      - {click: Up, __include: 方向}
+      - {click: End, long_click: 仅编码, key_text_size: 14}
+# 第四行
+      - {click: undo, label: ↶, key_text_size: 14}
+      - {click: redo, label: ↷, key_text_size: 14}
+      - {click: RepeatCommit, key_text_size: 14}
+      - {click: select_all, key_text_size: 14}
+      - {click: cut, key_text_size: 14}
+      - {click: copy, key_text_size: 14}
+      - {click: paste_clip, key_text_size: 14}
+      - {click: Left, __include: 方向}
+      - {click: Down, __include: 方向}
+      - {click: Right, __include: 方向}
+# 第五行
+      - {width: 15, click: Keyboard_default, __include: 数字}
+      - {width: 15, click: Shift_L2, __include: 功能}
+#      - {width: 40, click: Space, swipe_left: Left, swipe_right: Right, __include: 空格}
+      - {width: 40, click: Space, __include: 空格}
+      - {width: 15, click: BackSpace, swipe_up: Escape, swipe_left: Delete, __include: 退格}
+      - {width: 15, click: Return, __include: 回车}
+
+# mini布局（外接键盘）
+  mini:
+    __include: preset_keyboards/default
+    keyboard_height: 57
+    keys:
+# 第一行
+      - {width: 100, click: Keyboard_default, __include: 功能}
+
+
+# ━━━━━ 助记键盘 ━━━━━
+#方案指定键盘
+  sbyp: #声笔易拼
+    __include: preset_keyboards/default
+    __patch:
+        "keys/@38//long_click": 助记_简码
+  sbpy: #声笔拼音
+    __include: preset_keyboards/default
+    __patch:
+        "keys/@38//long_click": 助记_简码
+  sbjm: #声笔简码
+    __include: preset_keyboards/default
+    __patch:
+        "keys/@38//long_click": 助记_简码
+  sbjp: #声笔简拼
+    __include: preset_keyboards/default
+    __patch:
+        "keys/@38//long_click": 助记_简码
+
+  sbzr: #声笔自然
+    __include: preset_keyboards/default
+    __patch:
+        "keys/@38//long_click": 助记_自然
+  sbzz: #声笔自整
+    __include: preset_keyboards/default
+    __patch:
+        "keys/@38//long_click": 助记_自然
+
+  sbxh: #声笔小鹤
+    __include: preset_keyboards/default
+    __patch:
+        "keys/@38//long_click": 助记_小鹤
+  sbhz: #声笔鹤整
+    __include: preset_keyboards/default
+    __patch:
+        "keys/@38//long_click": 助记_小鹤
+
+  sbft: #声笔飞天
+    __include: preset_keyboards/default
+    __patch:
+        "keys/@38//long_click": 助记_飞码
+  sbmf: #声笔魔飞
+    __include: preset_keyboards/default
+    __patch:
+        "keys/@38//long_click": 助记_飞码
+  sbfd: #声笔飞单
+    __include: preset_keyboards/default
+    __patch:
+        "keys/@38//long_click": 助记_飞码
+  sbfm: #声笔飞码
+    __include: preset_keyboards/default
+    __patch:
+        "keys/@38//long_click": 助记_飞码
+  sbfy: #声笔飞延
+    __include: preset_keyboards/default
+    __patch:
+        "keys/@38//long_click": 助记_飞码
+  sbfx: #声笔飞讯
+    __include: preset_keyboards/default
+    __patch:
+        "keys/@38//long_click": 助记_飞码
+  sbfj: #声笔飞简
+    __include: preset_keyboards/default
+    __patch:
+        "keys/@38//long_click": 助记_飞码
+
+  sbxm: #声笔象码
+    __include: preset_keyboards/default
+    __patch:
+        "keys/@38//long_click": 助记_象码
+
+#助记键盘开始
+  sbxlzj:
+    name: "声笔系列助记"
+    __include: preset_keyboards/default
+    __patch:
+        "keys/@12/hint": "一"
+        "keys/@16/hint": "丿"
+        "keys/@17/hint": "丨"
+        "keys/@18/hint": "丶"
+        "keys/@21/hint": "乛"
+        "keys/@36/hint": "零"
+        "keys/@38//long_click": Keyboard_default1
+
+  sbzrzj:
+    name: "声笔自然助记"
+    __include: preset_keyboards/default
+    __patch:
+        "keys/@10/hint": iu
+        "keys/@11/hint": "ia ua"
+        "keys/@12/hint": "e 一"
+        "keys/@13/hint": "uan er"
+        "keys/@14/hint": "ue üe"
+        "keys/@15/hint": "uai ing"
+        "keys/@16/hint": "u 丿"
+        "keys/@17/hint": "i 丨"
+        "keys/@18/hint": "uo o 丶"
+        "keys/@19/hint": un
+        "keys/@21/hint": "a 乛"
+        "keys/@22/hint": "(i)ong"
+        "keys/@23/hint": "u|iang"
+        "keys/@24/hint": en
+        "keys/@25/hint": eng
+        "keys/@26/hint": ang
+        "keys/@27/hint": an
+        "keys/@28/hint": ao
+        "keys/@29/hint": ai
+        "keys/@33/hint": ei
+        "keys/@34/hint": ie
+        "keys/@35/hint": iao
+        "keys/@36/hint": "ui ü 零"
+        "keys/@37/hint": ou
+        "keys/@38/hint": in
+        "keys/@39/hint": ian
+        "keys/@38//long_click": Keyboard_default1
+
+  sbxhzj:
+    name: "声笔小鹤助记"
+    __include: preset_keyboards/default
+    __patch:
+        "keys/@10/hint": iu
+        "keys/@11/hint": ei
+        "keys/@12/hint": "e 一"
+        "keys/@13/hint": "uan er"
+        "keys/@14/hint": "ue üe"
+        "keys/@15/hint": "un"
+        "keys/@16/hint": "u 丿"
+        "keys/@17/hint": "i 丨"
+        "keys/@18/hint": "uo o 丶"
+        "keys/@19/hint": ie
+        "keys/@21/hint": "a 乛"
+        "keys/@22/hint": "(i)ong"
+        "keys/@23/hint": ai
+        "keys/@24/hint": en
+        "keys/@25/hint": eng
+        "keys/@26/hint": ang
+        "keys/@27/hint": an
+        "keys/@28/hint": "uai ing"
+        "keys/@29/hint": "u|iang"
+        "keys/@33/hint": ou
+        "keys/@34/hint": "ua ia"
+        "keys/@35/hint": ao
+        "keys/@36/hint": "ui ü 零"
+        "keys/@37/hint": in
+        "keys/@38/hint": iao
+        "keys/@39/hint": ian
+        "keys/@38//long_click": Keyboard_default1
+
+  sbfmzj:
+    ascii_mode: 0
+    width: 10
+    height: *主键高
+    horizontal_gap: 2          #符号键盘列行距
+    vertical_gap: 2            #符号键盘行距
+    key_symbol_offset_x: 0
+    key_symbol_offset_y: 0
+    key_text_offset_y: 0
+    key_hint_offset_y: -1
+    key_press_offset_y: 2
+    label_transform: uppercase # 中文时字母大写显示：uppercase 小写：none
+#发现，在助记键盘中lock: true，一旦使用助记键盘，返回并收取键盘后，再次进入直接打开的是助记键盘。
+#同时，助记键盘写为lock: false，有可能键盘和同文APP设置同时打不开（亲测），如您没该问题也可能引起其他bug，故建议助记键盘不写lock。
+#popup: 的写法可不需要 长按【long_click】配合且长按无效；未设置长按且需要显示，添加对应 label_symbol 即可。
+#使用 Space: {slide_cursor: true, send: space}设置后，可快速连续左右“滑动”编码或上屏后的字词，swipe_left和swipe_right失效；原left和right为单次左右“划动”编码（横向显示时，为候选字词）或上屏后的字词。
+    keys:
+# 第一行
+      - {click: 1, long_click: '!', key_back_color: 思无邪/飞码/助记/按键.png, __include: 助记-数字}
+      - {click: 2, long_click: '@', key_back_color: 思无邪/飞码/助记/按键.png, __include: 助记-数字}
+      - {click: 3, long_click: '#', key_back_color: 思无邪/飞码/助记/按键.png, __include: 助记-数字}
+      - {click: 4, long_click: '$', key_back_color: 思无邪/飞码/助记/按键.png, __include: 助记-数字}
+      - {click: 5, long_click: '%', key_back_color: 思无邪/飞码/助记/按键.png, __include: 助记-数字}
+      - {click: 6, long_click: '^', key_back_color: 思无邪/飞码/助记/按键.png, __include: 助记-数字}
+      - {click: 7, long_click: '&', key_back_color: 思无邪/飞码/助记/按键.png, __include: 助记-数字}
+      - {click: 8, long_click: '*', key_back_color: 思无邪/飞码/助记/按键.png, __include: 助记-数字}
+      - {click: 9, long_click: '(', key_back_color: 思无邪/飞码/助记/按键.png, __include: 助记-数字}
+      - {click: 0, long_click: ')', key_back_color: 思无邪/飞码/助记/按键.png, __include: 助记-数字}
+# 第二行
+      - {click: q, long_click: '`', swipe_up: 飞码_切片-Q, key_back_color: 思无邪/飞码/助记/Q.png, __include: 助记}
+      - {click: w, long_click: '~', swipe_up: 飞码_切片-W, key_back_color: 思无邪/飞码/助记/W.png, __include: 助记}
+      - {click: e, long_click: '+', swipe_up: 飞码_切片-E, key_back_color: 思无邪/飞码/助记/E.png, __include: 助记}
+      - {click: r, long_click: '-', swipe_up: 飞码_切片-R, key_back_color: 思无邪/飞码/助记/R.png, __include: 助记}
+      - {click: t, long_click: '=', swipe_up: 飞码_切片-T, key_back_color: 思无邪/飞码/助记/T.png, __include: 助记}
+      - {click: y, long_click: '_', swipe_up: 飞码_切片-Y, key_back_color: 思无邪/飞码/助记/Y.png, __include: 助记}
+      - {click: u, long_click: '{', swipe_up: 飞码_切片-U, key_back_color: 思无邪/飞码/助记/U.png, __include: 助记}
+      - {click: i, long_click: '}', swipe_up: 飞码_切片-I, key_back_color: 思无邪/飞码/助记/I.png, __include: 助记}
+      - {click: o, long_click: '[', swipe_up: 飞码_切片-O, swipe_down: '{Symbol_switch}{Hint_switch}', key_back_color: 思无邪/飞码/助记/O.png, __include: 助记}
+      - {click: p, long_click: ']', swipe_up: 飞码_切片-P, key_back_color: 思无邪/飞码/助记/P.png, __include: 助记}
+# 第三行
+      - {width: 2.8}
+      - {width: 9.5, click: a, long_click: '\', swipe_up: 飞码_切片-A, key_back_color: 思无邪/飞码/助记/A.png, __include: 助记}
+      - {width: 9.5, click: s, long_click: '|', swipe_up: 飞码_切片-S, key_back_color: 思无邪/飞码/助记/S.png, __include: 助记}
+      - {width: 9.5, click: d, long_click: '×', swipe_up: 飞码_切片-D, key_back_color: 思无邪/飞码/助记/D.png, __include: 助记}
+      - {width: 9.5, click: f, long_click: '÷', swipe_up: 飞码_切片-F, key_back_color: 思无邪/飞码/助记/F.png, __include: 助记}
+      - {width: 9.5, click: g, long_click: '←', popup: ["←", "Home1"], swipe_up: 飞码_切片-G, key_back_color: 思无邪/飞码/助记/G.png, __include: 助记}
+      - {width: 9.5, click: h, long_click: '→', popup: ["→", "End1"], swipe_up: 飞码_切片-H, key_back_color: 思无邪/飞码/助记/H.png, __include: 助记}
+      - {width: 9.5, click: j, long_click: undo, label_symbol: ↶, swipe_up: 飞码_切片-J, key_back_color: 思无邪/飞码/助记/J.png, __include: 助记}
+      - {width: 9.5, click: k, long_click: redo, label_symbol: ↷, swipe_up: 飞码_切片-K, key_back_color: 思无邪/飞码/助记/K.png, __include: 助记}
+      - {width: 9.5, click: l, long_click: '{Control+l}', label_symbol: ⇐, swipe_up: 飞码_切片-L, key_back_color: 思无邪/飞码/助记/L.png, __include: 助记}
+      - {width: 9.5, click: ';', label: ' ；', long_click: ':', key_text_size: 20, key_back_color: 思无邪/飞码/助记/按键.png, __include: 助记-数字}
+      - {width: 2.2}
+# 第四行
+      - {width: 15, click: Shift_L, long_click: Shift_L, double_click: Shift_L3, label_symbol: ' ', composing: Tab, swipe_up: '{Shift+Tab}', swipe_down: Page_Down, key_back_color: 思无邪/飞码/助记/功能.png, __include: 助记-功能}
+      - {click: z, long_click: select_all, swipe_up: 飞码_切片-Z, key_back_color: 思无邪/飞码/助记/Z.png, __include: 助记}
+      - {click: x, long_click: cut, swipe_up: 飞码_切片-X, key_back_color: 思无邪/飞码/助记/X.png, __include: 助记}
+      - {click: c, long_click: copy, swipe_up: 飞码_切片-C, key_back_color: 思无邪/飞码/助记/C.png, __include: 助记}
+      - {click: v, long_click: paste_clip, swipe_up: 飞码_切片-V, key_back_color: 思无邪/飞码/助记/V.png, __include: 助记}
+      - {click: b, long_click: Clipboard_window, swipe_up: 飞码_切片-B, key_back_color: 思无邪/飞码/助记/B.png, __include: 助记}
+      - {click: n, long_click: Keyboard_default1, swipe_up: 飞码_切片-N, key_back_color: 思无邪/飞码/助记/N.png, __include: 助记}
+      - {click: m, long_click: Hide, swipe_up: 飞码_切片-M, key_back_color: 思无邪/飞码/助记/M.png, __include: 助记}
+      - {width: 15, click: BackSpace, swipe_up: '{Shift+Return}', swipe_left: Escape, swipe_down: DeleteCandidate, key_back_color: 思无邪/飞码/助记/功能.png, __include: 助记-功能}
+# 第五行
+      - {width: 15, click: Keyboard_number, composing: Escape, long_click: 计算, popup: ["计算1", "编码注释", "刷新1"], swipe_up: "{Schema_switch}", key_back_color: 思无邪/飞码/助记/功能.png, __include: 助记-功能}
+      - {width: 11, click: '/', long_click: '?', swipe_up: '{Symbol_switch}{Hint_switch}', swipe_down: '{Symbol_switch}{Hint_switch}', key_text_size: 20, key_back_color: 思无邪/飞码/助记/功能.png, __include: 助记-功能}
+      - {width: 11, click: ',', label: '️ ，️', long_click: '<', swipe_up: IME_switch, swipe_down: IME_switch, key_text_size: 20, key_back_color: 思无邪/飞码/助记/功能.png, __include: 助记-功能}
+#      - {width: 26, click: Space, long_click: Mode_switch, label_symbol: " ", swipe_up: '{Shift+space}', swipe_down: '{space}{Mode_switch}', swipe_left: Left, swipe_right: Right, key_back_color: 思无邪/飞码/助记/空格.png, __include: 助记-数字}
+      - {width: 26, click: Space, long_click: Mode_switch, label_symbol: " ", swipe_up: '{Shift+space}', swipe_down: '{space}{Mode_switch}', key_back_color: 思无邪/飞码/助记/空格.png, __include: 助记-数字}
+      - {width: 11, click: '.', label: ' 。', long_click: '>', swipe_up: Menu, swipe_down: Menu, key_text_size: 20, key_back_color: 思无邪/飞码/助记/功能.png, __include: 助记-功能}
+      - {width: 11, click: "'", long_click: '"', swipe_up: Theme_settings, swipe_down: Theme_settings, key_text_size: 20, key_back_color: 思无邪/飞码/助记/功能.png, __include: 助记-功能}
+      - {width: 15, click: Return, label: enter_labels, long_click: Color_settings, label_symbol: ' ', swipe_up: '{Control+Return}', key_back_color: 思无邪/飞码/助记/回车.png, __include: 助记-功能}
+
+
+  sbxmzj:
+    ascii_mode: 0
+    width: 10
+    height: *主键高
+    horizontal_gap: 2          #符号键盘列行距
+    vertical_gap: 2            #符号键盘行距
+    key_symbol_offset_x: 0
+    key_symbol_offset_y: 0
+    key_text_offset_y: 0
+    key_hint_offset_y: -1
+    key_press_offset_y: 2
+    label_transform: uppercase # 中文时字母大写显示：uppercase 小写：none
+#发现，在助记键盘中lock: true，一旦使用助记键盘，返回并收取键盘后，再次进入直接打开的是助记键盘。
+#同时，助记键盘写为lock: false，有可能键盘和同文APP设置同时打不开（亲测），如您没该问题也可能引起其他bug，故建议助记键盘不写lock。
+#popup: 的写法可不需要 长按【long_click】配合且长按无效；未设置长按且需要显示，添加对应 label_symbol 即可。
+#使用 Space: {slide_cursor: true, send: space}设置后，可快速连续左右“滑动”编码或上屏后的字词，swipe_left和swipe_right失效；原left和right为单次左右“划动”编码（横向显示时，为候选字词）或上屏后的字词。
+    keys:
+# 第一行
+      - {click: 1, long_click: '!', key_back_color: 思无邪/象码/助记/按键.png, __include: 助记-数字}
+      - {click: 2, long_click: '@', key_back_color: 思无邪/象码/助记/按键.png, __include: 助记-数字}
+      - {click: 3, long_click: '#', key_back_color: 思无邪/象码/助记/按键.png, __include: 助记-数字}
+      - {click: 4, long_click: '$', key_back_color: 思无邪/象码/助记/按键.png, __include: 助记-数字}
+      - {click: 5, long_click: '%', key_back_color: 思无邪/象码/助记/按键.png, __include: 助记-数字}
+      - {click: 6, long_click: '^', key_back_color: 思无邪/象码/助记/按键.png, __include: 助记-数字}
+      - {click: 7, long_click: '&', key_back_color: 思无邪/象码/助记/按键.png, __include: 助记-数字}
+      - {click: 8, long_click: '*', key_back_color: 思无邪/象码/助记/按键.png, __include: 助记-数字}
+      - {click: 9, long_click: '(', key_back_color: 思无邪/象码/助记/按键.png, __include: 助记-数字}
+      - {click: 0, long_click: ')', key_back_color: 思无邪/象码/助记/按键.png, __include: 助记-数字}
+# 第二行
+      - {click: q, long_click: '`', swipe_up: 象码_切片-Q, key_back_color: 思无邪/象码/助记/Q.png, __include: 助记}
+      - {click: w, long_click: '~', swipe_up: 象码_切片-W, key_back_color: 思无邪/象码/助记/W.png, __include: 助记}
+      - {click: e, long_click: '+', swipe_up: 象码_切片-E, key_back_color: 思无邪/象码/助记/E.png, __include: 助记}
+      - {click: r, long_click: '-', swipe_up: 象码_切片-R, key_back_color: 思无邪/象码/助记/R.png, __include: 助记}
+      - {click: t, long_click: '=', swipe_up: 象码_切片-T, key_back_color: 思无邪/象码/助记/T.png, __include: 助记}
+      - {click: y, long_click: '_', swipe_up: 象码_切片-Y, key_back_color: 思无邪/象码/助记/Y.png, __include: 助记}
+      - {click: u, long_click: '{', swipe_up: 象码_切片-U, key_back_color: 思无邪/象码/助记/U.png, __include: 助记}
+      - {click: i, long_click: '}', swipe_up: 象码_切片-I, key_back_color: 思无邪/象码/助记/I.png, __include: 助记}
+      - {click: o, long_click: '[', swipe_up: 象码_切片-O, swipe_down: '{Symbol_switch}{Hint_switch}', key_back_color: 思无邪/象码/助记/O.png, __include: 助记}
+      - {click: p, long_click: ']', swipe_up: 象码_切片-P, key_back_color: 思无邪/象码/助记/P.png, __include: 助记}
+# 第三行
+      - {width: 2.8}
+      - {width: 9.5, click: a, long_click: '\', swipe_up: 象码_切片-A, key_back_color: 思无邪/象码/助记/A.png, __include: 助记}
+      - {width: 9.5, click: s, long_click: '|', swipe_up: 象码_切片-S, key_back_color: 思无邪/象码/助记/S.png, __include: 助记}
+      - {width: 9.5, click: d, long_click: '×', swipe_up: 象码_切片-D, key_back_color: 思无邪/象码/助记/D.png, __include: 助记}
+      - {width: 9.5, click: f, long_click: '÷', swipe_up: 象码_切片-F, key_back_color: 思无邪/象码/助记/F.png, __include: 助记}
+      - {width: 9.5, click: g, long_click: '←', popup: ["←", "Home1"], swipe_up: 象码_切片-G, key_back_color: 思无邪/象码/助记/G.png, __include: 助记}
+      - {width: 9.5, click: h, long_click: '→', popup: ["→", "End1"], swipe_up: 象码_切片-H, key_back_color: 思无邪/象码/助记/H.png, __include: 助记}
+      - {width: 9.5, click: j, long_click: undo, label_symbol: ↶, swipe_up: 象码_切片-J, key_back_color: 思无邪/象码/助记/J.png, __include: 助记}
+      - {width: 9.5, click: k, long_click: redo, label_symbol: ↷, swipe_up: 象码_切片-K, key_back_color: 思无邪/象码/助记/K.png, __include: 助记}
+      - {width: 9.5, click: l, long_click: '{Control+l}', label_symbol: ⇐, swipe_up: 象码_切片-L, key_back_color: 思无邪/象码/助记/L.png, __include: 助记}
+      - {width: 9.5, click: ';', label: ' ；', long_click: ':', key_text_size: 20, key_back_color: 思无邪/象码/助记/按键.png, __include: 助记-数字}
+      - {width: 2.2}
+# 第四行
+      - {width: 15, click: Shift_L, long_click: Shift_L, double_click: Shift_L3, label_symbol: ' ', composing: Tab, swipe_up: '{Shift+Tab}', swipe_down: Page_Down, key_back_color: 思无邪/象码/助记/功能.png, __include: 助记-功能}
+      - {click: z, long_click: select_all, swipe_up: 象码_切片-Z, key_back_color: 思无邪/象码/助记/Z.png, __include: 助记}
+      - {click: x, long_click: cut, swipe_up: 象码_切片-X, key_back_color: 思无邪/象码/助记/X.png, __include: 助记}
+      - {click: c, long_click: copy, swipe_up: 象码_切片-C, key_back_color: 思无邪/象码/助记/C.png, __include: 助记}
+      - {click: v, long_click: paste_clip, swipe_up: 象码_切片-V, key_back_color: 思无邪/象码/助记/V.png, __include: 助记}
+      - {click: b, long_click: Clipboard_window, swipe_up: 象码_切片-B, key_back_color: 思无邪/象码/助记/B.png, __include: 助记}
+      - {click: n, long_click: Keyboard_default1, swipe_up: 象码_切片-N, key_back_color: 思无邪/象码/助记/N.png, __include: 助记}
+      - {click: m, long_click: Hide, swipe_up: 象码_切片-M, key_back_color: 思无邪/象码/助记/M.png, __include: 助记}
+      - {width: 15, click: BackSpace, swipe_up: '{Shift+Return}', swipe_left: Escape, swipe_down: DeleteCandidate, key_back_color: 思无邪/象码/助记/功能.png, __include: 助记-功能}
+# 第五行
+      - {width: 15, click: Keyboard_number, composing: Escape, long_click: 计算, popup: ["计算1", "编码注释", "刷新1"], swipe_up: "{Schema_switch}", key_back_color: 思无邪/象码/助记/功能.png, __include: 助记-功能}
+      - {width: 11, click: '/', long_click: '?', swipe_up: '{Symbol_switch}{Hint_switch}', swipe_down: '{Symbol_switch}{Hint_switch}', key_text_size: 20, key_back_color: 思无邪/象码/助记/功能.png, __include: 助记-功能}
+      - {width: 11, click: ',', label: '️ ，️', long_click: '<', swipe_up: IME_switch, swipe_down: IME_switch, key_text_size: 20, key_back_color: 思无邪/象码/助记/功能.png, __include: 助记-功能}
+#      - {width: 26, click: Space, long_click: Mode_switch, label_symbol: " ", swipe_up: '{Shift+space}', swipe_down: '{space}{Mode_switch}', swipe_left: Left, swipe_right: Right, key_back_color: 思无邪/象码/助记/空格.png, __include: 助记-数字}
+      - {width: 26, click: Space, long_click: Mode_switch, label_symbol: " ", swipe_up: '{Shift+space}', swipe_down: '{space}{Mode_switch}', key_back_color: 思无邪/象码/助记/空格.png, __include: 助记-数字}
+      - {width: 11, click: '.', label: ' 。', long_click: '>', swipe_up: Menu, swipe_down: Menu, key_text_size: 20, key_back_color: 思无邪/象码/助记/功能.png, __include: 助记-功能}
+      - {width: 11, click: "'", long_click: '"', swipe_up: Theme_settings, swipe_down: Theme_settings, key_text_size: 20, key_back_color: 思无邪/象码/助记/功能.png, __include: 助记-功能}
+      - {width: 15, click: Return, label: enter_labels, long_click: Color_settings, label_symbol: ' ', swipe_up: '{Control+Return}', key_back_color: 思无邪/象码/助记/回车.png, __include: 助记-功能}
+
+
+#助记键盘切片-飞码
+  ZJJP-FM-A:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/A.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-B:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/B.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-C:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/C.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-D:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/D.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-E:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/E.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-F:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/F.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-G:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/G.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-H:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/H.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-I:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/I.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-J:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/J.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-K:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/K.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-L:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/L.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-M:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/M.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-N:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/N.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-O:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/O.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-P:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/P.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-Q:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/Q.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-R:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/R.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-S:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/S.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-T:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/T.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-U:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/U.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-V:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/V.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-W:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/W.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-X:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/X.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-Y:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/Y.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-FM-Z:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_飞码", key_text_color: 0x00, key_back_color: 思无邪/飞码/切片/Z.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+
+#助记键盘切片-象码
+  ZJJP-XM-A:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/A.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-B:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/B.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-C:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/C.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-D:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/D.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-E:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/E.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-F:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/F.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-G:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/G.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-H:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/H.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-I:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/I.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-J:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/J.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-K:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/K.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-L:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/L.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-M:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/M.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-N:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/N.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-O:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/O.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-P:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/P.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-Q:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/Q.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-R:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/R.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-S:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/S.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-T:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/T.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-U:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/U.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-V:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/V.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-W:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/W.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-X:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/X.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-Y:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/Y.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+  ZJJP-XM-Z:
+    height: *切片高
+    keys:
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {width: 50, click: "助记_象码", key_text_color: 0x00, key_back_color: 思无邪/象码/切片/Z.png}
+      - {width: 25, click: "Keyboard_default1", __include: 助记-切片}
+      - {height: *切片底, width: 100}
+
+#助记键盘结束
+# ━━━━━ 助记键盘 ━━━━━
+
+
+# 流式布局  #液态键盘
+liquid_keyboard:
+  # 目前只能直接写参数，不支持变量或者fallback机制。
+  # 缺少参数时，自动从style中加载参数。除非需要指定liquid_keyboard使用与主键盘不同的背景色、背景图，否则不应设置被注释掉的参数。
+  author: 'tumuyan'
+  row: 6              #每屏最多显示多少行按键
+  row_land: 5         #横屏每屏最多显示多少行按键
+  key_height: 40      #按键高度
+  key_height_land: 50 #横屏模式按键高度
+  single_width: 65    #single类型的按键宽度
+  vertical_gap: 3     #纵向按键间隙
+  margin_x: 2       #左右按键间隙
+  fixed_key_bar:     # 固定按键条
+    position: right   # 摆放位置（在滚动区域的……） top|bottom|left|right
+    keys:  # 按键（显示名称为对应的label，不能放太多）
+      - liquid_keyboard_exit
+      - Space2
+      - BackSpace
+      - Return
+      - Clipboard_window1
+      - liquid_keyboard_switch
+  keyboards: [emoji, history, clipboard, math, ascii, cn, collection, draft, list, ids, symbol, tabs, pinyin, script_symbols, jp, grease, rusa, korea, lation, yinbiao, unit, yanwenzi, combing, emoji, candidate]  #tab列表
+  tabs:
+    name: 更多
+    type: TABS
+  candidate:
+    name: 候选
+    type: CANDIDATE
+  history:
+    name: 常用
+    type: HISTORY
+  emoji:
+    type: SINGLE
+    name: emoji
+    keys: "😀😃😄😁😆😅🤣😂🙂🙃🫠😉😊😇🥰😍🤩😘😗☺😚😙🥲😋😛😜🤪😝🤑🤗🤭🫢🫣🤫🤔🫡🤐🤨😐😑😶🫥😏😒🙄😬🤥😌😔😪🤤😴😷🤒🤕🤢🤮🤧🥵🥶🥴😵🤯🤠🥳🥸😎🤓🧐😕🫤😟🙁☹😮😯😲😳🥺🥹😦😧😨😰😥😢😭😱😖😣😞😓😩😫🥱😤😡😠🤬😈👿💀☠💩🤡👹👺👻👽👾🤖😺😸😹😻😼😽🙀😿😾🙈🙉🙊💌💘💝💖💗💓💞💕💟❣💔❤🧡💛💚💙💜🤎🖤🤍💋💯💢💥💫💦💨🕳💬🗨🗯💭💤👋🤚🖐✋🖖🫱🫲🫳🫴👌🤌🤏✌🤞🫰🤟🤘🤙👈👉👆🖕👇☝🫵👍👎✊👊🤛🤜👏🙌🫶👐🤲🤝🙏✍💅🤳💪🦾🦿🦵🦶👂🦻👃🧠🫀🫁🦷🦴👀👁👅👄🫦👶🧒👦👧🧑👱👨🧔👩🧓👴👵🙍🙎🙅🙆💁🙋🧏🙇🤦🤷👮🕵💂🥷👷🫅🤴👸👳👲🧕🤵👰🤰🫃🫄🤱👼🎅🤶🦸🦹🧙🧚🧛🧜🧝🧞🧟🧌💆💇🚶🧍🧎🏃💃🕺🕴👯🧖🧗🤺🏇⛷🏂🏌🏄🚣🏊⛹🏋🚴🚵🤸🤼🤽🤾🤹🧘🛀🛌👭👫👬💏💑👪🗣👤👥🫂👣🏻🏼🏽🏾🏿🦰🦱🦳🦲🐵🐒🦍🦧🐶🐕🦮🐩🐺🦊🦝🐱🐈🦁🐯🐅🐆🐴🐎🦄🦓🦌🦬🐮🐂🐃🐄🐷🐖🐗🐽🐏🐑🐐🐪🐫🦙🦒🐘🦣🦏🦛🐭🐁🐀🐹🐰🐇🐿🦫🦔🦇🐻🐨🐼🦥🦦🦨🦘🦡🐾🦃🐔🐓🐣🐤🐥🐦🐧🕊🦅🦆🦢🦉🦤🪶🦩🦚🦜🐸🐊🐢🦎🐍🐲🐉🦕🦖🐳🐋🐬🦭🐟🐠🐡🦈🐙🐚🪸🐌🦋🐛🐜🐝🪲🐞🦗🪳🕷🕸🦂🦟🪰🪱🦠💐🌸💮🪷🏵🌹🥀🌺🌻🌼🌷🌱🪴🌲🌳🌴🌵🌾🌿☘🍀🍁🍂🍃🪹🪺🍄🍇🍈🍉🍊🍋🍌🍍🥭🍎🍏🍐🍑🍒🍓🫐🥝🍅🫒🥥🥑🍆🥔🥕🌽🌶🫑🥒🥬🥦🧄🧅🥜🫘🌰🍞🥐🥖🫓🥨🥯🥞🧇🧀🍖🍗🥩🥓🍔🍟🍕🌭🥪🌮🌯🫔🥙🧆🥚🍳🥘🍲🫕🥣🥗🍿🧈🧂🥫🍱🍘🍙🍚🍛🍜🍝🍠🍢🍣🍤🍥🥮🍡🥟🥠🥡🦀🦞🦐🦑🦪🍦🍧🍨🍩🍪🎂🍰🧁🥧🍫🍬🍭🍮🍯🍼🥛☕🫖🍵🍶🍾🍷🍸🍹🍺🍻🥂🥃🫗🥤🧋🧃🧉🧊🥢🍽🍴🥄🔪🫙🏺🌍🌎🌏🌐🗺🗾🧭🏔⛰🌋🗻🏕🏖🏜🏝🏞🏟🏛🏗🧱🪨🪵🛖🏘🏚🏠🏡🏢🏣🏤🏥🏦🏨🏩🏪🏫🏬🏭🏯🏰💒🗼🗽⛪🕌🛕🕍⛩🕋⛲⛺🌁🌃🏙🌄🌅🌆🌇🌉♨🎠🛝🎡🎢💈🎪🚂🚃🚄🚅🚆🚇🚈🚉🚊🚝🚞🚋🚌🚍🚎🚐🚑🚒🚓🚔🚕🚖🚗🚘🚙🛻🚚🚛🚜🏎🏍🛵🦽🦼🛺🚲🛴🛹🛼🚏🛣🛤🛢⛽🛞🚨🚥🚦🛑🚧⚓🛟⛵🛶🚤🛳⛴🛥🚢✈🛩🛫🛬🪂💺🚁🚟🚠🚡🛰🚀🛸🛎🧳⌛⏳⌚⏰⏱⏲🕰🕛🕧🕐🕜🕑🕝🕒🕞🕓🕟🕔🕠🕕🕡🕖🕢🕗🕣🕘🕤🕙🕥🕚🕦🌑🌒🌓🌔🌕🌖🌗🌘🌙🌚🌛🌜🌡☀🌝🌞🪐⭐🌟🌠🌌☁⛅⛈🌤🌥🌦🌧🌨🌩🌪🌫🌬🌀🌈🌂☂☔⛱⚡❄☃⛄☄🔥💧🌊🎃🎄🎆🎇🧨✨🎈🎉🎊🎋🎍🎎🎏🎐🎑🧧🎀🎁🎗🎟🎫🎖🏆🏅🥇🥈🥉⚽⚾🥎🏀🏐🏈🏉🎾🥏🎳🏏🏑🏒🥍🏓🏸🥊🥋🥅⛳⛸🎣🤿🎽🎿🛷🥌🎯🪀🪁🎱🔮🪄🎮🕹🎰🎲🧩🧸🪅🪩🪆♠♥♦♣♟🃏🀄🎴🔫🎭🖼🎨🧵🪡🧶🪢👓🕶🥽🥼🦺👔👕👖🧣🧤🧥🧦👗👘🥻🩱🩲🩳👙👚👛👜👝🛍🎒🩴👞👟🥾🥿👠👡🩰👢👑👒🎩🎓🧢🪖⛑📿💄💍💎🔇🔈🔉🔊📢📣📯🔔🔕🎼🎵🎶🎙🎚🎛🎤🎧📻🎷🪗🎸🎹🎺🎻🪕🥁🪘📱📲☎📞📟📠🔋🪫🔌💻🖥🖨⌨🖱🖲💽💾💿📀🧮🎥🎞📽🎬📺📷📸📹📼🔍🔎🕯💡🔦🏮🪔📔📕📖📗📘📙📚📓📒📃📜📄📰🗞📑🔖🏷💰🪙💴💵💶💷💸💳🧾💹✉📧📨📩📤📥📦📫📪📬📭📮🗳✏✒🖋🖊🖌🖍📝💼📁📂🗂📅📆🗒🗓📇📈📉📊📋📌📍📎🖇📏📐✂🗃🗄🗑🔒🔓🔏🔐🔑🗝💣🔨🪓⛏⚒🛠🗡⚔🪃🏹🛡🪚🔧🪛🔩⚙🗜⚖🦯🔗⛓🪝🧰🧲🪜⚗🧪🧫🧬🔬🔭📡💉🩸💊🩹🩼🩺🩻🚪🛗🪞🪟🛏🛋🪑🚽🪠🚿🛁🪤🪒🧴🧷🧹🧺🧻🪣🧼🫧🪥🧽🧯🛒🧿🪬🚬⚰🪦⚱🗿🪧🪪🏧🚮🚰♿🚹🚺🚻🚼🚾🛂🛃🛄🛅⚠🚸⛔🚫🚳🚭🚯🚱🚷📵🔞☢☣⬆↗➡↘⬇↙⬅↖↕↔↩↪⤴⤵🔃🔄🔙🔚🔛🔜🔝🛐⚛🕉✡☸☯✝☦☪☮🕎🔯♈♉♊♋♌♍♎♏♐♑♒♓⛎🔀🔁🔂▶⏩⏭⏯◀⏪⏮🔼⏫🔽⏬⏸⏹⏺⏏🎦🔅🔆📶📳📴♀♂⚧✖➕➖➗🟰♾‼⁉❓❔❕❗〰💱💲⚕♻⚜🔱📛🔰⭕✅☑✔❌❎➰➿〽✳✴❇©®™🔟🔠🔡🔢🔣🔤🅰🆎🅱🆑🆒🆓ℹ🆔Ⓜ🆕🆖🅾🆗🅿🆘🆙🆚🈁🈂🈷🈶🈯🉐🈹🈚🈲🉑🈸🈴🈳㊗㊙🈺🈵🔴🟠🟡🟢🔵🟣🟤⚫⚪🟥🟧🟨🟩🟦🟪🟫⬛⬜◼◻◾◽▪▫🔶🔷🔸🔹🔺🔻💠🔘🔳🔲🏁🚩🎌🏴🏳"
+  clipboard:
+    type: CLIPBOARD
+    name: 剪贴
+  collection:
+    type: COLLECTION
+    name: 收藏
+  draft:
+    type: DRAFT
+    name: 草稿
+  math:   #tab名称
+    type: SINGLE
+    name: 数学
+    keys: "≈＝≠≌<>≤≥≡()[]{}-+±×*/÷&∥%‰‱°′″∫∮∯∬∭∰∞∑∧∏∈∵∴⊥∝∨∪•√〒∝∽∈∩∧⊙⌒∥∟∣∂∆∞≌∉∪∨⊕⊿⊥∠∫∬∭"  #tab中的按键列表
+  cn:
+    type: SINGLE
+    name: 中文
+    keys:  #keys列表可以使用多种格式混合书写。
+      - ，
+      - 。
+      - ？
+      - ！
+      - ：
+      - 、
+      - “
+      - ”
+      - ‘
+      - ·
+      - ……
+      - { click: "-" }
+      - { click: "——", label: "破折" }
+      # - { click: "" } # 内容为空可以强制令键盘从此处新起一行
+      - （
+      - ）
+      - 【
+      - 】
+      - 《
+      - 》
+      - ［
+      - ］
+      - ｛
+      - ｝
+      - 「
+      - 」
+      - 『
+      - 』
+      - ～
+  symbol:
+    name: 特殊
+    type: SINGLE
+    keys: "△▽○◇□☆▲▼●◆■★▷◁▶◀♻♲†⚝✡⚹✦✸✹￼�×⌫☑☒✅❎✔✘✓✗☀☼☽☾◑◐㏂㏘☭♀♂☹☻☠☜☝☞☚☟☛▪•‥…∷※♩♪♫♬§°♭♯♮‖¶№◎¤۞℗®©卍卐℡™㏇Φ⇦⇧⇨⇩⇪↖↑↗←↔→↙↓↘⇄⇅⇆⇤↩⇥▸◂▴▾◤◥◣◢㊤㊧㊥㊨㊦❏❐◲〼▢▣↶✁↷✍⏍ϟ📝✎✆☱☰☴⚿⛮⚙☲☯☵⛶☩☐☳☷☶💬🗨⟲ღ✈☂🎤🌐🔍"
+  unit:
+    name: 单位
+    type: SINGLE
+    keys: "℃¥$€฿￡㎡m³℉￥£￠₠¹²³⁴⁵ⁿ⁶⁷⁸⁹⁰ˣ⁺⁻⁼⁽⁾½⅓¼⅔¾₁₂₃₄₅ₙ₆₇₈₉₀ₓ₊₋₌₍₎℅"
+  list:
+    name: 序号
+    type: SINGLE
+    keys: "①②③④⑤⑥⑦⑧⑨⑩⒈⒉⒊⒋⒌⒍⒎⒏⒐⒑⒒⒓⒔⒕⒖⒗⒘⒙⒚⒛⑴⑵⑶⑷⑸⑹⑺⑻⑼⑽⑾⑿⒀⒁⒂⒃⒄⒅⒆⒇㈠㈡㈢㈣㈤㈥㈦㈧㈨㈩➊➋➌➍➎➏➐➑➒➓㊀㊁㊂㊃㊄㊅㊆㊇㊈㊉ⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ"
+  pinyin:
+    name: 拼音
+    type: SINGLE
+    keys: "āáǎàōóēéěèǒòīíǐìūúǖǘǚǜǔùêüńňㄚㄛㄜㄧㄨㄩㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ"
+  script_symbols:
+    name: 𝒶𝒜
+    type: SINGLE
+    keys: "𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵"
+  grease:
+    type: SINGLE
+    name: 希腊
+    keys: "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρστυφχψω"
+  rusa:
+    name: 俄语
+    type: SINGLE
+    keys: "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя"
+  lation:
+    name: 拉丁
+    type: SINGLE
+    keys: "ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞŠŸŒàáâãäåæçèéêëìíîïðñòóõôöøùúûüýþšÿœ"
+  korea:
+    type: SINGLE
+    name: "韩文"
+    keys: "dㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣㅐㅒㅔㅖㅘㅙㅚㅝㅞㅟㅢㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎㄲㄸㅚㅆㅉ㉠㉡㉢㉣㉤㉥㉦㉧㉨㉩㉪㉫㉬㉭㉮㉯㉰㉱㉲㉳㉴㉵㉶㉷㉸㉹㉺㉻㈀㈁㈂㈃㈄㈅㈆㈇㈈㈉㈊㈋㈌㈍㈎㈏㈐㈑㈒㈓㈔㈕㈖㈗㈘㈙㈚㈛"
+  yinbiao:
+    type: SINGLE
+    name: "音标"
+    keys: ["a:", "ɔ:", "ɜː", "i:", "u:", "ʌ", "ɒ", "ə", "ɪ", "ʊ", "e", "æ", "eɪ", "aɪ", "ɔɪ", "ɪə", "eə", "ʊə", "əʊ", "aʊ", "p", "t", "k", "f", "θ", "s", "b", "d", "g", "v", "ð", "z", "ʃ", "h", "ts", "tʃ", "j", "tr", "ʒ", "r", "dz", "dʒ", "dr", "w", "m", "n", "ŋ", "l"]
+  yanwenzi:
+    type: VAR_LENGTH
+    name: "颜文字"
+    keys: ["⎛⎝≥⏝⏝≤⎠⎞", "^_^", "^ω^", "^o^", "~\\(≧▽≦)/~", "*^_^*", "↖(^ω^)↗", "(^o^)／", "(=^▽^=)", "=^_^=", "(*^ω^*)", "٩(๑^o^๑)۶", "o(￣▽￣)o", "Y(^_^)Y", "٩( 'ω' )و", "╰(*´︶`*)╯", "*罒▽罒*", "ヾ ^_^♪", "=￣ω￣=", "︿(￣︶￣)︿", "(´▽｀)ノ♪", "乁( ˙ ω˙乁)", "✧*｡٩(ˊωˋ*)و✧*｡", "～(￣▽￣～)(～￣▽￣)～", "QwQ", "(●—●)", "(๑• . •๑)", "ヾ(≧O≦)〃嗷~", "罒ω罒", "(｡ì _ í｡)", "(๑•ี_เ•ี๑)", "ㄟ(≧◇≦)ㄏ", "(*/ω＼*)", "●▽●", "٩(๑òωó๑)۶", "✺◟(∗❛ัᴗ❛ั∗)◞✺", "( σ'ω')σ", "♡＾▽＾♡", "(๑•̀ㅂ•́)و✧", "(ง •̀_•́)ง", "(｡･ω･｡)ﾉ♡", "(☆_☆)", "(๑°3°๑)", "_(•̀ω•́ 」∠)_", "♪～(´ε｀　)", "～(^з^)-☆", "(´∀｀)♡", "ლ(´ڡ`ლ)", "(＞﹏＜)", "T_T", "⊙︿⊙", "〒▽〒", "⊙﹏⊙", "π_π", "(｡•́︿•̀｡)", "(ToT)/~~~", "╯﹏╰", "ಥ_ಥ", "(╥╯^╰╥)", "(〃′o`)", "●﹏●", "( •̥́ ˍ •̀ू )", "(つд⊂)", "心塞(´-ωก`)", "(╥﹏╥)", "┭┮﹏┭┮", "（；´д｀）ゞ", "(´;︵;`)", "(。﹏。)", "┗( T﹏T )┛", "QAQ", "ヘ(_ _ヘ)", "╰（‵□′）╯", "(*￣︿￣)", ">o<", "(-`ェ´-怒)", "ヽ(‘⌒´メ)ノ", "(*｀Ω´*)v", "(｡•ˇ‸ˇ•｡)", "(怒｀Д´怒)", "٩(๑`^´๑)۶", "(;｀O´)o", "╰_╯", "(#｀皿´)<怒怒怒!!!", "<(｀^´)>", "（｀Δ´）！", "ψ(｀∇´)ψ", "(；′⌒`)", "s(・｀ヘ´・;)ゞ", "(▼皿▼#)", "￣へ￣", "←_←", "（╯‵□′）╯︵┴─┴", "（▼へ▼メ）", "☄ฺ(◣д◢)☄ฺ", "→_→", "⊙_⊙", "d(ŐдŐ๑)", "Σ( ° △ °|||)︴", "(((φ(◎ロ◎;)φ)))", "⊙▽⊙", "(๑ŐдŐ)b", "╭(°A°`)╮", "(๑òᆺó๑)", "⊙ω⊙", "Σ(っ °Д °;)っ", " (ﾟДﾟ≡ﾟдﾟ)!?", "( *・ω・)✄╰ひ╯", "(⊙x⊙;)", "┌(。Д。)┐", "(°ー°〃)", "︽⊙_⊙︽", "!!!∑(°Д°ノ)ノ", "(๑ŐдŐ)b☆d(ŐдŐ๑)", "Σ⊙▃⊙川", "ヽ(*。>Д<)o゜", "━((*′д｀)爻(′д｀*))━!!!!", "=_=", "╮(╯_╰)╭", "（︶︿︶）", "_(:з」∠)_", "@_@", "╮(╯▽╰)╭", "(＠￣ー￣＠)", "_(:3」∠❀)_", "눈_눈", "╭(╯ε╰)╮", "(ー_ー)!!", "_(:D)∠)_", "o_O", "╭(╯^╰)╮", "(；一_一)", "´_>`", "-_-#", "┑(￣Д ￣)┍", "≡￣﹏￣≡", "○|￣|_", "-_-||", "ㄟ( ▔, ▔ )ㄏ", "( ＿ ＿)ノ｜壁", "▄█▀█●"]
+  combing:
+    type: SINGLE
+    name: "组合" #combing character
+    keys: ["⃢", "꯭", "̣", "̲"  ]
+  ascii:
+    type: SINGLE
+    name: 英文
+    keys: ",.?!:;/\\|*-+=^$`'\"^~@#%&()[]{}_"
+  ids:
+    type: SINGLE
+    name: IDS
+    keys: "⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻↷↔"
+  jp:
+    type: SINGLE
+    name: 假名
+    keys: "あいうえおかがきぎくぐけげこごさざしじすずせぜそぞただちぢつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろわをんアィイウェエオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモャヤュユョヨラリルレロワヲン"
+
+#工具栏布局
+tool_bar:
+  button_spacing: 5 # 按钮间距
+  button_font: [iconfont.ttf] # 按钮字体
+
+  # 左侧固定主按钮配置
+  primary_button:
+    # 背景样式设置
+    background:
+      type: circle           # 高亮形状 (可选值: circle|rectangle)
+      corner_radius: 10      # 圆角半径
+      bg_normal: 0x00        # 正常状态背景颜色  #同文每夜版【2026.02.21】及以前
+      bg_highlight: 工具栏前景色  # 高亮状态背景色  #hilited_candidate_button_color
+      normal: 0x00           # 正常状态背景颜色  #同文每夜版【2026.02.25】开始
+      highlight: 工具栏前景色  # 高亮状态背景色  #hilited_candidate_button_color
+      vertical_inset: 4      # 垂直方向内缩量
+      horizontal_inset: 0    # 水平方向内缩量
+    # 前景内容设置
+    foreground:
+      font_size: 25  # 按钮字体大小
+      style: "\uE13E"  # \u 必须有，且u必须为小写。
+#      style: "\uE14D"  #声笔图标
+#      style: "ic@dots_horizontal"         # 内置质感设计图标样式（以ic@开头）
+      fg_normal: 工具栏前景色  # 正常状态前景色 (本地图片不允许着色)  #同文每夜版【2026.02.21】及以前
+      # fg_highlight:        # 高亮状态前景色
+      normal: 工具栏前景色    # 正常状态前景色 (本地图片不允许着色)  #同文每夜版【2026.02.25】开始
+      # highlight:           # 高亮状态前景色
+      padding: 10            # 前景内容与背景边界的内边距
+      # size: [120, 24]      # 视图控件宽高，非前景样式宽高
+    # 按钮点击事件
+    action: menu_keyboard
+
+
+  hide_button: &hide_button
+    foreground:
+      font_size: 25  # 按钮字体大小
+      style: "\uE100"
+#      style: "ic@keyboard_close"
+      fg_normal: 工具栏前景色  #同文每夜版【2026.02.21】及以前
+      normal: 工具栏前景色     #同文每夜版【2026.02.25】开始
+    action: Hide
+
+  123_button: &123_button
+    foreground:
+      font_size: 25  # 按钮字体大小
+      style: "\uE010"
+      fg_normal: 工具栏前景色  #同文每夜版【2026.02.21】及以前
+      normal: 工具栏前景色     #同文每夜版【2026.02.25】开始
+    action: Keyboard_number
+
+  clipboard_button: &clipboard_button
+    foreground:
+      font_size: 25  # 按钮字体大小
+      style: "\uE08E"
+#      style: "ic@clipboard"
+      fg_normal: 工具栏前景色  #同文每夜版【2026.02.21】及以前
+      normal: 工具栏前景色     #同文每夜版【2026.02.25】开始
+    action: Clipboard_window
+
+  edit_button: &edit_button
+    foreground:
+      font_size: 25  # 按钮字体大小
+      style: "\uE1C0"
+#      style: "ic@cursor_text"
+      fg_normal: 工具栏前景色  #同文每夜版【2026.02.21】及以前
+      normal: 工具栏前景色     #同文每夜版【2026.02.25】开始
+    action: Keyboard_edit
+
+  emoji_button: &emoji_button
+    foreground:
+      font_size: 25  # 按钮字体大小
+      style: "\uE5A0"
+#      style: "ic@emoticon"
+    # 前景样式可以为空，使用默认样式，按钮将显示为 action 的 label
+      fg_normal: 工具栏前景色  #同文每夜版【2026.02.21】及以前
+      normal: 工具栏前景色     #同文每夜版【2026.02.25】开始
+    action: liquid_keyboard_emoji
+
+  full_shape_button: &full_shape_button
+    foreground:
+      font_size: 25  # 按钮字体大小
+#      option_styles: ["ic@moon_new", "ic@moon_full"]
+      option_styles: ["\uE002", "\uE007"]
+      fg_normal: 工具栏前景色  #同文每夜版【2026.02.21】及以前
+      normal: 工具栏前景色     #同文每夜版【2026.02.25】开始
+    action: Zenkaku_Hankaku
+
+  ascii_mode_button: &ascii_mode_button
+    foreground:
+      font_size: 25  # 按钮字体大小
+      option_styles: ["\uE061", "\uE071"] # 样式也可以为表，将根据 action 的 toggle 决定
+      fg_normal: 工具栏前景色  #同文每夜版【2026.02.21】及以前
+      normal: 工具栏前景色     #同文每夜版【2026.02.25】开始
+      padding: 10
+    action: Mode_switch
+
+
+  # 右侧按钮列表（从右向左排列）
+  buttons: [ *hide_button, *123_button, *clipboard_button, *edit_button, *emoji_button, *ascii_mode_button ]
