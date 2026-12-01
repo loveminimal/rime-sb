@@ -23,20 +23,26 @@ local rime = require "lib"
 --     return 2
 -- end
 
--- 输入特定的日期时间缩写，输出对应的日期时间字符串
-local t_date = {}
-function t_date.func(input, seg)
-    ---@type (string | osdate)[]
-    local datetimes = {}
-    if (input == "oii") then
-        table.insert(datetimes, os.date("%Y-%m-%d"))
-        table.insert(datetimes, os.date("%Y-%m-%d %H:%M"))
-        table.insert(datetimes, os.date("`> %Y-%m-%d %H:%M`"))
-        table.insert(datetimes, os.date("%H:%M"))
+-- 在过滤链末端注入日期候选，避免被其他翻译器的候选排序压后
+local function f_date(input, env)
+    local context = env.engine.context
+    if context.input == "oii" then
+        local segment = context.composition:back()
+        if segment then
+            local datetimes = {
+                { text = os.date("%Y-%m-%d"), comment = "" },
+                { text = os.date("%Y-%m-%d %H:%M"), comment = "2" },
+                { text = os.date("`> %Y-%m-%d %H:%M`"), comment = "3" },
+                { text = os.date("%H:%M"), comment = "7" },
+            }
+            for _, entry in ipairs(datetimes) do
+                rime.yield(rime.Candidate("datetime", segment.start, segment._end, entry.text, entry.comment))
+            end
+        end
     end
-    for _, entry in ipairs(datetimes) do
-        ---@cast entry string
-        rime.yield(rime.Candidate("datetime", seg.start, seg._end, entry, ""))
+
+    for candidate in input:iter() do
+        rime.yield(candidate)
     end
 end
 
@@ -162,8 +168,8 @@ end
 
 return {
     -- p_lower_first_char = p_lower_first_char,
-    t_date = t_date,
     t_force_gc = t_force_gc,
+    f_date = f_date,
     f_auto_select = f_auto_select,
     f_comment = f_comment,
     -- f_filter_non_first_word = f_filter_non_first_word,
