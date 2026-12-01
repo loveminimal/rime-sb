@@ -12,7 +12,7 @@
 # 
 ---
 name: sbft.extended
-version: 2026.11
+version: 2026.12
 sort: by_weight
 # import_tables:
 #   - patch
@@ -30,16 +30,16 @@ use_preset_vocabulary: false
 魔怔	mgzl	3
 疲惫	pbbw	1
 螃蟹	pcxc	2
-输入	scrp	7
+输入	scrp	11
 搜索	sfss	4
 熟悉	slxx	19
 梭哈	smhk	2
-声笔	stbp	124
+声笔	stbp	138
 五笔	whbp	16
 英雄	ycxz	2
 钥匙	yjsv	1
 蜘蛛	zczc	18
-折腾	zftv	21
+折腾	zftv	23
 直接	zsjf	6
 状态	zztx	5
 编辑器	bjqk	1
@@ -49,16 +49,17 @@ use_preset_vocabulary: false
 服务器	fwqk	1
 辅助码	fzms	3
 哈哈哈	hhhk	4
-候选框	hxkm	9
-基本上	jbsi	40
+候选框	hxkm	13
+基本上	jbsi	42
 价值观	jzgy	5
 客户端	khdl	1
-浏览器	llqk	13
+快捷键	kjjj	1
+浏览器	llqk	14
 么么哒	mmdk	1
 魔怔人	mzrp	1
-是不是	sbsv	9
+是不是	sbsv	11
 手机上	sjsi	4
-输入法	srfd	30
+输入法	srfd	45
 为什么	wsms	3
 小蜘蛛	xzzc	1
 支付宝	zfbg	2
@@ -67,13 +68,19 @@ use_preset_vocabulary: false
 蜘蛛侠	zzxr	3
 魑魅魍魉	cmwl	9
 奋不顾身	fbgj	2
+脚踏实地	jtsd	1
 鸠占鹊巢	jzqc	1
-开箱即用	kxjy	1
+开箱即用	kxjy	3
+乱世佳人	lsjr	3
 七七八八	qqbb	2
+七上八下	qsbx	1
 声笔飞单	sbfc	3
-声笔飞天	sbft	9
+声笔飞天	sbft	12
+声笔魔飞	sbmf	1
+实事求是	ssqs	1
 神印王座	sywz	2
 吞噬星空	tsxk	4
+天天向上	ttxs	1
 天下无双	txws	1
 一般来说	ybls	3
 也就是说	yjss	2
@@ -84,7 +91,7 @@ use_preset_vocabulary: false
 一无所知	ywsz	1
 勇往直前	ywzq	1
 凡人修仙传	frxz	28
-江湖夜雨十年灯	jhyd	7
-桃李春风一杯酒	tlcj	5
+江湖夜雨十年灯	jhyd	9
+桃李春风一杯酒	tlcj	6
 中华人民共和国	zhrg	2
 实践是检验真理的唯一标准	sjsz	7
