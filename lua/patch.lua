@@ -169,7 +169,7 @@ local function f_filter_non_first_word(input, env)
     end    
 end
 
--- 暴力 GC
+-- 暴力 GC（上游已经修复 https://github.com/hchunhui/librime-lua/pull/308），该函数可废弃
 -- 详情 https://github.com/hchunhui/librime-lua/issues/307
 -- collectgarbage()：默认调用，等同于 collectgarbage("collect")，触发完整的垃圾回收。
 -- collectgarbage("step")：执行垃圾回收的一小步。这个函数会返回一个布尔值，表示这一步是否完成了整个收集周期。
@@ -182,7 +182,7 @@ end
 
 return {
     -- p_lower_first_char = p_lower_first_char,
-    t_force_gc = t_force_gc,
+    -- t_force_gc = t_force_gc,
     f_date = f_date,
     p_auto_select = p_auto_select,
     f_comment = f_comment,
