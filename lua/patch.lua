@@ -89,18 +89,23 @@ end
 local function f_comment(input, env)
     local context = env.engine.context
     local input_code = context.input
+    local filtered_numeric_comment = false
+    local visible_count = 0
+    local select_keys = env.engine.schema.config:get_string('menu/alternative_select_keys') or ''
+    if select_keys == '' then select_keys = env.engine.schema.select_keys or '' end
 
     for cand in input:iter() do
+        local comment = cand.comment or ''
+
         -- 移除临时飞码长词编码补全中的 ~ 符号
-        -- if input_code:sub(0,1) == 'e' and cand.comment:find('~') then
-        if cand.type == 'completion' and cand.comment:find('~') then
-            cand:get_genuine().comment = cand.comment:sub(2)
-        end
+        -- if comment:sub(1, 1) == '~' then
+        --     comment = comment:sub(2)
+        -- end
 
         -- 修改自造用户词提示图标
-        if cand.type == 'completion' and cand.comment:find('☯') then
+        if cand.type == 'completion' and comment:find('☯') then
             -- cand:get_genuine().comment = '🦄' -- 
-            cand:get_genuine().comment = cand.comment:gsub('☯', '🦄')
+            comment = comment:gsub('☯', '🦄')
         end
 
         -- local mark = ''
@@ -119,8 +124,21 @@ local function f_comment(input, env)
         -- cand:get_genuine().comment = mark .. cand.comment .. m_pinyin
         
         -- 过滤掉首字符为数字的注释选项（为了避免候选部分数字与aeuio掺杂）
-        if cand.comment == '' or not string.find('1234567890', cand.comment:sub(1, 1)) then
+        if comment == '' or not string.find('1234567890', comment:sub(1, 1), 1, true) then
+            if filtered_numeric_comment and comment == '' and select_keys ~= '' then
+                -- 只给过滤后前移的后续页首项补选键；保留 a/e/u/i/o 等原有注释。
+                local pos = visible_count % select_keys:len() + 1
+                local key = select_keys:sub(pos, pos)
+                if key ~= '_' then
+                    comment = key
+                end
+            end
+
+            cand:get_genuine().comment = comment
             yield(cand)
+            visible_count = visible_count + 1
+        else
+            filtered_numeric_comment = true
         end
     end
 end
