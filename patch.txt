@@ -18,3 +18,5 @@ JavaScript 	js
 Java 	java
 Python 	py
 Rime 	r
+
+loveminimal	l
