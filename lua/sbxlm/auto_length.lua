@@ -99,6 +99,9 @@ local function dfs_encode(phrase, position, code, env)
   end
   -- 对于飞系方案，构词用的编码不一定出现在单字全码中，所以需要单独的构词码
   -- 对于其他方案，调用单字全码即可，可以减少词库的大小
+  if characters[position] == nil then
+    return false
+  end
   local translations = env.reverse:lookup_stems(characters[position])
   if translations == "" then
     translations = env.reverse:lookup(characters[position])
