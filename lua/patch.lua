@@ -46,14 +46,14 @@ local function f_date(input, env)
     end
 end
 
--- 在候选菜单更新完成后处理 u 引导的唯一候选，避免在 filter 内重入翻译链
+-- 在候选菜单更新完成后处理 u ' 引导的唯一候选，避免在 filter 内重入翻译链
 local p_auto_select = {}
 
 function p_auto_select.init(env)
     env.auto_selecting = false
     env.auto_select_connection = env.engine.context.update_notifier:connect(function(context)
         if env.auto_selecting
-            or not context.input:find("^u[bpmfdtnlgkhjqxzcsrywv][a-z]*$")
+            or not context.input:find("^[u'][bpmfdtnlgkhjqxzcsrywv][a-z]*$")
             or not context:has_menu() then
             return
         end
@@ -98,9 +98,9 @@ local function f_comment(input, env)
         local comment = cand.comment or ''
 
         -- 移除临时飞码长词编码补全中的 ~ 符号
-        -- if comment:sub(1, 1) == '~' then
-        --     comment = comment:sub(2)
-        -- end
+        if comment:sub(1, 1) == '~' then
+            comment = comment:sub(2)
+        end
 
         -- 修改自造用户词提示图标
         if cand.type == 'completion' and comment:find('☯') then

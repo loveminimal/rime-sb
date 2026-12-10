@@ -1,3 +1,6 @@
 patch:
   __include: patch.yaml:/shared_patch
   schema/icon: "assets/pr.ico"
+
+  sbzdy/prefix: "'"
+  recognizer/patterns/sbzdy: "^'[bpmfdtnlgkhjqxzcsrywv][a-z]*$"

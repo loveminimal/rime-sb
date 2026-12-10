@@ -29,20 +29,22 @@ engine:
     - matcher
     - abc_segmentor
     - punct_segmentor
+    - affix_segmentor@sbzdy
     - fallback_segmentor
   translators:
     - echo_translator
     - punct_translator
     - table_translator
     - reverse_lookup_translator
+    - table_translator@sbzdy
   filters:
     - simplifier
     - uniquifier
 
 
 speller:
-  alphabet: ;
-  initials: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA`
+  alphabet: ;'
+  initials: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA`';
 
 
 translator:
