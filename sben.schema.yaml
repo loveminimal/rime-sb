@@ -1,0 +1,57 @@
+# Rime schema
+# encoding: utf-8
+
+__include: sbxlm.yaml:/prelude
+
+schema:
+  schema_id: sben
+  name: 声笔英文
+  version: "1.0"
+  author: 
+    - Jack Liu <https://aituyaa.com>
+  description: |
+    - 一款快速输入数字和预设字符的键盘式输入法方案
+  icon: "assets/pr.ico"
+  ascii_icon: 'assets/ascii.ico' 
+
+engine:
+  processors:
+    - ascii_composer
+    - chord_composer
+    - key_binder
+    - recognizer
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - echo_translator
+    - punct_translator
+    - table_translator
+    - reverse_lookup_translator
+  filters:
+    - simplifier
+    - uniquifier
+
+
+speller:
+  alphabet: ;
+  initials: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA`
+
+
+translator:
+  dictionary: sben
+  enable_sentence: false  
+  enable_user_dict: false 
+  enable_word_completion: true
+
+key_binder:
+  bindings:
+    __patch:
+      - sbxlm.yaml:/rime_key_bindings

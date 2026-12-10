@@ -17,12 +17,12 @@ patch:
   # kuon lost_temple luna macau metroblue nba ps4 psionics skype smurfs 
   # so_young starcraft starcraft_ii steam tintin wii xbox_silver youtube       
   # ---------------------------------------------------------------------
-  style/color_scheme: mdjk
-  style/vertical_auto_reverse: true
-  style/layout: 
-    __include: style.yaml:/layout_v
-  style/preedit_type: preview
-  style/inline_preedit: true
+  # style/color_scheme: mdjk
+  # style/vertical_auto_reverse: true
+  # style/layout: 
+  #   __include: style.yaml:/layout_v
+  # style/preedit_type: preview
+  # style/inline_preedit: true
   # 使得符合 s;b 规则的编码唯一时自动上屏 
   # switches/@last/reset: 0
   # switches/@3/reset: 0	# 1 默认为词组模式 -- [词组, 单字]
