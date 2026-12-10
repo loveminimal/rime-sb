@@ -3,4 +3,5 @@ patch:
   schema/icon: "assets/pr.ico"
 
   sbzdy/prefix: "'"
-  recognizer/patterns/sbzdy: "^'[bpmfdtnlgkhjqxzcsrywv][a-z]*$"
+  sbzdy/tips: ""
+  recognizer/patterns/sbzdy: "^'[a-z]*$"

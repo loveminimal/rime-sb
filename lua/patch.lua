@@ -50,10 +50,12 @@ end
 local p_auto_select = {}
 
 function p_auto_select.init(env)
+    local sbzdy_pattern = env.engine.schema.config:get_string("recognizer/patterns/sbzdy") or "^[u'][bpmfdtnlgkhjqxzcsrywv][a-z]*$"
+
     env.auto_selecting = false
     env.auto_select_connection = env.engine.context.update_notifier:connect(function(context)
         if env.auto_selecting
-            or not context.input:find("^[u'][bpmfdtnlgkhjqxzcsrywv][a-z]*$")
+            or not context.input:find(sbzdy_pattern)
             or not context:has_menu() then
             return
         end

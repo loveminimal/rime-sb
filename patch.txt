@@ -17,6 +17,10 @@ TypeScript 	ts
 JavaScript 	js
 Java 	java
 Python 	py
-Rime 	r
+Rime 	ri
+Rust 	rs
+C/C++ 	c
+Go 	g
+AI 	ai
 
 loveminimal	l
