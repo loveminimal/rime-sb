@@ -93,6 +93,8 @@ local function f_comment(input, env)
     local input_code = context.input
     local filtered_numeric_comment = false
     local visible_count = 0
+    -- 🔅 ⚡️ 🍀 🕸️
+    local first_candidate_spacer = '  ⚡️' -- string.rep(utf8.char(0x3000), 3)
     local select_keys = env.engine.schema.config:get_string('menu/alternative_select_keys') or ''
     if select_keys == '' then select_keys = env.engine.schema.select_keys or '' end
 
@@ -134,6 +136,11 @@ local function f_comment(input, env)
                 if key ~= '_' then
                     comment = key
                 end
+            end
+
+            -- 首选项注释空白时，加入占位符，曲线实现增加其宽度
+            if visible_count == 0 and comment == '' then
+                comment = first_candidate_spacer
             end
 
             cand:get_genuine().comment = comment
