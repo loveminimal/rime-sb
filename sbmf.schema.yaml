@@ -17,4 +17,5 @@ style:
   preedit_type: preview #若只想看首选的编码，请把preview改为composition，如果想看所有选项就改为preview_all
   # layout:
   #   margin_y: -1
-  color_scheme: tmjk 
+  color_scheme: tmjk
+  color_scheme_dark: tmjk
