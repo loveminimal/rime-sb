@@ -1,7 +1,7 @@
 patch:
   schema_list:
-    # - schema: sbmf
-    - schema: sbft
+    - schema: sbmf
+    # - schema: sbft
     - schema: sben
   switcher:
     abbreviate_options: true
