@@ -9,6 +9,8 @@ schema:
   icon: "assets/fly_o.ico"
   description: |
     —— 隐藏了候选框的飞天, 强制盲打。只能在Windows下使用。
+  dependencies/+:
+    - sbft
 
 style:
   inline_preedit: true #如果连嵌入的首选都不想看，请把true改为false
