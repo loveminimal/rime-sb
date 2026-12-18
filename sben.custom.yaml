@@ -2,6 +2,6 @@ patch:
   __include: patch.yaml:/shared_patch
   schema/icon: "assets/pr.ico"
 
-  sbzdy/prefix: "'"
-  sbzdy/tips: ""
-  recognizer/patterns/sbzdy: "^'[a-z]*$"
+  # sbzdy/prefix: "'"
+  # sbzdy/tips: ""
+  # recognizer/patterns/sbzdy: "^'[a-z]*$"
